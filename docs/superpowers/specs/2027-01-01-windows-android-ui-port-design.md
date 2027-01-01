@@ -171,6 +171,11 @@ Ported UI calls a small interface instead of `android.*` / `androidx.activity.*`
   CatNG's existing branded icons stay the CatNG icons.
 - **Fonts:** Vazirmatn (regular/medium/semibold/bold) and Montserrat thin are bundled and loaded
   by the ported `CatFontFamily`.
+- **Desktop-only strings:** labels for desktop-only rows/screens (e.g. rendering mode, tray,
+  auto-update, desktop engine forms) have no Android text. They live in a small separate default
+  (English) strings file under the same loader; Persian is translated as well, and every other
+  locale falls back to English for keys missing from the copied Android files. No new keys are
+  added to the copied Android XMLs, so the 14 copied files stay byte-identical to Android.
 
 ### Design system, theme, setup
 - `ui/bento`, `BentoTheme`, `ZedBentoPalettes`, `BentoDesigns`, `ZedDesignKit`,
@@ -189,6 +194,14 @@ Ported UI calls a small interface instead of `android.*` / `androidx.activity.*`
   `%APPDATA%\CatNG\catng\` (`profiles`, `subs`, `routing`, `settings`, `setup`, `asset-urls`,
   `servers-cache`, `thefeed`). Writes are atomic with a backup copy, like `DesktopKeyValueStore`.
   Settings keys match Android's names/semantics so the ported UI code needs no translation.
+  Existing Windows preferences are carried over once on first run of the new frontend
+  (language, theme mode, AMOLED, dynamic colour, routing/run mode, ports, DNS, block ads,
+  per-app list, auto-start, update checks, log level and any other key with an Android
+  counterpart). Desktop-only run-time values with no Android key (rendering mode, tray
+  behaviour, close-to-tray, update channel) stay under `desktop.*` keys in the same `settings`
+  store and are read/written by the ported Settings screens through the same state holder; the
+  legacy ZedSecure `AppSettings` store is never written again after the migration and is kept
+  as a backup.
 - One-time migration on first run of the new frontend: supported ZedSecure profiles
   (`ConfigRepository`) are converted to `ProfileItem`s, and legacy subscriptions/rules where they
   map. Legacy files are left untouched as a backup. Unsupported legacy profiles stay listed as
@@ -221,8 +234,9 @@ Ported UI calls a small interface instead of `android.*` / `androidx.activity.*`
   elevation helper stay as they are; tray labels use the ported Android strings where an
   equivalent exists.
 - The old ZedSecure Compose UI remains in `:shared` during M1–M4 behind a developer-only flag
-  (`--legacy-ui`) for comparison; it is not reachable from the normal UI. It is removed from the
-  build in M4 after parity sign-off.
+  (`--legacy-ui`): an isolated comparison mode that reads the legacy store/engine state and
+  never writes to the new stores, so testers can compare the two side by side without any
+  dual-write machinery. It is removed from the build in M4 after parity sign-off.
 
 ## Milestones and exit criteria
 
@@ -279,6 +293,29 @@ stays 1.4.0). Exit: parity checklist signed off, release assets published and ve
   PattNG, CatNG Android UI) and OFL notices for Vazirmatn/Montserrat; `docs/CREDITS.md`,
   `docs/THIRD_PARTY.md`, `CHANGELOG.md`, `README.md` and `README.fa.md` are updated in M5.
 - Android's licence remains GPL-3.0; Windows remains AGPL-3.0.
+
+## Pending sign-off questions (defaults proposed)
+
+**Q1 — ZedSecure-only features that Android has no counterpart for** (AI assistant, live monitor,
+DNS scanner/optimiser, Tor bridge manager, MTU optimisation, support/feedback screens).
+Proposed default: they are not carried over into the new UI because Android has no such screens;
+they disappear from user paths in M4 alongside the old UI. Everything the Windows engines
+already do for engines Android also has (Aether, UAC, Thefeed, DNS tunnels, Xray, sing-box, Tor,
+system proxy, TUN) stays. Alternative: each surviving feature needs a new Android-styled screen,
+which adds screens outside the Android parity sheet.
+
+**Q2 — Android-only settings/actions that Windows cannot perform** (e.g. root mode, "Open
+Android VPN settings", append HTTP proxy (Android 10+), Android foreground-service notification
+controls, Android network/per-app picker internals). Proposed default: every Android row stays
+on screen in the same place with the same label; where a Windows behaviour exists
+(elevation/TUN, Windows network settings, tray notifications, per-app `.exe` list) the row is
+wired to it; where nothing can be performed the row stays enabled-looking and shows an
+Android-style toast on tap saying it is not available on Windows. Alternative: hide those rows
+(visual difference from Android) or show them disabled/dimmed.
+
+**Q3 — Android screens outside the mobile UI**: Android TV, Tasker/shortcut
+activities and the widget are out of scope (already listed as non-goals). No change needed
+unless there is an objection.
 
 ## What is left to the builder
 
