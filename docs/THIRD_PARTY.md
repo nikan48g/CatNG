@@ -2,6 +2,14 @@
 
 CatNG is a derivative of [PattNG](https://github.com/patterniha/PattNG), which is based on [v2rayNG](https://github.com/2dust/v2rayNG). Their contributors retain copyright in their work. CatNG's [root license](../LICENSE) states GPL version 3 or later for CatNG; bundled components remain subject to their own terms. The root license and upstream source copyright notices have not been replaced.
 
+## Special thanks
+
+- **[CluvexStudio](https://github.com/CluvexStudio)** — creator of the Aether core ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. The Bento-style layout of CatNG is inspired by ZedSecure; no ZedSecure code, assets or strings are bundled.
+- **[patterniha](https://github.com/patterniha)** — creator of [PattNG](https://github.com/patterniha/PattNG), the AndroidLibXrayLite fork and the pinned Aether submodule.
+- **Sarto / [Thefeed](https://github.com/sartoopjj/thefeed)** — embedded feed reader client.
+- **Floxu1** — [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android) and the UAC Xray/Tor/PoW/Direct engines.
+- **DNS engine authors** — masterking32 (MasterDnsVPN), iampedii (StormDNS), WhiteDNS (CottenDns) and Lantern (Soar).
+
 ## App lineage
 
 | Project | Source | License |

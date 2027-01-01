@@ -1245,4 +1245,7 @@
     <string name="bento_nav_limit">نوار پایین حداکثر ۵ زبانه را نگه می‌دارد.</string>
     <string name="bento_nav_all_added">همه زبانه‌ها در نوار هستند.</string>
     <string name="bento_hub_empty_layout">هیچ کاشی‌ای نمایش داده نمی‌شود. کاشی‌ها را اضافه کنید یا چیدمان را بازنشانی کنید.</string>
+    <string name="credit_cluvexstudio_role">سازندهٔ هستهٔ Aether و ZedSecure — با تشکر ویژه</string>
+    <string name="credit_patterniha_role">سازندهٔ PattNG و پروژه‌های اندرویدی‌اش (GPL-3.0)</string>
+    <string name="about_credits_special_thanks">تشکر ویژه از CluvexStudio (هستهٔ Aether و ZedSecure)، patterniha (PattNG)، Thefeed و سازندگان هسته‌های UAC و DNS.</string>
 </resources>

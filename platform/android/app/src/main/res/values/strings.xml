@@ -1255,4 +1255,7 @@
     <string name="bento_nav_limit">The dock holds up to 5 tabs.</string>
     <string name="bento_nav_all_added">All tabs are already in the dock.</string>
     <string name="bento_hub_empty_layout">No tiles are shown. Add tiles or reset the layout.</string>
+    <string name="credit_cluvexstudio_role">Creator of the Aether core and ZedSecure — special thanks</string>
+    <string name="credit_patterniha_role">Creator of PattNG and its Android projects (GPL-3.0)</string>
+    <string name="about_credits_special_thanks">Special thanks to CluvexStudio (Aether core and ZedSecure), patterniha (PattNG), Thefeed, and the UAC and DNS core authors.</string>
 </resources>

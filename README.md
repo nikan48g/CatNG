@@ -81,6 +81,8 @@ CatNG/
 
 CatNG بر پایهٔ **[PattNG](https://github.com/patterniha/PattNG)**، فورکی از **[v2rayNG](https://github.com/2dust/v2rayNG)**، توسعه یافته است. از توسعه‌دهندگان این پروژه‌ها و مؤلفان هسته‌ها، فونت‌ها و داده‌های مورد استفاده سپاسگزاریم.
 
+**تشکر ویژه:** از [CluvexStudio](https://github.com/CluvexStudio) (سازندهٔ هستهٔ Aether و ZedSecure)، [patterniha](https://github.com/patterniha) (سازندهٔ PattNG و پروژه‌های اندرویدی‌اش)، Sarto و Thefeed، Floxu1 (هسته‌های UAC) و سازندگان هسته‌های DNS (masterking32، iampedii، WhiteDNS و Lantern) سپاسگزاریم. چیدمان Bento از ZedSecure اثر CluvexStudio الهام گرفته شده است؛ هیچ کد یا دارایی‌ای از ZedSecure در این پروژه وجود ندارد.
+
 - کد CatNG: [GNU GPL v3](LICENSE) (یا نسخهٔ بالاتر، مطابق متن مجوز).
 - هسته‌ها، کتابخانه‌ها، داده‌ها و فونت‌ها تابع مجوزها و شرایط مربوط به خود هستند.
 - [Credits، منابع دقیق، مجوزهای اجزا و موارد نیازمند بررسی](docs/THIRD_PARTY.md)
@@ -93,6 +95,8 @@ CatNG بر پایهٔ **[PattNG](https://github.com/patterniha/PattNG)**، فو�
 <div dir="ltr">
 
 CatNG is licensed under the [GNU General Public License v3.0](LICENSE). CatNG is an independent fork of PattNG / v2rayNG and is **not affiliated with or endorsed by** any upstream project or maintainer. Full license texts, exact source pins, preserved Rust/Go third-party notices, and the complete generated AndroidX/Maven dependency inventory are reproduced in [`platform/android/app/src/main/assets/open_source_licenses.html`](platform/android/app/src/main/assets/open_source_licenses.html) and [`platform/android/third-party/`](platform/android/third-party/).
+
+**Special thanks:** [CluvexStudio](https://github.com/CluvexStudio) (creator of the Aether core and ZedSecure), [patterniha](https://github.com/patterniha) (creator of PattNG and its Android projects), Sarto / Thefeed, Floxu1 (UAC engines), and the DNS engine authors (masterking32, iampedii, WhiteDNS and Lantern). The Bento-style layout is inspired by ZedSecure by CluvexStudio; no ZedSecure code or assets are bundled.
 
 ### Core engines and native components
 

@@ -51,6 +51,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.ui.TranslatorsActivity
+import com.v2ray.ang.ui.bento.BentoCreditBoard
+import com.v2ray.ang.ui.bento.BentoCreditTile
+import com.v2ray.ang.ui.bento.BentoTileSize
+import com.v2ray.ang.ui.bento.BentoToneKind
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
@@ -153,115 +157,199 @@ fun AboutScreen(
             }
 
             AboutSectionLabel(stringResource(R.string.about_section_credits))
-            AboutCard {
-                AboutCreditRow(
+            Text(
+                text = stringResource(R.string.about_credits_special_thanks),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                lineHeight = 18.sp,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 10.dp)
+            )
+            val creditTiles = listOf(
+                BentoCreditTile(
+                    key = "cluvexstudio",
+                    title = "CluvexStudio",
+                    role = stringResource(R.string.credit_cluvexstudio_role),
+                    iconRes = R.drawable.ic_cloud_24dp,
+                    tone = BentoToneKind.Lime,
+                    size = BentoTileSize.Wide,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.CLUVEXSTUDIO_URL) },
+                ),
+                BentoCreditTile(
+                    key = "patterniha",
+                    title = "patterniha",
+                    role = stringResource(R.string.credit_patterniha_role),
+                    iconRes = R.drawable.ic_source_code_24dp,
+                    tone = BentoToneKind.Violet,
+                    size = BentoTileSize.Tall,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.PATTNG_URL) },
+                ),
+                BentoCreditTile(
+                    key = "pattng",
                     title = "PattNG",
-                    subtitle = stringResource(R.string.credit_pattng_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.PATTNG_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "v2rayNG",
-                    subtitle = stringResource(R.string.credit_v2rayng_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2RAYNG_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "Xray-core",
-                    subtitle = stringResource(R.string.credit_xray_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.XRAY_CORE_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "AndroidLibXrayLite",
-                    subtitle = stringResource(R.string.credit_libxray_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.ANDROID_LIB_XRAY_LITE_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "Psiphon tunnel core",
-                    subtitle = stringResource(R.string.credit_psiphon_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.PSIPHON_TUNNEL_CORE_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "hev-socks5-tunnel",
-                    subtitle = stringResource(R.string.credit_hev_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.HEV_SOCKS5_TUNNEL_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "MasterDnsVPN",
-                    subtitle = stringResource(R.string.credit_masterdns_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.MASTERDNS_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "StormDNS",
-                    subtitle = stringResource(R.string.credit_stormdns_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.STORMDNS_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "CottenDns",
-                    subtitle = stringResource(R.string.credit_cottendns_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.COTTENDNS_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "Soar",
-                    subtitle = stringResource(R.string.credit_soar_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.SOAR_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
-                    title = "CatNG soar-client",
-                    subtitle = stringResource(R.string.credit_soar_client_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.APP_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_pattng_role),
+                    iconRes = R.drawable.ic_layers_24dp,
+                    tone = BentoToneKind.Stage,
+                    size = BentoTileSize.Tall,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.PATTNG_URL) },
+                ),
+                BentoCreditTile(
+                    key = "thefeed",
                     title = "Thefeed",
-                    subtitle = stringResource(R.string.credit_thefeed_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.THEFEED_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_thefeed_role),
+                    iconRes = R.drawable.ic_thefeed_24dp,
+                    tone = BentoToneKind.Pink,
+                    size = BentoTileSize.Wide,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.THEFEED_URL) },
+                ),
+                BentoCreditTile(
+                    key = "uac",
                     title = "UAC SNI Spoofer",
-                    subtitle = stringResource(R.string.credit_uac_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.UAC_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_uac_role),
+                    iconRes = R.drawable.ic_security_24dp,
+                    tone = BentoToneKind.Coral,
+                    size = BentoTileSize.Tall,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.UAC_URL) },
+                ),
+                BentoCreditTile(
+                    key = "masterdns",
+                    title = "MasterDnsVPN",
+                    role = stringResource(R.string.credit_masterdns_role),
+                    iconRes = R.drawable.ic_dns_24dp,
+                    tone = BentoToneKind.Blue,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.MASTERDNS_URL) },
+                ),
+                BentoCreditTile(
+                    key = "stormdns",
+                    title = "StormDNS",
+                    role = stringResource(R.string.credit_stormdns_role),
+                    iconRes = R.drawable.ic_dns_24dp,
+                    tone = BentoToneKind.Cyan,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.STORMDNS_URL) },
+                ),
+                BentoCreditTile(
+                    key = "cottendns",
+                    title = "CottenDns",
+                    role = stringResource(R.string.credit_cottendns_role),
+                    iconRes = R.drawable.ic_dns_24dp,
+                    tone = BentoToneKind.Violet,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.COTTENDNS_URL) },
+                ),
+                BentoCreditTile(
+                    key = "soar",
+                    title = "Soar",
+                    role = stringResource(R.string.credit_soar_role),
+                    iconRes = R.drawable.ic_public_24dp,
+                    tone = BentoToneKind.Cyan,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.SOAR_URL) },
+                ),
+                BentoCreditTile(
+                    key = "v2rayng",
+                    title = "v2rayNG",
+                    role = stringResource(R.string.credit_v2rayng_role),
+                    iconRes = R.drawable.ic_bolt_24dp,
+                    tone = BentoToneKind.Blue,
+                    size = BentoTileSize.Wide,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2RAYNG_URL) },
+                ),
+                BentoCreditTile(
+                    key = "xray",
+                    title = "Xray-core",
+                    role = stringResource(R.string.credit_xray_role),
+                    iconRes = R.drawable.ic_bolt_24dp,
+                    tone = BentoToneKind.Violet,
+                    size = BentoTileSize.Tall,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.XRAY_CORE_URL) },
+                ),
+                BentoCreditTile(
+                    key = "libxray",
+                    title = "AndroidLibXrayLite",
+                    role = stringResource(R.string.credit_libxray_role),
+                    iconRes = R.drawable.ic_layers_24dp,
+                    tone = BentoToneKind.Cyan,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.ANDROID_LIB_XRAY_LITE_URL) },
+                ),
+                BentoCreditTile(
+                    key = "psiphon",
+                    title = "Psiphon tunnel core",
+                    role = stringResource(R.string.credit_psiphon_role),
+                    iconRes = R.drawable.ic_public_24dp,
+                    tone = BentoToneKind.Coral,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.PSIPHON_TUNNEL_CORE_URL) },
+                ),
+                BentoCreditTile(
+                    key = "hev",
+                    title = "hev-socks5-tunnel",
+                    role = stringResource(R.string.credit_hev_role),
+                    iconRes = R.drawable.ic_swap_horiz_24dp,
+                    tone = BentoToneKind.Surface,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.HEV_SOCKS5_TUNNEL_URL) },
+                ),
+                BentoCreditTile(
+                    key = "catng-soar",
+                    title = "CatNG soar-client",
+                    role = stringResource(R.string.credit_soar_client_role),
+                    iconRes = R.drawable.ic_source_code_24dp,
+                    tone = BentoToneKind.Surface,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.APP_URL) },
+                ),
+                BentoCreditTile(
+                    key = "vazirmatn",
                     title = "Vazirmatn",
-                    subtitle = stringResource(R.string.credit_vazirmatn_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.VAZIRMATN_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_vazirmatn_role),
+                    iconRes = R.drawable.ic_translate_24dp,
+                    tone = BentoToneKind.Pink,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.VAZIRMATN_URL) },
+                ),
+                BentoCreditTile(
+                    key = "rules-dat",
                     title = "v2ray-rules-dat",
-                    subtitle = stringResource(R.string.credit_rules_dat_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2RAY_RULES_DAT_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_rules_dat_role),
+                    iconRes = R.drawable.ic_file_24dp,
+                    tone = BentoToneKind.Surface,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2RAY_RULES_DAT_URL) },
+                ),
+                BentoCreditTile(
+                    key = "loyalsoldier-geoip",
                     title = "Loyalsoldier/geoip",
-                    subtitle = stringResource(R.string.credit_geoip_loyalsoldier_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.LOYALSOLDIER_GEOIP_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_geoip_loyalsoldier_role),
+                    iconRes = R.drawable.ic_public_24dp,
+                    tone = BentoToneKind.Blue,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.LOYALSOLDIER_GEOIP_URL) },
+                ),
+                BentoCreditTile(
+                    key = "v2fly-geoip",
                     title = "v2fly/geoip",
-                    subtitle = stringResource(R.string.credit_geoip_v2fly_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2FLY_GEOIP_URL) }
-                )
-                AboutRowDivider()
-                AboutCreditRow(
+                    role = stringResource(R.string.credit_geoip_v2fly_role),
+                    iconRes = R.drawable.ic_public_24dp,
+                    tone = BentoToneKind.Cyan,
+                    size = BentoTileSize.Small,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2FLY_GEOIP_URL) },
+                ),
+                BentoCreditTile(
+                    key = "v2fly-domain-list",
                     title = "v2fly/domain-list-community",
-                    subtitle = stringResource(R.string.credit_domain_list_role),
-                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2FLY_DOMAIN_LIST_URL) }
-                )
-            }
+                    role = stringResource(R.string.credit_domain_list_role),
+                    iconRes = R.drawable.ic_dns_24dp,
+                    tone = BentoToneKind.Cyan,
+                    size = BentoTileSize.Wide,
+                    onClick = { viewModel.openExternalUrl(context, AppConfig.V2FLY_DOMAIN_LIST_URL) },
+                ),
+            )
+            BentoCreditBoard(
+                tiles = creditTiles,
+                modifier = Modifier.padding(top = 2.dp, bottom = 4.dp),
+            )
 
             Text(
                 text = stringResource(R.string.about_license_note),

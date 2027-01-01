@@ -12,6 +12,8 @@ All notable changes to **CatNG** will be documented in this file.
 - Turned Settings into a searchable Bento tile hub with long-press edit mode (drag reorder, resize Small/Wide/Tall, hide, add hidden tiles sheet, reset) persisted locally, and split the six settings groups plus Navigation into in-activity detail pages with every existing preference binding, validator, root check and system-VPN action retained.
 - Restyled Configs (group tabs, pager, server cards, add/more menus), Resolvers, Thefeed, Subscriptions, Routing, Per-app, config editors and shared form/settings rows with Bento surfaces, pills, rounded fields and tonal icon badges. All existing config types, editors, DNS options and `ResolverListPicker` are unchanged.
 - Added new Bento strings to English and Persian only (other locales fall back to English); no new Gradle dependencies, no native code changes, and CatNG's GPL-3.0/PattNG/v2rayNG credits are untouched.
+- Rebuilt the About credits as a Bento tile board whose tile size and color follow each contribution: CluvexStudio (Aether core and ZedSecure) leads with the full-width accent tile, followed by patterniha and PattNG, Thefeed, UAC and the DNS cores, then every previous credit (v2rayNG, Xray-core, AndroidLibXrayLite, Psiphon, hev-socks5-tunnel, CatNG soar-client, Vazirmatn, routing/GeoIP data and the rest). README and `docs/THIRD_PARTY.md` now carry the same special thanks and ZedSecure layout-inspiration note.
+- Added a light-theme scrim on the Home core-scene card so white stage text stays readable on every scene; Light, Dark, Follow system and dynamic color modes were verified on the API 37 emulator.
 
 ### Added - UAC engines (Xray, Tor, PoW, Direct)
 

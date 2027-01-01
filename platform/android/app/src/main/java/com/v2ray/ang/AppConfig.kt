@@ -161,6 +161,7 @@ object AppConfig {
     const val APP_URL = "$GITHUB_URL/nikan48g/CatNG"
     const val APP_API_URL = "https://api.github.com/repos/nikan48g/CatNG/releases"
     const val APP_ISSUES_URL = "$APP_URL/issues"
+    const val CLUVEXSTUDIO_URL = "$GITHUB_URL/CluvexStudio"
     const val PATTNG_URL = "$GITHUB_URL/patterniha/PattNG"
     const val V2RAYNG_URL = "$GITHUB_URL/2dust/v2rayNG"
     const val XRAY_CORE_URL = "$GITHUB_URL/XTLS/Xray-core"

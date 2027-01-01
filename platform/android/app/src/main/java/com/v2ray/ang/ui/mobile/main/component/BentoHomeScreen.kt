@@ -228,6 +228,11 @@ private fun HomeHeroCard(
         },
         label = "home-hero-dot",
     )
+    // Scenes are drawn light in the light theme; a dark scrim and pill background keep the
+    // white stage copy readable on every core scene.
+    val scrimAlpha = if (c.dark) 0f else 0.55f
+    val chipBackground = if (c.dark) c.chipOnStage else Color.Black.copy(alpha = 0.35f)
+    val detailAlpha = if (c.dark) 0.8f else 0.92f
 
     Box(
         modifier = Modifier
@@ -251,6 +256,13 @@ private fun HomeHeroCard(
             state = sceneState,
             modifier = Modifier.matchParentSize(),
         )
+        if (scrimAlpha > 0f) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(Color.Black.copy(alpha = scrimAlpha)),
+            )
+        }
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -274,7 +286,7 @@ private fun HomeHeroCard(
             ) {
                 BentoPill(
                     text = coreLabel(scene),
-                    container = c.chipOnStage,
+                    container = chipBackground,
                     content = c.onStage,
                     dot = stateDot,
                 )
@@ -293,7 +305,7 @@ private fun HomeHeroCard(
                     ) {
                         BentoPill(
                             text = heroPingText(status),
-                            container = c.chipOnStage,
+                            container = chipBackground,
                             content = c.onStage,
                         )
                     }
@@ -314,7 +326,7 @@ private fun HomeHeroCard(
                 Text(
                     text = stringResource(R.string.bento_no_server_hint),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = c.onStage.copy(alpha = 0.8f),
+                    color = c.onStage.copy(alpha = detailAlpha),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -332,7 +344,7 @@ private fun HomeHeroCard(
                 Text(
                     text = serverProtocolDescription(activeProfile),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = c.onStage.copy(alpha = 0.8f),
+                    color = c.onStage.copy(alpha = detailAlpha),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
