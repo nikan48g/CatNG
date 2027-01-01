@@ -1,0 +1,862 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CatNG</string>
+    <string name="app_widget_name">開關</string>
+    <string name="app_tile_name">開關</string>
+    <string name="app_tile_first_use">首次使用此功能，請使用此應用程式新增伺服器</string>
+    <string name="navigation_drawer_open">開啟導覽匣</string>
+    <string name="navigation_drawer_close">關閉導覽匣</string>
+    <string name="migration_success">資料遷移成功！</string>
+    <string name="action_stop_service">停止服務</string>
+    <string name="action_ok">確定</string>
+    <string name="action_cancel">取消</string>
+    <string name="migration_fail">資料遷移失敗！</string>
+    <string name="pull_down_to_refresh">請下拉重新整理！</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_service">CatNG 服務</string>
+    <string name="notification_channel_subscription_updates">訂閱更新</string>
+    <string name="notification_channel_connection_checks">連線檢查</string>
+    <string name="notification_action_stop_v2ray">停止</string>
+    <string name="toast_permission_denied">無法取得此權限</string>
+    <string name="toast_permission_denied_notification">無法取得此通知權限</string>
+    <string name="notification_action_more">瞭解更多</string>
+    <string name="toast_services_start">啟動服務</string>
+    <string name="toast_services_stop">停止服務</string>
+    <string name="toast_services_success">啟動服務成功</string>
+    <string name="toast_services_failure">啟動服務失敗</string>
+
+    <!--ServerActivity-->
+    <string name="title_server">設定檔</string>
+    <string name="menu_item_add_config">新增設定</string>
+    <string name="menu_item_save_config">儲存設定</string>
+    <string name="menu_item_edit_config">編輯設定檔</string>
+    <string name="menu_item_del_config">刪除設定</string>
+    <string name="menu_item_import_config_qrcode">從 QR Code 匯入設定</string>
+    <string name="menu_item_import_config_clipboard">從剪貼簿匯入設定</string>
+    <string name="menu_item_import_config_local">從本機匯入</string>
+    <string name="menu_item_import_config_policy_group">新增 [策略組]</string>
+    <string name="menu_item_import_config_proxy_chain">新增 [代理鏈]</string>
+    <string name="menu_item_import_config_manually_vmess">新增 [VMess]</string>
+    <string name="menu_item_import_config_manually_vless">新增 [VLESS]</string>
+    <string name="menu_item_import_config_manually_ss">新增 [Shadowsocks]</string>
+    <string name="menu_item_import_config_manually_socks">新增 [SOCKS]</string>
+    <string name="menu_item_import_config_manually_http">新增 [HTTP]</string>
+    <string name="menu_item_import_config_manually_trojan">新增 [Trojan]</string>
+    <string name="menu_item_import_config_manually_wireguard">新增 [WireGuard]</string>
+    <string name="menu_item_import_config_manually_hysteria2">新增 [Hysteria2]</string>
+    <string name="menu_item_import_config_manually_masque">新增 [MASQUE]</string>
+    <string name="confirm_delete_visible_profiles">確定要刪除目前顯示的所有設定檔嗎？</string>
+    <string name="confirm_delete_duplicate_profiles">確定要刪除目前顯示的所有重複設定檔嗎？</string>
+    <string name="confirm_delete_invalid_profiles">請先測試設定檔。確定要刪除目前顯示的所有無效設定檔嗎？</string>
+    <string name="confirm_delete_profile">確定要刪除此設定檔嗎？</string>
+    <string name="confirm_delete_policy_group">確定要刪除此策略組嗎？</string>
+    <string name="confirm_delete_proxy_chain_member">確定要刪除此代理鏈成員嗎？</string>
+    <string name="confirm_delete_routing_rule">確定要刪除此路由規則嗎？</string>
+    <string name="confirm_delete_subscription_group">確定要刪除此訂閱群組嗎？</string>
+    <string name="confirm_delete_asset_file">確定要刪除此資源檔案嗎？</string>
+    <string name="confirm_delete_asset_source">確定要刪除此資源來源嗎？</string>
+    <string name="server_lab_remarks">備註</string>
+    <string name="server_lab_address">位址</string>
+    <string name="server_lab_port">埠</string>
+    <string name="server_lab_id">使用者 ID</string>
+    <string name="server_lab_alterid">alterId</string>
+    <string name="server_lab_security">安全性</string>
+    <string name="server_lab_network">網路</string>
+    <string name="server_lab_more_function">底層傳輸方式 (transport)</string>
+    <string name="server_lab_head_type">標頭類型</string>
+    <string name="server_lab_mode_type">gRPC 傳輸模式 (mode)</string>
+    <string name="server_lab_request_host">要求主機 (host)</string>
+    <string name="server_lab_request_host_http">http host</string>
+    <string name="server_lab_request_host_ws">ws host</string>
+    <string name="server_lab_request_host_httpupgrade">httpupgrade host</string>
+    <string name="server_lab_request_host_xhttp">xhttp host</string>
+    <string name="server_lab_request_host_h2">h2 host</string>
+    <string name="server_lab_request_host_quic">QUIC 加密方式</string>
+    <string name="server_lab_request_host_grpc">gRPC Authority</string>
+    <string name="server_lab_request_host_masque">MASQUE host</string>
+    <string name="server_lab_path">path</string>
+    <string name="server_lab_path_ws">ws path</string>
+    <string name="server_lab_path_httpupgrade">httpupgrade path</string>
+    <string name="server_lab_path_xhttp">xhttp path</string>
+    <string name="server_lab_path_h2">h2 path</string>
+    <string name="server_lab_path_quic">QUIC 加密金鑰</string>
+    <string name="server_lab_path_kcp">kcp seed</string>
+    <string name="server_lab_path_grpc">gRPC serviceName</string>
+    <string name="server_lab_path_masque">MASQUE path</string>
+    <string name="server_lab_stream_security" translatable="false">TLS</string>
+    <string name="server_lab_stream_fingerprint">Fingerprint</string>
+    <string name="server_lab_stream_alpn" translatable="false">ALPN</string>
+    <string name="server_lab_cipher_suites">加密套件 (Cipher Suites)</string>
+    <string name="server_lab_curve_preferences">曲線偏好 (Curve Preferences)</string>
+    <string name="server_lab_enable_session_resumption">工作階段恢復 (Enable Session Resumption)</string>
+    <string name="toast_cipher_suites_need_unsafe">cipherSuites 僅在指紋為 unsafe 時生效。請選擇 unsafe，或清空 cipherSuites。</string>
+    <string name="toast_curve_preferences_need_unsafe">curvePreferences 僅在指紋為 unsafe 時生效。請選擇 unsafe，或清空 curvePreferences。</string>
+    <string name="toast_websocket_alpn_http1_only">WebSocket 和 HTTPUpgrade 僅在 alpn 為 http/1.1 或為空時才能連線。請選擇 http/1.1，或留空 alpn。</string>
+    <string name="server_lab_allow_insecure">跳過憑證驗證 (allowInsecure)</string>
+    <string name="server_lab_sni" translatable="false">SNI</string>
+    <string name="server_lab_address3">伺服器位址</string>
+    <string name="server_lab_port3">伺服器埠</string>
+    <string name="server_lab_id3">密碼</string>
+    <string name="server_lab_security3">加密方式</string>
+    <string name="server_lab_id4">密碼 (可選)</string>
+    <string name="server_lab_security4">使用者名稱 (可選)</string>
+    <string name="server_lab_encryption">加密 (encryption)</string>
+    <string name="server_lab_flow">流量控制 (flow)</string>
+    <string name="server_lab_public_key">PublicKey</string>
+    <string name="server_lab_preshared_key">PreSharedKey（可選）</string>
+    <string name="server_lab_short_id">ShortId</string>
+    <string name="server_lab_spider_x" translatable="false">SpiderX</string>
+    <string name="server_lab_mldsa65_verify" translatable="false">mldsa65Verify</string>
+    <string name="server_lab_secret_key">SecretKey</string>
+    <string name="server_lab_reserved">Reserved (可選，逗號隔開)</string>
+    <string name="server_lab_local_address">本機位址 (可選 IPv4/IPv6，逗號隔開)</string>
+    <string name="server_lab_local_address_hint">留空時預設使用 %1$s。僅在啟用 IPv6 時才使用 IPv6 位址。</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_masque_warp_private_key">WARP PrivateKey</string>
+    <string name="server_lab_masque_warp_public_key">WARP PublicKey</string>
+    <string name="server_lab_local_mtu">MTU（可選，預設 1420）</string>
+    <string name="server_lab_remote_dns">remoteDNS(選填,多個 IPv4/IPv6 位址以逗號分隔)</string>
+    <string name="server_lab_remote_dns_hint">留空時預設使用 %1$s。僅在啟用 IPv6 時才使用 IPv6 位址。</string>
+    <string name="server_lab_kcp_mtu">mKCP MTU（可選，預設 1350）</string>
+    <string name="server_lab_kcp_tti">mKCP TTI（可選，預設 50 毫秒）</string>
+    <string name="toast_success">成功</string>
+    <string name="toast_failure">失敗</string>
+    <string name="toast_none_data">無資料</string>
+    <string name="toast_incorrect_protocol">通訊協定不正確</string>
+    <string name="toast_decoding_failed">解碼失敗</string>
+    <string name="title_file_chooser">選取一個設定檔</string>
+    <string name="toast_require_file_manager">請安裝檔案總管。</string>
+    <string name="server_customize_config">自訂設定</string>
+    <string name="toast_config_file_invalid">無效設定</string>
+    <string name="server_lab_content">內容</string>
+    <string name="toast_none_data_clipboard">剪貼簿內無資料</string>
+    <string name="toast_invalid_url">URL 無效</string>
+    <string name="toast_insecure_url_protocol">請不要使用不安全的 HTTP 協定訂閱位址</string>
+    <string name="server_lab_need_inbound">請確保入站連接埠與設定一致</string>
+    <string name="toast_malformed_json">設定檔格式不正確。</string>
+    <string name="server_lab_request_host6">Host (SNI) (可選)</string>
+    <string name="toast_action_not_allowed">禁止此項操作</string>
+    <string name="server_obfs_password">混淆密碼</string>
+    <string name="server_obfs_type">混淆類型</string>
+    <string name="server_lab_min_packet_size">最小數據包大小（可選，默認 512）</string>
+    <string name="server_lab_max_packet_size">最大數據包大小（可選，默認 1200）</string>
+    <string name="server_lab_port_hop">跳躍連接埠 (會覆蓋伺服器連接埠)</string>
+    <string name="server_lab_port_hop_interval">連接埠跳躍間隔 (秒)</string>
+    <string name="server_lab_bandwidth_down">下載頻寬（支援的單位：k/m/g/t）</string>
+    <string name="server_lab_bandwidth_up">上傳頻寬（支援的單位：k/m/g/t）</string>
+    <string name="server_lab_xhttp_mode">XHTTP 模式</string>
+    <string name="server_lab_xhttp_extra">XHTTP Extra 原始 JSON，格式： { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">xdrive 服務</string>
+    <string name="server_lab_xdrive_remote_folder">xdrive 遠端資料夾</string>
+    <string name="server_lab_xdrive_secrets">xdrive 金鑰，以逗號分隔 (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">xdrive Extra 原始 JSON，格式： { XDriveObject } (s3, template, xmux…)</string>
+    <string name="server_lab_final_mask">finalMask 原始 JSON，格式：{ FinalMaskObject }</string>
+    <string name="preset_replace_title">取代 %1$s？</string>
+    <string name="preset_replace_message">目前的 %1$s 不在清單中，取代後將遺失。要取代為 %2$s 嗎？</string>
+    <string name="preset_action_replace">取代</string>
+    <string name="preset_default">預設</string>
+    <string name="acc_choose_preset">選擇現成的 %1$s</string>
+    <string name="server_lab_dial_mode" translatable="false">dialMode</string>
+    <string name="server_lab_tcp_user_timeout" translatable="false">tcpUserTimeout</string>
+    <string name="server_hint_tcp_user_timeout">毫秒（例如 10000）。留空則使用系統預設值</string>
+    <string name="aether_lab_exit_tcp_user_timeout" translatable="false">exit-node tcpUserTimeout</string>
+    <string name="server_lab_ech_config_list" translatable="false">echConfigList</string>
+    <string name="server_lab_ech_outbound">echOutbound 原始 JSON，格式：{ OutboundObject }</string>
+    <string name="toast_ech_outbound_needs_ech_config_list">echOutbound 需要填寫 echConfigList</string>
+    <string name="toast_ech_outbound_invalid_tag">echOutbound 必須包含非空的 \"tag\"，不能是 direct 或 block，且不能以 proxy 開頭</string>
+    <string name="toast_ech_outbound_tag_conflict">echOutbound 的 tag \"%1$s\" 已被其他出站使用</string>
+    <string name="server_lab_verify_peer_cert_by_name">Verify peer cert by name</string>
+    <string name="server_lab_pinned_ca256">憑證指紋 (SHA-256)</string>
+    <string name="server_lab_browser_dialer">啟用 Browser Dialer</string>
+    <string name="server_lab_browser_dialer_tip">僅支援 xhttp (packet-up) 和 ws 出站；與 TLS 相關的設定可能會被忽略或發生衝突</string>
+    <string name="toast_allow_insecure_deprecated">目前節點使用未加密連線，您的通訊可能會被威權政府掌控的網路中間設施直接查看\n為了安全，此類節點無法使用 26.2.6+ 版本的 Xray 核心連線\n如果是自建節點，請啟用 TLS 等安全加密，或固定憑證 pinnedCA256\n如果是服務供應商的節點，請聯絡供應商完成技術升級。若供應商拒絕配合，建議改用更重視使用者安全的供應商\n如需更多資訊，請造訪 https://github.com/2dust/v2rayN/discussions/9460</string>
+    <string name="pinned_ca256_action_fetch">取得憑證指紋</string>
+    <string name="toast_fetch_cert_sha256_success">已成功取得憑證指紋</string>
+    <string name="toast_fetch_cert_sha256_failed">無法取得憑證指紋</string>
+
+    <!-- UserAssetActivity -->
+    <string name="toast_asset_copy_failed">檔案複製失敗，請使用檔案總管</string>
+    <string name="menu_item_add_asset">新增資源</string>
+    <string name="menu_item_add_file">新增檔案</string>
+    <string name="menu_item_add_url">新增 URL</string>
+    <string name="menu_item_scan_qrcode">掃描 QR Code</string>
+    <string name="action_start_scan">開始掃描</string>
+    <string name="action_stop_scan">停止掃描</string>
+    <string name="action_torch">手電筒</string>
+    <string name="action_select_image">選擇圖片</string>
+    <string name="title_url" translatable="false">URL</string>
+    <string name="menu_item_download_file">下載檔案</string>
+    <string name="title_user_asset_add_url">新增資源 URL</string>
+    <string name="msg_file_not_found">找不到檔案</string>
+    <string name="msg_remark_is_duplicate">名稱已存在</string>
+    <string name="asset_geo_files_sources">Geo 檔案來源 (可選)</string>
+
+    <!-- PerAppProxyActivity -->
+    <string name="msg_dialog_progress">載入</string>
+    <string name="menu_item_search">搜尋</string>
+    <string name="menu_item_select_all">全選</string>
+    <string name="menu_item_invert_selection">反向選取</string>
+    <string name="msg_enter_keywords">輸入關鍵字</string>
+    <string name="switch_bypass_apps_mode">略過模式</string>
+    <string name="menu_item_select_proxy_app">自動選取需要使用代理的應用程式</string>
+    <string name="msg_downloading_content">正在下載內容</string>
+    <string name="menu_item_export_proxy_app">匯出至剪貼簿</string>
+    <string name="menu_item_import_proxy_app">從剪貼簿匯入</string>
+    <string name="per_app_proxy_settings">個別應用程式設定</string>
+    <string name="per_app_proxy_settings_enable">啟用個別應用程式代理</string>
+    <string name="app_picker_unknown_app">未知應用程式（無法識別 UID）</string>
+
+    <!-- Preferences -->
+    <string name="title_settings">設定</string>
+    <string name="title_advanced">進階</string>
+    <string name="title_core_settings">核心設定</string>
+    <string name="title_vpn_settings">VPN 設定</string>
+    <string name="title_pref_per_app_proxy">個別應用程式代理</string>
+    <string name="action_info">資訊</string>
+    <string name="summary_pref_per_app_proxy">一般：已勾選的應用程式使用代理，未勾選的應用程式直接連線；\n繞行模式：已勾選的應用程式直接連線，未勾選的應用程式使用代理。\n選單中可自動選取需要使用代理的應用程式。</string>
+    <string name="title_pref_is_booted">裝置開機後自動連線</string>
+    <string name="summary_pref_is_booted">裝置開機後自動連線至所選伺服器。Android 可能會限制背景啟動。</string>
+    <string name="title_system_vpn_settings">系統 VPN 設定</string>
+    <string name="summary_system_vpn_settings">開啟 Android VPN 設定，設定永遠開啟的 VPN（若此裝置支援）。</string>
+    <string name="toast_system_vpn_settings_unavailable">系統 VPN 設定無法使用。</string>
+
+
+    <string name="subscription_updater_job_tips">任務將在背景執行，通知中會顯示進度資訊。</string>
+    <string name="title_pref_auto_test_after_update_subscription">更新訂閱後自動測試</string>
+    <string name="summary_pref_auto_test_after_update_subscription">自動測試需要較長時間。</string>
+    <string name="title_pref_auto_remove_invalid_after_test">測試後自動刪除無效設定</string>
+    <string name="summary_pref_auto_remove_invalid_after_test">刪除的設定無法復原</string>
+    <string name="title_pref_auto_sort_after_test">測試後自動排序</string>
+    <string name="summary_pref_auto_sort_after_test">測試結果可能不準確</string>
+
+    <string name="title_mux_settings">Mux 設定</string>
+    <string name="server_lab_mux_enabled">啟用 Mux 多路復用</string>
+    <string name="server_lab_summary_mux_enabled">Lowers handshake latency, but may reduce throughput for streaming, downloads, or speed tests</string>
+    <string name="server_lab_mux_max_inner_conns">TCP 最大內部連線數</string>
+    <string name="server_lab_mux_max_reuse_times">TCP 最大重複使用次數</string>
+    <string name="server_lab_mux_xudp_max_inner_conns">XUDP 最大內部連線數</string>
+    <string name="server_lab_mux_xudp_max_reuse_times">XUDP 最大重複使用次數</string>
+    <string name="server_lab_mux_xudp_proxy_udp443">UDP/443 流量處理方式</string>
+    <string-array name="mux_xudp_quic_entries">
+        <item>拒絕</item>
+        <item>允許</item>
+        <item>略過</item>
+    </string-array>
+
+    <string name="title_pref_speed_enabled">啟用速度顯示</string>
+    <string name="summary_pref_speed_enabled">在通知中顯示目前速度。\n圖示會指出代理流量或直接連線流量何者較多。</string>
+
+    <string name="title_pref_sniffing_enabled">啟用流量探測 (Sniffing)</string>
+    <string name="summary_pref_sniffing_enabled">從流量中探測目標網域（預設啟用）。</string>
+    <string name="title_pref_route_only_enabled">啟用 routeOnly</string>
+    <string name="summary_pref_route_only_enabled">將嗅探得到的網域只用於路由，代理目標位址仍為 IP</string>
+
+    <string name="title_pref_local_dns_enabled">啟用本機 DNS</string>
+    <string name="summary_pref_local_dns_enabled">DNS 由核心的 DNS 模組處理（若需要路由略過區域網路和中國大陸位址，建議啟用）。</string>
+
+    <string name="title_pref_fake_dns_enabled">啟用偽造 DNS (FakeDNS)</string>
+    <string name="summary_pref_fake_dns_enabled">FakeDNS 解析網域時會傳回虛構的 IP 位址（速度較快，但可能不適用於部分應用程式）。</string>
+
+    <string name="title_pref_ipv6_enabled">啟用 IPv6</string>
+    <string name="summary_pref_ipv6_enabled">為 VPN 介面新增 IPv6 位址和路由</string>
+
+    <string name="title_pref_prefer_ipv6">IPv6 偏好</string>
+    <string name="summary_pref_prefer_ipv6">解析網域名稱時優先使用 IPv6 位址</string>
+
+    <string name="title_pref_remote_dns">遠端 DNS（UDP/TCP/HTTPS/QUIC，可選）</string>
+    <string name="summary_pref_remote_dns" translatable="false">DNS</string>
+
+    <string name="title_pref_vpn_dns">VPN DNS（僅支援 IPv4/IPv6）</string>
+    <string name="title_pref_vpn_bypass_lan">VPN 是否繞過區域網路</string>
+
+    <string name="title_pref_vpn_interface_address">VPN 介面位址</string>
+
+    <string name="title_pref_vpn_mtu">VPN MTU (預設 1500)</string>
+
+
+    <string name="title_pref_domestic_dns">直接連線 DNS（可選）</string>
+    <string name="summary_pref_domestic_dns" translatable="false">DNS</string>
+
+    <string name="title_pref_dns_validate_region">Validate Region</string>
+    <string name="summary_pref_dns_validate_region">Check the region of local DNS results and fall back to remote DNS on mismatch.</string>
+
+    <string name="title_dns_parallel_query">DNS Parallel Query</string>
+    <string name="summary_dns_parallel_query">Query multiple DNS servers in parallel and use the fastest response.</string>
+    <string name="title_dns_serve_stale">DNS Serve Stale</string>
+    <string name="summary_dns_serve_stale">When enabled, reduces DNS lookup waits; expired results are still used while the latest result is fetched.</string>
+
+    <string name="title_pref_dns_hosts">DNS 主機對應（格式：domain:address,…）</string>
+    <string name="summary_pref_dns_hosts">domain:address,…</string>
+
+    <string name="title_pref_delay_test_url">真連接延遲測試 URL</string>
+    <string name="summary_pref_delay_test_url" translatable="false">URL</string>
+    <string name="title_pref_real_ping_concurrency">同時執行的真實延遲測試數</string>
+
+    <string name="title_pref_ip_api_url">目前連線資訊測試 URL</string>
+    <string name="summary_pref_ip_api_url" translatable="false">URL</string>
+
+    <string name="title_pref_proxy_sharing_enabled">允許來自區域網路的連線</string>
+    <string name="summary_pref_proxy_sharing_enabled">其他裝置可以透過您的 IP 位址連線到本機代理。請只在受信任的網路中啟用，以避免未經授權的連線。</string>
+    <string name="toast_warning_pref_proxysharing_short">已允許來自區域網路的連線。請確認目前使用的是受信任的網路。</string>
+
+    <string name="title_pref_socks_port">本機代理埠</string>
+    <string name="title_pref_aether_listen_port">Aether 監聽連接埠</string>
+    <string name="title_pref_enable_local_proxy">啟用本機代理</string>
+    <string name="summary_pref_enable_local_proxy">停用時不會提供 SOCKS 代理，因此訂閱更新等操作無法使用代理。</string>
+    <string name="title_pref_socks_enable_udp" translatable="false">SOCKS5 UDP</string>
+    <string name="summary_pref_socks_enable_udp">使用 UDP 時，SOCKS5 驗證並不完全安全。</string>
+    <string name="summary_pref_socks_port">本機代理埠</string>
+    <string name="title_pref_dynamic_socks_port">啟用動態本機代理埠</string>
+    <string name="summary_pref_dynamic_socks_port">為每個輸入連線（inbound）使用隨機的本機代理埠</string>
+    <string name="title_pref_socks_username">本機代理使用者名稱（可選）</string>
+    <string name="summary_pref_socks_username">使用者名稱</string>
+    <string name="title_pref_socks_password">本機代理密碼（可選）</string>
+    <string name="summary_pref_socks_password">密碼</string>
+
+    <string name="title_pref_local_dns_port">本機 DNS 埠</string>
+    <string name="summary_pref_local_dns_port">本機 DNS 埠</string>
+
+    <string name="title_pref_confirm_remove">刪除設定檔確認</string>
+    <string name="summary_pref_confirm_remove">刪除設定檔時是否要求使用者再次確認</string>
+
+
+    <string name="title_pref_append_http_proxy">將 HTTP 代理加入 VPN</string>
+    <string name="summary_pref_append_http_proxy">瀏覽器和部分支援的應用程式會直接使用 HTTP 代理，而不經過虛擬網路介面（Android 10+）。</string>
+
+    <string name="title_pref_double_column_display">啟用雙列顯示</string>
+    <string name="summary_pref_double_column_display">設定檔清單以雙列顯示，允許在螢幕上顯示更多內容。</string>
+
+    <string name="title_pref_group_all_display">顯示「全部」群組分頁</string>
+    <string name="summary_pref_group_all_display">在一個分頁中彙整所有訂閱群組的設定檔。</string>
+
+    <!-- AboutActivity -->
+    <string name="title_pref_feedback">意見回饋</string>
+    <string name="summary_pref_feedback">前往 GitHub 提出改進建議或回報錯誤</string>
+    <string name="summary_pref_tg_group">加入 Telegram 群組</string>
+    <string name="toast_tg_app_not_found">找不到 Telegram 應用程式</string>
+    <string name="title_privacy_policy">隱私權政策</string>
+    <string name="title_qr_code">QR Code</string>
+    <string name="title_about">關於</string>
+    <string name="title_source_code">原始碼</string>
+    <string name="title_oss_license">開放原始碼授權</string>
+    <string name="title_translators">翻譯貢獻者</string>
+    <string name="title_tg_channel">Telegram 頻道</string>
+    <string name="title_donate">捐贈</string>
+
+    <string name="title_pref_promotion">推廣</string>
+
+    <string name="title_pref_auto_update_subscription">自動更新訂閱</string>
+    <string name="summary_pref_auto_update_subscription">在背景依指定間隔自動更新訂閱。此功能可能因裝置而無法穩定運作。</string>
+    <string name="title_pref_auto_update_interval">自動更新間隔（分鐘，最小值 15）</string>
+
+    <string name="title_core_loglevel">記錄層級</string>
+    <string name="title_outbound_domain_resolve_method">出站網域預解析方式 (outbound)</string>
+    <string name="title_mode">模式</string>
+    <string name="title_mode_help">輕觸以檢視說明</string>
+    <string name="title_language">語言</string>
+    <string name="title_ui_settings">介面顯示設定</string>
+    <string name="title_pref_ui_mode_night">深色模式</string>
+    <string name="title_pref_dynamic_color">開啟莫奈取色</string>
+    <string name="summary_pref_dynamic_color">僅在 Android 12+ 裝置上工作</string>
+    <string name="title_pref_use_hev_tunnel">啟用 Hev TUN 功能</string>
+    <string name="summary_pref_use_hev_tunnel">啟用後，TUN 會使用 hev-socks5-tunnel；否則使用 xray-core。</string>
+    <string name="title_pref_hev_tunnel_loglevel">Hev TUN 日誌層級</string>
+    <string name="title_pref_hev_tunnel_rw_timeout">Hev TUN 讀寫逾時（秒；TCP/UDP 預設 300/60）</string>
+    <string name="title_mode_settings">模式設定</string>
+    <string name="title_root_mode_enabled">啟用 Root 模式 (僅限 Root 使用者)</string>
+    <string name="summary_root_mode_enabled">使用 Root 權限實作底層透明代理。Root 模式不使用 Android 的 VPN 服務，而是直接處理網路流量。啟用期間，一般模式、個別應用程式路由及相關 VPN 設定不會生效。</string>
+    <string name="toast_root_required">此功能需要 Root 權限</string>
+    <string name="title_root_lan_sharing">與區域網路 / 熱點裝置共用 VPN (僅限 Root 使用者)</string>
+    <string name="summary_root_lan_sharing">將 Wi-Fi 熱點和 USB 網路共享裝置的流量透過 VPN 轉送。</string>
+
+    <string name="title_logcat" translatable="false">Logcat</string>
+    <string name="logcat_copy">複製</string>
+    <string name="logcat_clear">清除</string>
+    <string name="logcat_update">更新</string>
+    <string name="logcat_share">分享日誌</string>
+    <string name="title_service_restart">重新啟動服務</string>
+    <string name="title_del_all_config">刪除所有設定</string>
+    <string name="title_del_duplicate_config">刪除重複設定</string>
+    <string name="title_del_invalid_config">刪除無效設定</string>
+    <string name="title_export_all">將設定匯出至剪貼簿</string>
+    <string name="title_sub_setting">訂閱分組</string>
+    <string name="action_add_subscription">新增訂閱</string>
+    <string name="action_share">分享</string>
+    <string name="action_update_subscriptions">更新訂閱</string>
+    <string name="sub_setting_remarks">備註</string>
+    <string name="sub_setting_url">URL（可選）</string>
+    <string name="sub_setting_user_agent" translatable="false">User Agent</string>
+    <string name="sub_setting_request_headers">請求標頭（JSON 格式）</string>
+    <string name="sub_setting_filter">備註篩選條件（正規表示式）</string>
+    <string name="sub_setting_override_address">覆蓋位址</string>
+    <string name="sub_setting_override_port">覆蓋埠</string>
+    <string name="sub_setting_override_tip">留空則保留訂閱中的值</string>
+    <string name="sub_setting_enable">啟用更新</string>
+    <string name="sub_auto_update">啟用自動更新</string>
+    <string name="sub_allow_insecure_url">允許不安全的 HTTP 位址</string>
+    <string name="sub_setting_pre_profile">前置代理設定檔别名</string>
+    <string name="sub_setting_next_profile">落地代理設定檔別名</string>
+    <string name="sub_setting_pre_profile_tip">請確保設定檔別名存在且唯一</string>
+    <string name="sub_setting_entry_proxy_tip">所選代理會加在此訂閱中每個設定檔之前，作為該設定檔代理鏈的入口節點。</string>
+    <string name="sub_setting_exit_proxy_tip">所選代理會加在此訂閱中每個設定檔之後，作為該設定檔代理鏈的出口節點。</string>
+    <string name="toast_invalid_update_interval">更新間隔無效，最小值為 15 分鐘。</string>
+    <string name="toast_invalid_override_port">覆蓋埠無效，請輸入 1 到 65535 之間的數字。</string>
+    <string name="title_sub_update">更新訂閱</string>
+    <string name="title_sub_update_more">更新訂閱（更多）</string>
+    <string name="title_ping_all_server">測試 TCP 延遲（TCPing）</string>
+    <string name="title_real_ping_all_server">測試真連接延遲</string>
+    <string name="title_user_asset_setting">資源檔案</string>
+    <string name="title_sort_by_test_results">依測試結果排序</string>
+    <string name="title_filter_config">篩選設定</string>
+    <string name="filter_config_all">所有</string>
+    <string name="summary_scan_qrcode">點一下螢幕以開啟相機並掃描</string>
+    <string name="title_del_duplicate_config_count">刪除 %d 個重複設定</string>
+    <string name="title_del_config_count">刪除 %d 個設定</string>
+    <string name="title_import_config_count">匯入 %d 個設定</string>
+    <string name="title_export_config_count">匯出 %d 個設定</string>
+    <plurals name="title_update_config_count">
+        <item quantity="other">已更新 %1$d 個設定</item>
+    </plurals>
+    <plurals name="title_update_asset_count">
+        <item quantity="other">已更新 %1$d 個資源檔案</item>
+    </plurals>
+    <string name="title_update_subscription_result">更新了 %1$d 個設定（%2$d 個成功，%3$d 個失敗，%4$d 個跳過）</string>
+    <string name="title_update_subscription_no_subscription">無訂閱</string>
+    <string name="toast_server_not_found_in_group">目前群組中找不到所選伺服器</string>
+    <string name="title_locate_selected_config">尋找所選設定檔</string>
+
+    <string name="tasker_start_service">啟動服務</string>
+    <string name="tasker_setting_confirm">確定</string>
+
+    <!-- RoutingSettingActivity -->
+    <string name="routing_settings_domain_strategy">網域策略</string>
+    <string name="routing_settings_title">路由設定</string>
+    <string name="routing_settings_tips">一條規則只有在所有已設定的比對條件同時符合時才會生效（AND）。規則會由上而下檢查，並套用第一條符合的規則。</string>
+    <string name="routing_settings_comma_tip">多個項目請用逗號（,）分隔。</string>
+    <string name="routing_settings_save">儲存</string>
+    <string name="routing_settings_delete">清除</string>
+    <string name="routing_settings_rule_title">路由規則設定</string>
+    <string name="routing_settings_add_rule">新增規則</string>
+    <string name="routing_settings_import_predefined_rulesets">匯入預先定義的規則集</string>
+    <string name="routing_settings_import_rulesets_tip">將刪除現有的規則集。確定要繼續嗎？</string>
+    <string name="routing_settings_import_rulesets_from_clipboard">從剪貼簿匯入規則集</string>
+    <string name="routing_settings_import_rulesets_from_qrcode">從 QR Code 匯入規則集</string>
+    <string name="routing_settings_export_rulesets_to_clipboard">匯出規則集至剪貼簿</string>
+    <string name="routing_settings_locked">鎖定中，匯入預設時不刪除此規則</string>
+    <string name="routing_settings_enable_rule">啟用規則</string>
+    <string name="routing_settings_domain" translatable="false">domain</string>
+    <string name="routing_settings_ip" translatable="false">ip</string>
+    <string name="routing_settings_process">process (套件名稱 — 僅在使用 Xray TUN、開啟 routeOnly 且 Android 10+ 時可用)</string>
+    <string name="routing_settings_process_select">選取套件名稱</string>
+    <string name="routing_settings_port" translatable="false">port</string>
+    <string name="routing_settings_protocol" translatable="false">protocol</string>
+    <string name="routing_settings_protocol_tip" translatable="false">[http,tls,bittorrent]</string>
+    <string name="routing_settings_network" translatable="false">network</string>
+    <string name="routing_settings_outbound_tag_hint">proxy / direct / block / &lt;%1$s&gt;</string>
+    <string name="routing_settings_outbound_tag" translatable="false">outboundTag</string>
+
+    <string name="connection_test_pending">"測試連線能力"</string>
+    <string name="connection_test_testing">"測試中……"</string>
+    <string name="connection_test_testing_count">正在測試 %d 個設定…</string>
+    <string name="connection_test_available">"連線成功：延遲 %1$s"</string>
+    <string name="server_test_delay_value">%1$d ms</string>
+    <string name="connection_test_error">連線測試失敗：%s</string>
+    <string name="connection_test_fail">"無法使用網際網路"</string>
+    <string name="connection_test_error_status_code">錯誤碼：#%d</string>
+    <string name="connection_connected">"已連線。輕觸以檢查連線。"</string>
+    <string name="connection_not_connected">"未連線"</string>
+    <string name="connection_running_task_left">正在執行的測試：%s</string>
+
+    <string name="import_subscription_success">匯入訂閱成功</string>
+    <string name="import_subscription_failure">匯入訂閱失敗</string>
+    <string name="title_pref_hysteria_port_hopping_interval">連接埠跳躍間隔 (秒或最小值-最大值)</string>
+    <string name="title_observatory_settings">連線觀測設定 (Observatory)</string>
+    <string name="title_pref_observatory_least_ping_interval">leastPing 探測間隔</string>
+    <string name="title_pref_observatory_least_load_interval">leastLoad 探測間隔</string>
+    <string name="title_pref_observatory_least_load_method">leastLoad HTTP 方法</string>
+    <string name="title_pref_observatory_least_load_sampling">leastLoad 取樣數量</string>
+    <string name="title_pref_observatory_least_load_timeout">leastLoad 探測逾時</string>
+    <string name="toast_invalid_observatory_duration">期間無效。請使用 3m 或 30s 之類的值。</string>
+    <string name="toast_invalid_observatory_sampling">取樣數量無效。請使用正數。</string>
+    <string name="toast_invalid_aether_listen_port">Aether 監聽連接埠請使用 1024 到 65532 之間的連接埠</string>
+    <string name="toast_aether_listen_port_local_proxy">Aether 監聽連接埠及其後的三個連接埠不能包含本機代理連接埠</string>
+
+    <string name="update_check_for_update">檢查更新</string>
+    <string name="update_already_latest_version">目前已是最新版本</string>
+    <string name="update_new_version_found">發現新版本：%s</string>
+    <string name="update_now">立即更新</string>
+    <string name="update_check_pre_release">檢查預發行版本</string>
+    <string name="update_checking_for_update">正在檢查更新中…</string>
+
+    <string name="title_policy_group_type">策略群組類型</string>
+    <string name="title_policy_group_subscription_id">來自訂閱群組</string>
+    <string name="title_policy_group_subscription_filter">備註正規表示式篩選</string>
+    <string name="title_policy_group_test_outbounds">測試出站 (outbounds)</string>
+    <string name="title_policy_group_fallback">備用出站 (outbound，選填)</string>
+
+    <string name="server_proxy_chain_members">代理鏈成員</string>
+    <string name="server_proxy_chain_pick_members">點此選擇成員</string>
+    <string name="server_proxy_chain_member_unselected">請選擇成員</string>
+    <string name="server_proxy_chain_members_unselected">請為代理鏈中的每一列選擇成員</string>
+    <string name="server_proxy_chain_members_insufficient">成員數量不足</string>
+
+    <!-- BackupActivity -->
+    <string name="title_configuration_backup_restore">備份與還原</string>
+    <string name="title_configuration_backup">備份設定</string>
+    <string name="title_configuration_restore">還原設定</string>
+    <string name="title_profile_storage_cleanup">修復設定檔儲存空間</string>
+    <string name="summary_profile_storage_cleanup">刪除未使用的設定檔資料</string>
+    <string name="message_profile_storage_cleanup">要刪除已不再由任何群組使用的設定檔資料嗎？目前選取的設定檔，以及無法安全判定為未使用的資料，都會予以保留。</string>
+    <string name="toast_profile_storage_cleanup">已刪除未使用的設定檔：%1$d</string>
+    <string name="toast_profile_storage_cleanup_skipped">無法安全判定哪些設定檔資料未被使用。未刪除任何資料。</string>
+    <string name="title_configuration_share">分享設定</string>
+    <string name="title_webdav_config_setting">WebDAV 設定</string>
+    <string name="title_webdav_config_setting_unknown">請先設定 WebDAV</string>
+    <string name="title_webdav_url">WebDAV 伺服器 URL</string>
+    <string name="title_webdav_user">使用者名稱</string>
+    <string name="title_webdav_pass">密碼</string>
+    <string name="title_webdav_remote_path">遠端目錄（可選）</string>
+
+    <string name="share_method_qrcode">QR Code</string>
+    <string name="share_method_clipboard">複製設定連結</string>
+    <string name="share_method_full_content">複製完整設定</string>
+    <string name="action_edit">編輯</string>
+    <string name="action_delete">刪除</string>
+    <string name="action_close">關閉</string>
+
+    <string name="share_subscription_qrcode">QR Code</string>
+    <string name="share_subscription_clipboard">匯出至剪貼簿</string>
+
+    <string-array name="mode_entries">
+        <item>VPN</item>
+        <item>僅代理</item>
+    </string-array>
+
+    <string-array name="browser_dialer_mode">
+        <item>停用</item>
+        <item>OkHttp</item>
+        <item>WebView</item>
+    </string-array>
+
+    <string-array name="ui_mode_night">
+        <item>跟隨系統</item>
+        <item>淺色</item>
+        <item>深色</item>
+    </string-array>
+
+    <string name="routing_preset_china_whitelist">中國大陸白名單</string>
+    <string name="routing_preset_china_blacklist">中國大陸黑名單</string>
+    <string name="routing_preset_global">全域</string>
+    <string name="routing_preset_iran_whitelist">伊朗白名單</string>
+    <string name="routing_preset_russia_whitelist">俄羅斯白名單</string>
+
+    <string-array name="vpn_bypass_lan">
+        <item>跟隨設定檔</item>
+        <item>繞過</item>
+        <item>不繞過</item>
+    </string-array>
+
+    <string-array name="outbound_domain_resolve_method">
+        <item>不解析</item>
+        <item>解析後加入 DNS Hosts</item>
+        <item>解析後替換原網域名稱</item>
+    </string-array>
+
+    <string-array name="policy_group_type">
+        <item>最低延遲 (leastPing)</item>
+        <item>最低負載 (leastLoad)</item>
+        <item>隨機選擇 (random)</item>
+        <item>輪詢 (roundRobin)</item>
+    </string-array>
+
+    <string name="backup_location_local">本機</string>
+    <string name="backup_location_webdav" translatable="false">WebDAV</string>
+
+    <string name="acc_refresh">重新整理日誌</string>
+    <string name="toast_permission_denied_for">未授予 %1$s 權限</string>
+    <string name="acc_add_subscription">新增訂閱</string>
+    <string name="toast_malformed_json_detail">設定檔格式不正確：%1$s</string>
+    <string name="acc_add_asset">新增資源來源</string>
+    <string name="acc_download_file">下載資源檔案</string>
+    <string name="acc_qr_code">QR Code</string>
+    <string name="acc_copy_log">複製日誌</string>
+    <string name="acc_copy_address">複製 %1$s 位址</string>
+    <string name="acc_clear_log">清除日誌</string>
+    <string name="acc_add_rule">新增路由規則</string>
+    <string name="acc_start">啟動服務</string>
+    <string name="acc_stop">停止服務</string>
+    <string name="acc_back">返回</string>
+    <string name="acc_search">搜尋</string>
+    <string name="acc_invalid_field_value">值無效</string>
+    <string name="acc_add">新增設定</string>
+    <string name="acc_more">更多選項</string>
+    <string name="acc_selected_server">Selected</string>
+    <string name="acc_share_subscription">分享訂閱連結</string>
+    <string name="acc_share_log">分享日誌</string>
+    <string name="acc_remove">移除代理鏈成員</string>
+    <string name="acc_add_member">新增代理鏈成員</string>
+    <string name="acc_start_scanner">啟動 QR Code 掃描器</string>
+    <string name="acc_stop_scanner">停止 QR Code 掃描器</string>
+    <string name="acc_turn_torch_on">開啟手電筒</string>
+    <string name="acc_turn_torch_off">關閉手電筒</string>
+    <string name="acc_select_image">選取要掃描的圖片</string>
+    <string name="acc_locked">匯入預設時保留此規則</string>
+    <string name="acc_open_menu">開啟導覽選單</string>
+    <string name="acc_edit">編輯</string>
+    <string name="acc_delete">刪除</string>
+    <string name="acc_save">儲存</string>
+    <string name="acc_update_subscriptions">更新訂閱</string>
+    <string name="acc_per_app_proxy_information">個別應用程式代理資訊</string>
+    <string name="permission_camera">相機</string>
+    <string name="permission_notification">通知</string>
+    <string name="permission_local_network">區域網路</string>
+    <string name="subscription_update_updating">正在更新訂閱：%1$s</string>
+    <string name="subscription_update_progress">正在測試 %2$s：%1$s</string>
+    <string name="tasker_blurb_start">啟動 %1$s</string>
+    <string name="tasker_blurb_stop">停止 %1$s</string>
+    <string name="connection_test_empty_message">沒有詳細資訊</string>
+    <string name="value_unknown">未知</string>
+    <string name="aether_lab_protocol">協定</string>
+    <string name="aether_lab_transport">傳輸</string>
+    <string name="aether_lab_masque_sni">MASQUE 伺服器名稱 (SNI)</string>
+    <string name="aether_hint_masque_sni">一個名稱、以逗號分隔的清單，或 auto（使用 Cloudflare 自己的名稱）；掃描會把有回應的名稱放到最前</string>
+    <string name="aether_lab_scan_mode">掃描模式</string>
+    <string name="aether_lab_obfuscation">混淆</string>
+    <string name="aether_lab_ip_version">IP 版本</string>
+    <string name="aether_lab_exit_final_mask">exit-node 的 finalMask 原始 JSON，格式：{ FinalMaskObject }</string>
+    <string name="aether_exit_node_freedom">freedom（預設）</string>
+    <string name="label_numbered">%1$s（%2$d）</string>
+    <string name="aether_hint_exit_node">核心經由此設定檔的出站向外連線，如同經由代理鏈的一跳；下方的 finalMask、dialMode 和 tcpUserTimeout 只用於 freedom</string>
+    <string name="aether_exit_node_unusable">exit-node 設定檔「%1$s」無法產生出站；請另選一個，或選擇 freedom</string>
+    <string name="aether_exit_node_ech_unusable">exit-node 設定檔「%1$s」的 echOutbound 無法使用；請在該設定檔中修正，或另選一個，或選擇 freedom</string>
+    <string name="toast_profile_name_not_found">找不到名為「%1$s」的設定檔</string>
+    <string name="toast_profile_name_duplicate">找到兩個名為「%1$s」的設定檔；請重新命名其中一個</string>
+    <string name="toast_profile_no_server">設定檔「%1$s」沒有伺服器位址，代理鏈無法經過它</string>
+    <string name="toast_profile_group_not_fallback">「%1$s」是策略群組，策略群組不能作為備用出站；請選擇其他設定檔</string>
+    <string name="toast_profile_group_not_hop">「%1$s」是策略群組，代理鏈無法經過它；請選擇其他設定檔</string>
+    <string name="toast_profile_chain_not_hop">「%1$s」是代理鏈，其他代理鏈無法經過它；請選擇其他設定檔</string>
+    <string name="toast_profile_custom_not_hop">「%1$s」是自訂設定，代理鏈無法經過它；請選擇其他設定檔</string>
+    <string name="toast_profile_custom_not_fallback">「%1$s」是自訂設定，自訂設定不能作為備用出站；請選擇其他設定檔</string>
+    <string name="aether_keys_hint_fragment">將 WARP API 請求的 ClientHello 分片傳送，用於會過濾 API 名稱的網路</string>
+    <string name="aether_lab_fragment">分片 ClientHello</string>
+    <string name="aether_lab_fragment_size">分片大小（位元組）</string>
+    <string name="aether_lab_fragment_delay">分片間隔（毫秒）</string>
+    <string name="aether_lab_wiw_outer">外層節點</string>
+    <string name="aether_lab_wiw_inner">內層節點</string>
+    <string name="aether_hint_endpoint">留空則自動掃描</string>
+    <string name="aether_hint_gool_peer">留空則使用 WARP 指派的端點</string>
+    <string name="aether_hint_nat64">WireGuard 如何抵達其端點。預設：經由出口地區允許的 NL、GB、FI 或 US 的公共 NAT64，其所在國家即為出口。off 表示直連；也可填寫國家（NL,GB）或 IPv6 /96 前綴</string>
+    <string name="aether_action_scan">掃描伺服器</string>
+    <string name="aether_action_scanning">掃描中…</string>
+    <string name="aether_scan_success">已找到伺服器</string>
+    <string name="aether_scan_failed">未找到伺服器</string>
+    <string name="aether_invalid_endpoint">請填寫 IP 位址和連接埠，或將位址留空以自動掃描</string>
+    <string name="aether_invalid_hop">請填寫位址和連接埠，例如 162.159.192.1:2408</string>
+    <string name="aether_same_hop">兩個節點的位址必須不同</string>
+    <string name="aether_invalid_fragment">請填寫數字或範圍，例如 16-32：大小 1–4096 位元組，間隔 0–1000 毫秒</string>
+    <string name="aether_listen_port_taken">Aether 核心監聽的連接埠 %1$d 已被此設定的某個入站佔用，例如本機代理埠或比 Aether 監聽連接埠大 3 的連接埠；請在設定中變更 Aether 監聽連接埠，或變更命令中的連接埠</string>
+    <string name="aether_secondary_port_taken">此設定的某個入站已在 %1$d 上監聽，而這是比 Aether 監聽連接埠大 3 的連接埠，Aether 核心經由它向外連線；請在設定中變更 Aether 監聽連接埠</string>
+    <string name="aether_listen_port_in_use">Aether 核心監聽的連接埠 %1$d 已被其他應用程式佔用；請在設定中變更 Aether 監聽連接埠，或變更命令中的連接埠</string>
+    <string name="aether_secondary_port_in_use">連接埠 %1$d 比 Aether 監聽連接埠大 3，Xray 在此開放入站供 Aether 核心向外連線，但它已被其他應用程式佔用；請在設定中變更 Aether 監聽連接埠</string>
+    <string name="aether_listen_port_invalid">Aether 命令讓核心監聽 %1$d，這不是有效的連接埠（1 到 65535）；請變更命令中的連接埠</string>
+    <string name="aether_listen_address_invalid">Aether 命令給 %1$s 寫了核心不接受的位址；請在它後面寫 IP 位址和連接埠，例如 127.0.0.1:20808</string>
+    <string name="aether_listen_address_unreachable">Aether 命令給 %1$s 寫了應用程式不會連線的位址：應用程式透過 127.0.0.1 連線核心，請在它後面寫 127.0.0.1（或表示所有位址的 0.0.0.0）和連接埠</string>
+    <string name="aether_listen_port_shared">Aether 命令讓核心以兩個監聽器監聽 %1$d（命令未寫出的監聽器仍會監聽：應用程式連線的那個在 Aether 監聽連接埠上，其他的在核心的預設連接埠上：1819、1820 或 1821）；請為每個監聽器指定各自的連接埠</string>
+    <string name="aether_lab_psiphon">Psiphon</string>
+    <string name="aether_lab_psiphon_mode">Psiphon 連線方式</string>
+    <string name="aether_lab_psiphon_tactics">Psiphon 策略</string>
+    <string name="aether_hint_psiphon_tactics">Psiphon 在連線前為你的網路取得的設定。自動模式下保持關閉，因為這裡的 Psiphon 總在代理之後執行</string>
+    <string name="aether_lab_psiphon_cdn_ips">CDN 前置 IP</string>
+    <string name="aether_lab_psiphon_cdn_sni">CDN 前置伺服器名稱 (SNI)</string>
+    <string name="aether_hint_psiphon_list">以逗號分隔；留空使用內建清單</string>
+    <string name="aether_lab_psiphon_region">出口國家/地區</string>
+    <string name="aether_psiphon_region_any">任意國家/地區</string>
+    <string name="aether_lab_handshake_via">經 Psiphon 交握</string>
+    <string name="aether_handshake_via_off">關閉</string>
+    <string name="aether_hint_handshake_via">由該國家的 Psiphon 完成 HTTP/3 交握，隨後連線以全速轉到你的線路，WARP 出口仍在該國家。那裡的 Psiphon 必須能抵達你的線路所抵達的同一 Cloudflare 節點（從伊朗出發，DE 可以）。連線耗時較長</string>
+    <string name="aether_lab_psiphon_bundled_list">從內建伺服器清單開始</string>
+    <string name="aether_hint_psiphon_bundled_list">開啟：Psiphon 立即嘗試 psiphon_servers.dat 中的伺服器，僅在它們失敗時才取得新清單。關閉：在首次連線前先取得新清單，因此清單必須可存取，例如透過 WARP</string>
+    <string name="aether_action_clear_psiphon">清除 Psiphon 資料</string>
+    <string name="aether_hint_clear_psiphon">忘記 Psiphon 已學到的伺服器及其取得的清單。下次啟動將重新從內建清單開始；若上方開關關閉，則從新下載開始</string>
+    <string name="aether_log_psiphon_cleared">已清除 Psiphon 資料</string>
+    <string name="aether_log_psiphon_clear_failed">無法清除 Psiphon 資料</string>
+    <string name="aether_psiphon_clear_blocked">清除 Psiphon 資料前請先中斷 Aether 設定檔；目前的連線正在使用它</string>
+    <string name="aether_psiphon_unavailable">此版本未包含 Psiphon 用戶端，使用 Psiphon 的設定檔無法連線</string>
+    <string name="aether_psiphon_needs_masque">Psiphon → WARP 僅支援 MASQUE 協定</string>
+    <string name="aether_next_port_taken">使用 Tor 或 Psiphon 時，核心還會使用 Aether 監聽連接埠之後的連接埠，它們都不能是應用程式的本機代理連接埠；請在設定中變更 Aether 監聽連接埠</string>
+    <string name="aether_lab_tor">Tor</string>
+    <string name="aether_lab_tor_bridges">橋接</string>
+    <string name="aether_lab_tor_bridge_lines">橋接行</string>
+    <string name="aether_hint_tor_bridge_lines">每行一條，格式同 torrc：obfs4 1.2.3.4:443 指紋 cert=… iat-mode=0</string>
+    <string name="aether_tor_transports_unavailable">此版本未包含可插拔傳輸，無法使用 Tor 橋接；Tor 只能在未被封鎖的網路上連線</string>
+    <string name="aether_tor_needs_masque">Tor → WARP 僅支援 MASQUE 協定</string>
+    <string name="aether_tor_psiphon_conflict">Tor 與 Psiphon 只能以一個在通道內、一個在通道外的方式搭配使用</string>
+    <string name="aether_tor_bridges_missing">請至少填寫一條橋接行，或選擇其他橋接設定</string>
+    <string name="aether_lab_ech">加密用戶端問候（ECH）</string>
+    <string name="aether_hint_ech">隱藏 MASQUE 交握中的伺服器名稱；沒有可用的金鑰時 Aether 不會連線</string>
+    <string name="aether_lab_ech_dns">ECH DNS</string>
+    <string name="aether_lab_ech_domain">ECH 網域</string>
+    <string name="aether_invalid_ech_dns">ECH DNS 必須是 udp://IP、tcp://IP 或 DNS-over-HTTPS 伺服器的 https:// 位址</string>
+    <string name="aether_invalid_ech_domain">ECH 網域必須是網域名稱，例如 cloudflare-ech.com</string>
+    <string name="aether_invalid_masque_sni">MASQUE 伺服器名稱 (SNI) 必須是網域名稱（例如 chatgpt.com）、以逗號分隔的網域名稱清單，或 auto</string>
+    <string name="aether_lab_dns">通道內 DNS</string>
+    <string name="aether_hint_dns">以逗號分隔；留空則使用 1.1.1.1 和 1.0.0.1</string>
+    <string name="aether_invalid_dns">請填寫解析器位址，例如 1.1.1.1 或 10.0.0.1:5353，以逗號分隔</string>
+    <string name="aether_lab_exit_loc">出口地區</string>
+    <string name="aether_hint_exit_loc">DE,SE 表示只允許這些；!IR,RU 表示拒絕這些；留空則接受任意</string>
+    <string name="aether_invalid_exit_loc">請填寫以逗號分隔的兩位國家代碼，前加 ! 表示拒絕</string>
+    <string name="aether_invalid_nat64">NAT64 只接受 off、國家 NL、GB、FI 和 US，或以逗號分隔的 IPv6 /96 前綴</string>
+    <string name="aether_lab_tor_relays">橋接來源</string>
+    <string name="aether_lab_other_settings">其他設定</string>
+    <string name="aether_lab_command">Aether 命令</string>
+    <string name="aether_command_custom">已手動編輯：此命令按原樣執行，上方的設定不再生效（Xray-core 的設定除外）</string>
+    <string name="aether_action_use_settings">使用上方設定</string>
+    <string name="aether_invalid_command">命令必須包含 Aether 核心的參數，並在 --bind 後給出監聽連接埠</string>
+    <string name="aether_unsupported_abi">此裝置不支援 Aether 核心</string>
+    <string name="aether_core_stopped">Aether 核心已停止執行</string>
+    <string name="aether_core_stopped_no_ech_key">Aether 核心已停止：ECH 已開啟，但找不到可用的 ECH 金鑰。沒有金鑰，伺服器名稱就會以明文傳送。</string>
+    <string name="aether_core_stopped_chain_ended">Aether 通道內的 Tor 或 Psiphon 已結束，因此連線已停止：%1$s</string>
+    <string name="aether_core_connecting">Aether 核心仍在連線中</string>
+    <string name="menu_item_import_config_manually_aether">手動新增 Aether 設定</string>
+    <string name="aether_action_renew_key">取得新的 WARP 金鑰…</string>
+    <string name="aether_action_renewing_key">正在取得新的 WARP 金鑰…</string>
+    <string name="aether_log_title">記錄</string>
+    <string name="aether_log_empty">掃描結果和 WARP 金鑰狀態會顯示在這裡</string>
+    <string name="aether_log_scan_started">正在掃描伺服器…</string>
+    <string name="aether_log_scan_found">已找到 %1$s</string>
+    <string name="aether_log_scan_found_hops">已找到外層節點 %1$s 和內層節點 %2$s</string>
+    <string name="aether_log_scan_cancelled">已取消掃描</string>
+    <string name="aether_log_key_renewing">正在註冊新的 WARP 金鑰；在所有新金鑰就緒之前，使用中的金鑰保持不變…</string>
+    <string name="aether_log_key_renewed">新的 WARP 金鑰已替換就位，將在下次連線時使用</string>
+    <string name="aether_log_key_renew_failed">註冊新的 WARP 金鑰失敗，已保留目前的金鑰</string>
+    <string name="aether_log_key_renew_cancelled">已取消取得新的 WARP 金鑰</string>
+    <string name="aether_log_masque_key_ready">MASQUE 金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_masque_key_missing">MASQUE 金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_wireguard_key_ready">WireGuard 金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_wireguard_key_missing">WireGuard 金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_outer_key_ready">外層節點金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_outer_key_missing">外層節點金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_inner_key_ready">內層節點金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_inner_key_missing">內層節點金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_wireguard_inner_key_ready">WireGuard 內層節點金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_wireguard_inner_key_missing">WireGuard 內層節點金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_masque_inner_key_ready">MASQUE 內層節點金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_masque_inner_key_missing">MASQUE 內層節點金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_log_gool_key_ready">WireGuard over MASQUE 金鑰：裝置 %1$s，IPv4 %2$s，IPv6 %3$s</string>
+    <string name="aether_log_gool_key_missing">WireGuard over MASQUE 金鑰：尚未註冊，將在首次掃描或連線時註冊</string>
+    <string name="aether_renew_blocked">請先中斷 Aether 連線，再取得這些金鑰；目前的連線正在使用它們</string>
+    <string name="aether_action_get_keys">取得新的 WARP 金鑰</string>
+    <string name="aether_keys_lab_kind">要取得新金鑰的協定</string>
+    <string name="aether_keys_kind_all">全部</string>
+    <string name="aether_keys_lab_enroll_address">API 位址</string>
+    <string name="aether_keys_hint_ech">隱藏 WARP API 請求中的伺服器名稱；沒有可用的 ECH 金鑰時不會請求 WARP 金鑰</string>
+    <string name="aether_lab_fingerprint">Fingerprint</string>
+    <string name="aether_lab_opener">開場封包</string>
+    <string name="aether_hint_opener">在每次 HTTP/3 交握之前傳送，讓會切斷陌生 UDP 流量的網路把它當作通話放行</string>
+    <string name="aether_keys_invalid_enroll_address">API 位址必須是 IP 位址或網域名稱，可帶連接埠，例如 188.114.97.6:443 或 [2606:4700::1]:8443</string>
+    <string name="aether_keys_lab_api_sni">API 伺服器名稱 (SNI)</string>
+    <string name="aether_keys_lab_api_host">API 主機</string>
+    <string name="aether_keys_hint_enroll_address">留空則使用 API 伺服器名稱的位址</string>
+    <string name="aether_keys_hint_api_sni">留空則使用 API 主機</string>
+    <string name="aether_keys_hint_api_host">留空則使用 api.devices.cloudflare.com；若其無回應且伺服器名稱也留空，則改用 api.cloudflareclient.com。Cloudflare 會拒絕與主機不同的伺服器名稱</string>
+    <string name="aether_keys_invalid_api_sni">API 伺服器名稱必須是網域名稱，例如 api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_api_host">API 主機必須是網域名稱，例如 api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_command">命令必須註冊金鑰：--register 後接 all、wg、masque、mim、gool-classic（WARP-in-WARP）或 gool（WireGuard over MASQUE）</string>
+    <string name="aether_keys_log_empty">核心輸出和 WARP 金鑰會顯示在這裡</string>
+    <string name="aether_scan_blocked">請先中斷 Aether 連線，再進行掃描；掃描會使用目前連線的金鑰開啟第二條隧道</string>
+    <string name="aether_keys_missing">缺少所需的 WARP 金鑰，請先取得</string>
+    <string name="aether_action_save_anyway">仍然儲存</string>
+    <string name="aether_action_scan_anyway">仍然掃描</string>
+    <string name="aether_chain_one_profile">一個代理鏈只能包含一個 Aether 設定檔</string>
+    <string name="aether_exit_node_name_taken">此處路由使用了名為 exit-node 的設定檔，而 exit-node 是 Aether 核心向外連線所經出站的名稱；請重新命名該設定檔</string>
+    <string name="aether_chain_hop_missing">無法建立此代理鏈中 Aether 設定檔向外連線所經的那一跳，Aether 核心將會不經它直接連線網際網路</string>
+    <string name="config_main_outbound_missing">無法建立所選設定檔，所有流量將會不經它直接連線網際網路；請檢查其設定</string>
+    <string name="config_routing_target_unbuilt">無法建立路由規則傳送流量所到的設定檔「%1$s」；請修正它，或停用使用它的規則</string>
+    <string name="config_group_fallback_unbuilt">無法建立策略群組的備用出站設定檔「%1$s」；請修正它，或為該策略群組選擇其他備用出站</string>
+    <string name="aether_config_single_profile">一個設定只能使用一個 Aether 設定檔</string>
+    <string name="aether_config_two_exits">這裡一個 Aether 核心將不得不以兩種方式向外連線：同一隧道既單獨使用又位於代理鏈的某一跳之後，或位於兩個不同的跳之後，或使用兩種不同的 exit-node 設定</string>
+    <string name="aether_custom_no_outbound">設定中沒有 SOCKS 出站連線到 %1$s:%2$d，而 Aether 命令在該處監聽</string>
+    <string name="aether_custom_exit_node_selected">此設定中的某個負載平衡器或觀測器會選取標籤以 %1$s 開頭的出站，其中也包括 exit-node，即 Aether 核心向外連線所經的出站；請修改該選擇器</string>
+    <string name="aether_custom_invalid_command">aetherCommand 必須是 Aether 核心的命令列文字，並在 --bind 後給出其監聽位址：%1$s</string>
+    <string name="title_aether_core">Aether 核心</string>
+    <string name="summary_aether_core">由 CluvexStudio 開發的 WARP 用戶端，以 AGPL-3.0 授權隨應用程式散佈。點按以檢視原始碼。</string>
+    <string-array name="aether_scan_entries">
+        <item>極速</item>
+        <item>均衡</item>
+        <item>全面</item>
+        <item>已驗證</item>
+        <item>可靠</item>
+    </string-array>
+    <string-array name="aether_psiphon_entries">
+        <item>關閉</item>
+        <item>WARP → Psiphon</item>
+        <item>Psiphon → WARP</item>
+        <item>僅 Psiphon</item>
+    </string-array>
+    <string name="aether_lab_psiphon_cdn_sets">要掃描的 CDN 邊緣清單</string>
+    <string name="aether_hint_psiphon_cdn_sets">前置掃描嘗試 Psiphon 內建的哪些邊緣清單。都不勾選表示全部；與你自己的 IP 一起時，在這些 IP 之後嘗試</string>
+    <string name="aether_psiphon_cdn_sets_all">Psiphon 內建的全部清單</string>
+    <string-array name="aether_psiphon_cdn_set_entries">
+        <item>Cloudflare</item>
+        <item>Fastly</item>
+        <item>CloudFront</item>
+        <item>Akamai（Psiphon 清單）</item>
+        <item>Bunny（Psiphon 清單）</item>
+        <item>Vercel</item>
+        <item>GitHub</item>
+        <item>精選前置邊緣</item>
+        <item>舊版 Android 覆寫</item>
+    </string-array>
+    <string-array name="aether_psiphon_mode_entries">
+        <item>自動</item>
+        <item>僅 CDN 前置</item>
+        <item>僅直連</item>
+    </string-array>
+    <string-array name="aether_opener_entries">
+        <item>自動</item>
+        <item>STUN</item>
+        <item>QUIC v2</item>
+        <item>關閉</item>
+    </string-array>
+    <string-array name="aether_psiphon_tactics_entries">
+        <item>自動</item>
+        <item>關閉</item>
+        <item>開啟</item>
+    </string-array>
+    <string-array name="aether_tor_entries">
+        <item>關閉</item>
+        <item>WARP → Tor</item>
+        <item>Tor → WARP</item>
+        <item>僅 Tor</item>
+    </string-array>
+    <string-array name="aether_tor_bridges_entries">
+        <item>Tor 被封鎖時</item>
+        <item>一開始就使用</item>
+        <item>從不</item>
+        <item>使用我自己的橋接行</item>
+    </string-array>
+    <string-array name="aether_tor_relays_entries">
+        <item>bridgedb 與公共中繼</item>
+        <item>僅公共中繼</item>
+        <item>僅 bridgedb</item>
+    </string-array>
+    <string-array name="aether_obfuscation_entries">
+        <item>自動</item>
+        <item>關閉</item>
+        <item>輕度</item>
+        <item>防火牆</item>
+        <item>均衡</item>
+        <item>GFW</item>
+        <item>積極</item>
+    </string-array>
+    <string name="sub_info_open_support">開啟支援連結</string>
+    <string name="sub_info_open_page">開啟訂閱資訊頁面</string>
+    <string name="sub_info_unlimited">無限制</string>
+
+    <string name="action_exit">退出</string>
+    <string name="action_back">返回</string>
+    <string name="action_more">更多</string>
+    <string name="action_clear">清除</string>
+    <string name="connection_connected_tv">已連線</string>
+</resources>

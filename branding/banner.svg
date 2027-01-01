@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+<title id="title">CatNG</title><desc id="desc">CatNG, an experimental multi-protocol VPN client for Android</desc>
+<rect width="1200" height="360" rx="24" fill="#09090B"/>
+<rect x="1" y="1" width="1198" height="358" rx="23" fill="none" stroke="#27272A" stroke-width="2"/>
+<path d="M795 264h84l24-52 36 94 38-150 29 108h80M795 100h291" fill="none" stroke="#27272A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879 264l24-52 36 94 38-150 29 108" fill="none" stroke="#34D399" stroke-width="3" opacity=".85" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(60 58) scale(2.25)"><rect x="1" y="1" width="106" height="106" rx="24" fill="#121214" stroke="#27272A"/><g><path d="M65.7,36.6A21,21 0 1,0 65.7,71.4" fill="none" stroke="#FAFAFA" stroke-width="8.5" stroke-linecap="round"/><g transform="translate(40.2 40.2) scale(1.15)"><path fill="#34D399" d="M11,21h-1l1,-7H7.5c-0.58,0 -0.57,-0.32 -0.38,-0.66c0.19,-0.34 0.05,-0.08 0.07,-0.12C8.48,10.94 10.42,7.54 13,3h1l-1,7h3.5c0.49,0 0.56,0.33 0.47,0.51l-0.07,0.15C12.96,17.55 11,21 11,21z"/></g></g></g>
+<text x="341" y="153" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" letter-spacing="-6" fill="#FAFAFA">CatNG</text>
+<text x="345" y="201" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#A1A1AA">Multi-protocol VPN client</text>
+<rect x="345" y="237" width="220" height="42" rx="21" fill="#18181B" stroke="#27272A"/>
+<circle cx="370" cy="258" r="5" fill="#4ADE80"/><text x="386" y="264" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#FAFAFA">Android · Experimental</text>
+</svg>

@@ -1,0 +1,1188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CatNG</string>
+    <string name="app_widget_name">تعویض</string>
+    <string name="app_tile_name">تعویض</string>
+    <string name="app_tile_first_use">برای اولین استفاده از این قابلیت، لطفاً ابتدا از داخل برنامه یک سرور اضافه کنید</string>
+    <string name="navigation_drawer_open">باز کردن منو کشویی</string>
+    <string name="navigation_drawer_close">بستن منو کشویی</string>
+    <string name="migration_success">انتقال داده‌ها با موفقیت انجام شد!</string>
+    <string name="action_stop_service">توقف سرویس</string>
+    <string name="action_ok">تأیید</string>
+    <string name="action_cancel">لغو</string>
+    <string name="migration_fail">انتقال داده‌ها با شکست مواجه شد!</string>
+    <string name="pull_down_to_refresh">برای بروزرسانی، صفحه را به پایین بکشید!</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_service">سرویس CatNG</string>
+    <string name="notification_channel_subscription_updates">به‌روزرسانی اشتراک‌ها</string>
+    <string name="notification_channel_connection_checks">بررسی اتصال</string>
+    <string name="notification_action_stop_v2ray">توقف</string>
+    <string name="toast_permission_denied">امکان دریافت مجوز وجود ندارد</string>
+    <string name="toast_permission_denied_notification">امکان دریافت مجوز ارسال اعلان وجود ندارد</string>
+    <string name="notification_action_more">برای اطلاعات بیشتر کلیک کنید</string>
+    <string name="toast_services_start">شروع خدمات</string>
+    <string name="toast_services_stop">توقف سرویس</string>
+    <string name="toast_services_success">سرویس با موفقیت شروع شد</string>
+    <string name="toast_services_failure">شروع سرویس با شکست مواجه شد</string>
+
+    <!--ServerActivity-->
+    <string name="title_server">فایل کانفیگ</string>
+    <string name="menu_item_add_config">افزودن کانفیگ</string>
+    <string name="menu_item_save_config">ذخیره کانفیگ</string>
+    <string name="menu_item_edit_config">ویرایش کردن کانفیگ</string>
+    <string name="menu_item_del_config">حذف کانفیگ</string>
+    <string name="menu_item_import_config_qrcode">کانفیگ را از کد QR وارد کنید</string>
+    <string name="menu_item_import_config_clipboard">کانفیگ را از کلیپ ‌بورد وارد کنید</string>
+    <string name="menu_item_import_config_local">کانفیگ را از محلی وارد کنید</string>
+    <string name="menu_item_import_config_policy_group">افزودن [گروه خط‌‌ مشی]</string>
+    <string name="menu_item_import_config_proxy_chain">افزودن [زنجیره پروکسی]</string>
+    <string name="menu_item_import_config_manually_vmess">افزودن [VMess]</string>
+    <string name="menu_item_import_config_manually_vless">افزودن [VLESS]</string>
+    <string name="menu_item_import_config_manually_ss">افزودن [Shadowsocks]</string>
+    <string name="menu_item_import_config_manually_socks">افزودن [SOCKS]</string>
+    <string name="menu_item_import_config_manually_http">افزودن [HTTP]</string>
+    <string name="menu_item_import_config_manually_trojan">افزودن [Trojan]</string>
+    <string name="menu_item_import_config_manually_wireguard">افزودن [WireGuard]</string>
+    <string name="menu_item_import_config_manually_hysteria2">افزودن [Hysteria2]</string>
+    <string name="menu_item_import_config_manually_masque">افزودن [MASQUE]</string>
+    <string name="confirm_delete_visible_profiles">آیا مطمئن هستید که می‌خواهید همه پروفایل‌های نمایش‌داده‌شده را حذف کنید؟</string>
+    <string name="confirm_delete_duplicate_profiles">آیا مطمئن هستید که می‌خواهید همه پروفایل‌های تکراری نمایش‌داده‌شده را حذف کنید؟</string>
+    <string name="confirm_delete_invalid_profiles">لطفاً ابتدا پروفایل‌ها را آزمایش کنید. آیا مطمئن هستید که می‌خواهید همه پروفایل‌های نامعتبر نمایش‌داده‌شده را حذف کنید؟</string>
+    <string name="confirm_delete_profile">آیا مطمئن هستید که می‌خواهید این پروفایل را حذف کنید؟</string>
+    <string name="confirm_delete_policy_group">آیا مطمئن هستید که می‌خواهید این گروه سیاست را حذف کنید؟</string>
+    <string name="confirm_delete_proxy_chain_member">آیا مطمئن هستید که می‌خواهید این عضو زنجیره پراکسی را حذف کنید؟</string>
+    <string name="confirm_delete_routing_rule">آیا مطمئن هستید که می‌خواهید این قانون مسیریابی را حذف کنید؟</string>
+    <string name="confirm_delete_subscription_group">آیا مطمئن هستید که می‌خواهید این گروه اشتراک را حذف کنید؟</string>
+    <string name="confirm_delete_asset_file">آیا مطمئن هستید که می‌خواهید این فایل دارایی را حذف کنید؟</string>
+    <string name="confirm_delete_asset_source">آیا مطمئن هستید که می‌خواهید این منبع دارایی را حذف کنید؟</string>
+    <string name="server_lab_remarks">ملاحظات</string>
+    <string name="server_lab_address">نشانی</string>
+    <string name="server_lab_port">پورت</string>
+    <string name="server_lab_id">شناسه</string>
+    <string name="server_lab_alterid">شناسه جایگزین</string>
+    <string name="server_lab_security">امنیت</string>
+    <string name="server_lab_network">شبکه</string>
+    <string name="server_lab_more_function">انتقال</string>
+    <string name="server_lab_head_type">نوع هدر</string>
+    <string name="server_lab_mode_type">حالت gRPC</string>
+    <string name="server_lab_request_host">هاست</string>
+    <string name="server_lab_request_host_http">هاست HTTP</string>
+    <string name="server_lab_request_host_ws">هاست WS</string>
+    <string name="server_lab_request_host_httpupgrade">هاست HTTPUpgrade</string>
+    <string name="server_lab_request_host_xhttp">هاست XHTTP</string>
+    <string name="server_lab_request_host_h2">هاست H2</string>
+    <string name="server_lab_request_host_quic">QUIC امنیت</string>
+    <string name="server_lab_request_host_grpc">gRPC Authority</string>
+    <string name="server_lab_request_host_masque">هاست MASQUE</string>
+    <string name="server_lab_path">مسیر</string>
+    <string name="server_lab_path_ws">مسیر WS</string>
+    <string name="server_lab_path_httpupgrade">مسیر HTTPUpgrade</string>
+    <string name="server_lab_path_xhttp">مسیر XHTTP</string>
+    <string name="server_lab_path_h2">مسیر H2</string>
+    <string name="server_lab_path_quic">کلید QUIC</string>
+    <string name="server_lab_path_kcp">KCP سید</string>
+    <string name="server_lab_path_grpc">gRPC نام سرویس</string>
+    <string name="server_lab_path_masque">مسیر MASQUE</string>
+    <string name="server_lab_stream_security" translatable="false">TLS</string>
+    <string name="server_lab_stream_fingerprint">اثرانگشت</string>
+    <string name="server_lab_stream_alpn" translatable="false">ALPN</string>
+    <string name="server_lab_cipher_suites">مجموعه رمزنگاری (Cipher Suites)</string>
+    <string name="server_lab_curve_preferences">منحنی‌های ترجیحی (Curve Preferences)</string>
+    <string name="server_lab_enable_session_resumption">ازسرگیری نشست (Enable Session Resumption)</string>
+    <string name="toast_cipher_suites_need_unsafe">cipherSuites فقط با fingerprint از نوع unsafe اعمال می‌شود. unsafe را انتخاب کنید یا cipherSuites را خالی کنید.</string>
+    <string name="toast_curve_preferences_need_unsafe">curvePreferences فقط با fingerprint از نوع unsafe اعمال می‌شود. unsafe را انتخاب کنید یا curvePreferences را خالی کنید.</string>
+    <string name="toast_websocket_alpn_http1_only">WebSocket و HTTPUpgrade فقط با alpn برابر http/1.1 یا بدون alpn وصل می‌شوند. http/1.1 را انتخاب کنید یا alpn را خالی بگذارید.</string>
+    <string name="server_lab_allow_insecure">نادیده گرفتن تأیید گواهی (allowInsecure)</string>
+    <string name="server_lab_sni" translatable="false">SNI</string>
+    <string name="server_lab_address3">نشانی</string>
+    <string name="server_lab_port3">پورت</string>
+    <string name="server_lab_id3">رمز عبور</string>
+    <string name="server_lab_security3">امنیت</string>
+    <string name="server_lab_id4">رمز عبور (اختیاری)</string>
+    <string name="server_lab_security4">نام‌ کاربری (اختیاری)</string>
+    <string name="server_lab_encryption">رمزنگاری</string>
+    <string name="server_lab_flow">حالت جریان (flow)</string>
+    <string name="server_lab_public_key">کلید عمومی</string>
+    <string name="server_lab_preshared_key">کلید پیش‌اشتراکی (اختیاری)</string>
+    <string name="server_lab_short_id">شناسه کوتاه</string>
+    <string name="server_lab_spider_x" translatable="false">SpiderX</string>
+    <string name="server_lab_mldsa65_verify" translatable="false">mldsa65Verify</string>
+    <string name="server_lab_secret_key">کلید خصوصی</string>
+    <string name="server_lab_reserved">Reserved (اختیاری، جدا شده با کاما)</string>
+    <string name="server_lab_local_address">آدرس محلی (IPv4/IPv6 اختیاری، جدا شده با کاما)</string>
+    <string name="server_lab_local_address_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_masque_warp_private_key">کلید خصوصی WARP</string>
+    <string name="server_lab_masque_warp_public_key">کلید عمومی WARP</string>
+    <string name="server_lab_local_mtu">MTU (اختیاری، پیش‌فرض 1420)</string>
+    <string name="server_lab_remote_dns">remoteDNS (اختیاری، آدرس‌های IPv4/IPv6 جدا شده با کاما)</string>
+    <string name="server_lab_remote_dns_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
+    <string name="server_lab_kcp_mtu">mKCP MTU (اختیاری، پیش‌فرض 1350)</string>
+    <string name="server_lab_kcp_tti">mKCP TTI (اختیاری، پیش‌فرض 50 میلی‌ثانیه)</string>
+    <string name="toast_success">موفقیت‌آمیز</string>
+    <string name="toast_failure">شکست!</string>
+    <string name="toast_none_data">داده‌ای یافت نشد</string>
+    <string name="toast_incorrect_protocol">پروتکل نادرست</string>
+    <string name="toast_decoding_failed">رمزگشایی انجام نشد</string>
+    <string name="title_file_chooser">انتخاب فایل کانفیگ</string>
+    <string name="toast_require_file_manager">لطفا یک برنامه مدیریت فایل نصب کنید.</string>
+    <string name="server_customize_config">کانفیگ سفارشی</string>
+    <string name="toast_config_file_invalid">کانفیگ معتبر نیست</string>
+    <string name="server_lab_content">محتوا</string>
+    <string name="toast_none_data_clipboard">داده‌ای در کلیپ‌بورد وجود ندارد</string>
+    <string name="toast_invalid_url">نشانی اینترنتی نامعتبر است</string>
+    <string name="toast_insecure_url_protocol">لطفاً از آدرس های اشتراک پروتکل HTTP ناامن استفاده نکنید</string>
+    <string name="server_lab_need_inbound">اطمینان حاصل کنید که پورت ورودی با تنظیمات مطابقت دارد</string>
+    <string name="toast_malformed_json">قالب پیکربندی نامعتبر است.</string>
+    <string name="server_lab_request_host6">هاست (SNI) (اختیاری)</string>
+    <string name="toast_action_not_allowed">این عمل ممنوع است</string>
+    <string name="server_obfs_password">رمز عبور obfs</string>
+    <string name="server_obfs_type">نوع مبهم‌سازی</string>
+    <string name="server_lab_min_packet_size">حداقل اندازه بسته (اختیاری، پیش‌فرض 512)</string>
+    <string name="server_lab_max_packet_size">حداکثر اندازه بسته (اختیاری، پیش‌فرض 1200)</string>
+    <string name="server_lab_port_hop">پرش پورت (پورت سرور را بازنویسی می‌کند)</string>
+    <string name="server_lab_port_hop_interval">فاصله پورت پرش (ثانیه)</string>
+    <string name="server_lab_bandwidth_down">پهنای باند دانلود (واحدهای پشتیبانی‌شده: k/m/g/t)</string>
+    <string name="server_lab_bandwidth_up">پهنای باند آپلود (واحدهای پشتیبانی‌شده: k/m/g/t)</string>
+    <string name="server_lab_xhttp_mode">حالت XHTTP</string>
+    <string name="server_lab_xhttp_extra">خام JSON XHTTP Extra، قالب: { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">سرویس xdrive</string>
+    <string name="server_lab_xdrive_remote_folder">پوشه راه دور xdrive</string>
+    <string name="server_lab_xdrive_secrets">رمزهای xdrive، جدا شده با ویرگول (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">خام JSON xdrive Extra، قالب: { XDriveObject } (s3, template, xmux…)</string>
+    <string name="server_lab_final_mask">JSON خام finalMask، قالب: { FinalMaskObject }</string>
+    <string name="preset_replace_title">%1$s جایگزین شود؟</string>
+    <string name="preset_replace_message">%1$s فعلی در فهرست نیست و پاک می‌شود. با %2$s جایگزین شود؟</string>
+    <string name="preset_action_replace">جایگزین کن</string>
+    <string name="preset_default">پیش‌فرض</string>
+    <string name="acc_choose_preset">انتخاب یک %1$s آماده</string>
+    <string name="server_lab_dial_mode" translatable="false">dialMode</string>
+    <string name="server_lab_tcp_user_timeout" translatable="false">tcpUserTimeout</string>
+    <string name="server_hint_tcp_user_timeout">میلی‌ثانیه (مثلا 10000). خالی = پیش‌فرض سیستم.</string>
+    <string name="aether_lab_exit_tcp_user_timeout" translatable="false">exit-node tcpUserTimeout</string>
+    <string name="server_lab_ech_config_list" translatable="false">echConfigList</string>
+    <string name="server_lab_ech_outbound">JSON خام echOutbound، قالب: { OutboundObject }</string>
+    <string name="toast_ech_outbound_needs_ech_config_list">echOutbound به echConfigList نیاز دارد</string>
+    <string name="toast_ech_outbound_invalid_tag">echOutbound باید یک \"tag\" غیرخالی داشته باشد که direct یا block نباشد و با proxy شروع نشود</string>
+    <string name="toast_ech_outbound_tag_conflict">تگ \"%1$s\" در echOutbound قبلاً توسط outbound دیگری استفاده شده است</string>
+    <string name="server_lab_verify_peer_cert_by_name">تأیید گواهی همتا بر اساس نام</string>
+    <string name="server_lab_pinned_ca256">اثر انگشت گواهی (SHA-256)</string>
+    <string name="server_lab_browser_dialer">فعال‌سازی Browser Dialer</string>
+    <string name="server_lab_browser_dialer_tip">فقط خروجی‌های xhttp (packet-up) و ws پشتیبانی می‌شوند؛ تنظیمات مرتبط با TLS ممکن است نادیده گرفته شوند یا تداخل داشته باشند</string>
+    <string name="toast_allow_insecure_deprecated">گره فعلی از اتصال رمزنگاری‌نشده استفاده می‌کند. زیرساخت‌های واسط شبکه که در کنترل حکومت‌های اقتدارگرا هستند ممکن است ارتباطات شما را مستقیماً مشاهده کنند.\nبه‌دلایل امنیتی، اتصال به چنین گره‌هایی با هسته Xray نسخه 26.2.6 و بالاتر امکان‌پذیر نیست.\nاگر گره را خودتان راه‌اندازی کرده‌اید، رمزنگاری امنی مانند TLS را فعال کنید یا اثر انگشت گواهی pinnedCA256 را پین کنید.\nاگر گره متعلق به ارائه‌دهنده خدمات است، برای ارتقای فنی با آن‌ها تماس بگیرید. اگر ارائه‌دهنده همکاری نمی‌کند، توصیه می‌شود به ارائه‌دهنده‌ای بروید که برای امنیت کاربران اهمیت بیشتری قائل است.\nبرای اطلاعات بیشتر به https://github.com/2dust/v2rayN/discussions/9460 مراجعه کنید</string>
+    <string name="pinned_ca256_action_fetch">دریافت اثر انگشت گواهی</string>
+    <string name="toast_fetch_cert_sha256_success">اثر انگشت گواهی با موفقیت دریافت شد</string>
+    <string name="toast_fetch_cert_sha256_failed">دریافت اثر انگشت گواهی ناموفق بود</string>
+
+    <!-- UserAssetActivity -->
+    <string name="toast_asset_copy_failed">کپی فایل شکست خورد، لطفا از برنامه مدیریت فایل استفاده کنید</string>
+    <string name="menu_item_add_asset">افزودن منبع</string>
+    <string name="menu_item_add_file">افزودن فایل ‌ها</string>
+    <string name="menu_item_add_url">افزودن URL</string>
+    <string name="menu_item_scan_qrcode">اسکن کد QR</string>
+    <string name="action_start_scan">شروع اسکن</string>
+    <string name="action_stop_scan">توقف اسکن</string>
+    <string name="action_torch">چراغ‌قوه</string>
+    <string name="action_select_image">انتخاب تصویر</string>
+    <string name="title_url" translatable="false">URL</string>
+    <string name="menu_item_download_file">دانلود فایل‌ ها</string>
+    <string name="title_user_asset_add_url">افزودن URL منبع</string>
+    <string name="msg_file_not_found">فایل پیدا نشد</string>
+    <string name="msg_remark_is_duplicate">این نام از قبل وجود دارد</string>
+    <string name="asset_geo_files_sources">منبع فایل های جغرافیایی (اختیاری)</string>
+
+    <!-- PerAppProxyActivity -->
+    <string name="msg_dialog_progress">در حال بارگذاری…</string>
+    <string name="menu_item_search">جستجو</string>
+    <string name="menu_item_select_all">انتخاب همه</string>
+    <string name="menu_item_invert_selection">معکوس کردن انتخاب‌ها</string>
+    <string name="msg_enter_keywords">کلمات کلیدی را وارد کنید</string>
+    <string name="switch_bypass_apps_mode">حالت دور زدن</string>
+    <string name="menu_item_select_proxy_app">انتخاب خودکار برنامه‌های نیازمند پروکسی</string>
+    <string name="msg_downloading_content">در حال دانلود محتوا…</string>
+    <string name="menu_item_export_proxy_app">خروجی گرفتن در کلیپ‌ بورد</string>
+    <string name="menu_item_import_proxy_app">وارد کردن از کلیپ‌ بورد</string>
+    <string name="per_app_proxy_settings">تنظیمات به تفکیک برنامه</string>
+    <string name="per_app_proxy_settings_enable">فعال‌سازی به تفکیک برنامه</string>
+    <string name="app_picker_unknown_app">برنامه ناشناس (UID شناسایی‌نشده)</string>
+
+    <!-- Preferences -->
+    <string name="title_settings">تنظیمات</string>
+    <string name="title_advanced">تنظیمات پیشرفته</string>
+    <string name="title_core_settings">تنظیمات هسته</string>
+    <string name="title_vpn_settings">تنظیمات VPN</string>
+    <string name="title_pref_per_app_proxy">پروکسی به تفکیک برنامه</string>
+    <string name="action_info">اطلاعات</string>
+    <string name="summary_pref_per_app_proxy">حالت عادی: برنامه‌های انتخاب‌شده از پروکسی استفاده می‌کنند و برنامه‌های انتخاب‌نشده مستقیماً متصل می‌شوند؛\nحالت دور زدن: برنامه‌های انتخاب‌شده مستقیماً متصل می‌شوند و برنامه‌های انتخاب‌نشده از پروکسی استفاده می‌کنند.\nگزینهٔ انتخاب خودکار برنامه‌هایی که باید از پروکسی استفاده کنند در منو قرار دارد.</string>
+    <string name="title_pref_is_booted">اتصال پس از راه‌اندازی دستگاه</string>
+    <string name="summary_pref_is_booted">پس از راه‌اندازی دستگاه، به‌طور خودکار به سرور انتخاب‌شده متصل شود. ممکن است Android اجرای پس‌زمینه را محدود کند.</string>
+    <string name="title_system_vpn_settings">تنظیمات VPN سیستم</string>
+    <string name="summary_system_vpn_settings">تنظیمات VPN در Android را برای پیکربندی VPN همیشه‌روشن باز کنید، اگر دستگاه از آن پشتیبانی می‌کند.</string>
+    <string name="toast_system_vpn_settings_unavailable">تنظیمات VPN سیستم در دسترس نیست.</string>
+
+
+    <string name="subscription_updater_job_tips">این کار در پس‌زمینه اجرا می‌شود و پیشرفت آن در اعلان نمایش داده خواهد شد.</string>
+    <string name="title_pref_auto_test_after_update_subscription">آزمایش خودکار پس از به‌روزرسانی اشتراک</string>
+    <string name="summary_pref_auto_test_after_update_subscription">آزمایش خودکار زمان زیادی می‌برد.</string>
+    <string name="title_pref_auto_remove_invalid_after_test">حذف خودکار کانفیگ‌های نامعتبر بعد از پینگ</string>
+    <string name="summary_pref_auto_remove_invalid_after_test">کانفیگ‌های حذف‌شده قابل بازیابی نیستند.</string>
+    <string name="title_pref_auto_sort_after_test">مرتب‌سازی خودکار بعد از پینگ گرفتن</string>
+    <string name="summary_pref_auto_sort_after_test">نتایج آزمایش ممکن است کاملاً دقیق نباشند.</string>
+
+    <string name="title_mux_settings">تنظیمات Mux</string>
+    <string name="server_lab_mux_enabled">فعال کردن Mux</string>
+    <string name="server_lab_summary_mux_enabled">Lowers handshake latency, but may reduce throughput for streaming, downloads, or speed tests</string>
+    <string name="server_lab_mux_max_inner_conns">حداکثر اتصالات داخلی TCP</string>
+    <string name="server_lab_mux_max_reuse_times">حداکثر استفاده مجدد TCP</string>
+    <string name="server_lab_mux_xudp_max_inner_conns">حداکثر اتصالات داخلی XUDP</string>
+    <string name="server_lab_mux_xudp_max_reuse_times">حداکثر استفاده مجدد XUDP</string>
+    <string name="server_lab_mux_xudp_proxy_udp443">مدیریت UDP/443 در تونل MUX</string>
+    <string-array name="mux_xudp_quic_entries">
+        <item>رد کردن</item>
+        <item>مجاز</item>
+        <item>پریدن</item>
+    </string-array>
+
+    <string name="title_pref_speed_enabled">فعال کردن نمایش سرعت</string>
+    <string name="summary_pref_speed_enabled">نمایش سرعت‌های فعلی در اعلان.\nنماد نشان می‌دهد ترافیک پروکسی بیشتر است یا ترافیک مستقیم.</string>
+
+    <string name="title_pref_sniffing_enabled">فعال‌سازی تشخیص دامنهٔ مقصد در ترافیک (Sniffing)</string>
+    <string name="summary_pref_sniffing_enabled">شناسایی دامنه‌های مقصد از ترافیک (به‌طور پیش‌فرض فعال است).</string>
+    <string name="title_pref_route_only_enabled">فعال‌سازی routeOnly</string>
+    <string name="summary_pref_route_only_enabled">از نام دامنهٔ شناسایی‌شده فقط برای مسیریابی استفاده کنید و آدرس مقصد را به‌صورت IP نگه دارید.</string>
+
+    <string name="title_pref_local_dns_enabled">فعال کردن DNS محلی</string>
+    <string name="summary_pref_local_dns_enabled">درخواست های DNS به هسته وارد شده و توسط ماژول DNS پردازش می شوند (توصیه می شود در صورت نیاز به مسیریابی برای دور زدن آدرس های LAN و سرزمین اصلی فعال شود)</string>
+
+    <string name="title_pref_fake_dns_enabled">فعال‌سازی DNS مجازی (FakeDNS)</string>
+    <string name="summary_pref_fake_dns_enabled">FakeDNS برای نام‌گشایی دامنه‌ها نشانی‌های IP مجازی برمی‌گرداند (سریع‌تر است، اما ممکن است با برخی برنامه‌ها کار نکند).</string>
+
+    <string name="title_pref_ipv6_enabled">فعال کردن IPv6</string>
+    <string name="summary_pref_ipv6_enabled">آدرس و مسیرهای IPv6 را به رابط VPN اضافه کنید</string>
+
+    <string name="title_pref_prefer_ipv6">ترجیح دادن IPv6</string>
+    <string name="summary_pref_prefer_ipv6">هنگام بازیابی نام دامنه، آدرس‌های IPv6 را ترجیح دهید</string>
+
+    <string name="title_pref_remote_dns">DNS راه دور (UDP/TCP/HTTPS/QUIC، اختیاری)</string>
+    <string name="summary_pref_remote_dns" translatable="false">DNS</string>
+
+    <string name="title_pref_vpn_dns">VPN DNS (فقط IPv4/IPv6)</string>
+    <string name="title_pref_vpn_bypass_lan">آیا VPN از شبکه محلی عبور می کند؟</string>
+
+    <string name="title_pref_vpn_interface_address">آدرس واسط VPN</string>
+
+    <string name="title_pref_vpn_mtu">VPN MTU (پیش‌فرض 1500)</string>
+
+
+    <string name="title_pref_domestic_dns">DNS مستقیم (اختیاری)</string>
+    <string name="summary_pref_domestic_dns" translatable="false">DNS</string>
+
+    <string name="title_pref_dns_validate_region">Validate Region</string>
+    <string name="summary_pref_dns_validate_region">Check the region of local DNS results and fall back to remote DNS on mismatch.</string>
+
+    <string name="title_dns_parallel_query">DNS Parallel Query</string>
+    <string name="summary_dns_parallel_query">Query multiple DNS servers in parallel and use the fastest response.</string>
+    <string name="title_dns_serve_stale">DNS Serve Stale</string>
+    <string name="summary_dns_serve_stale">When enabled, reduces DNS lookup waits; expired results are still used while the latest result is fetched.</string>
+
+    <string name="title_pref_dns_hosts">نگاشت‌های میزبان DNS (قالب: domain:address,…)</string>
+    <string name="summary_pref_dns_hosts">دامنه:آدرس،…</string>
+
+    <string name="title_pref_delay_test_url">URL آزمایش تأخیر واقعی</string>
+    <string name="summary_pref_delay_test_url" translatable="false">URL</string>
+    <string name="title_pref_real_ping_concurrency">آزمایش‌های هم‌زمان تأخیر واقعی</string>
+
+    <string name="title_pref_ip_api_url">URL آزمایش اطلاعات اتصال فعلی</string>
+    <string name="summary_pref_ip_api_url" translatable="false">URL</string>
+
+    <string name="title_pref_proxy_sharing_enabled">اشتراک‌گذاری پروکسی در شبکه محلی (LAN)</string>
+    <string name="summary_pref_proxy_sharing_enabled">دستگاه‌های دیگر می‌توانند با وارد کردن IP شما، از پروکسی‌تان استفاده کنند. برای جلوگیری از سوءاستفاده، فقط در شبکه‌های امن و قابل اعتماد این گزینه را روشن کنید.</string>
+    <string name="toast_warning_pref_proxysharing_short">اشتراک‌گذاری در شبکه محلی فعال شد؛ مطمئن شوید در یک شبکه امن هستید.</string>
+
+    <string name="title_pref_socks_port">پورت پروکسی محلی</string>
+    <string name="title_pref_aether_listen_port">پورت شنود Aether</string>
+    <string name="title_pref_enable_local_proxy">فعال‌سازی پروکسی محلی</string>
+    <string name="summary_pref_enable_local_proxy">اگر غیرفعال باشد، هیچ پروکسی SOCKS در دسترس نخواهد بود و کارهایی مثل آپدیت اشتراک‌ها نمی‌توانند از پروکسی استفاده کنند.</string>
+    <string name="title_pref_socks_enable_udp" translatable="false">SOCKS5 UDP</string>
+    <string name="summary_pref_socks_enable_udp">احراز هویت SOCKS5 هنگام استفاده از UDP کاملاً ایمن نیست.</string>
+    <string name="summary_pref_socks_port">پورت پروکسی محلی</string>
+    <string name="title_pref_dynamic_socks_port">تولید پورت متغیر برای پروکسی محلی</string>
+    <string name="summary_pref_dynamic_socks_port">با هر بار ایجاد یک کانکشن ورودی، یک پورت تصادفی تولید می‌کند.</string>
+    <string name="title_pref_socks_username">نام کاربری پروکسی محلی (اختیاری)</string>
+    <string name="summary_pref_socks_username">نام کاربری</string>
+    <string name="title_pref_socks_password">رمز عبور پروکسی محلی (اختیاری)</string>
+    <string name="summary_pref_socks_password">رمز عبور</string>
+
+    <string name="title_pref_local_dns_port">پورت DNS محلی</string>
+    <string name="summary_pref_local_dns_port">پورت DNS محلی</string>
+
+    <string name="title_pref_confirm_remove">تایید حذف کانفیگ</string>
+    <string name="summary_pref_confirm_remove">آیا برای حذف کانفیگ نیاز به تایید دوم توسط کاربر است</string>
+
+
+    <string name="title_pref_append_http_proxy">پروکسی HTTP را به VPN اضافه کنید</string>
+    <string name="summary_pref_append_http_proxy">مرورگر و برنامه‌های پشتیبانی‌شده می‌توانند بدون عبور از رابط شبکهٔ مجازی، مستقیماً از پروکسی HTTP استفاده کنند (Android 10+).</string>
+
+    <string name="title_pref_double_column_display">فعال کردن نمایش دو ستون</string>
+    <string name="summary_pref_double_column_display">فهرست پروفایل‌ها در دو ستون نمایش داده می‌شود تا محتوای بیشتری در صفحه دیده شود.</string>
+
+    <string name="title_pref_group_all_display">نمایش زبانهٔ «همه»</string>
+    <string name="summary_pref_group_all_display">نمایش پروفایل‌های همهٔ گروه‌های اشتراک در یک زبانه.</string>
+
+    <!-- AboutActivity -->
+    <string name="title_pref_feedback">بازخورد</string>
+    <string name="summary_pref_feedback">بازخورد یا گزارش اشکالات در گیت‌ هاب</string>
+    <string name="summary_pref_tg_group">عضویت در گروه تلگرام</string>
+    <string name="toast_tg_app_not_found">برنامه تلگرام پیدا نشد</string>
+    <string name="title_privacy_policy">حریم خصوصی</string>
+    <string name="title_qr_code">کد QR</string>
+    <string name="title_about">درباره</string>
+    <string name="title_source_code">کد منبع</string>
+    <string name="title_oss_license">مجوز های منبع باز</string>
+    <string name="title_translators">مترجمان</string>
+    <string name="title_tg_channel">کانال تلگرام</string>
+    <string name="title_donate">حمایت مالی</string>
+
+    <string name="title_pref_promotion">تبلیغات</string>
+
+    <string name="title_pref_auto_update_subscription">به‌ روزرسانی خودکار اشتراک ها</string>
+    <string name="summary_pref_auto_update_subscription">اشتراک های خود را به طور خودکار با فاصله زمانی در پس زمینه به روز کنید. بسته به دستگاه، این ویژگی ممکن است همیشه کار نکند.</string>
+    <string name="title_pref_auto_update_interval">فاصلهٔ به‌روزرسانی خودکار (دقیقه؛ حداقل 15)</string>
+
+    <string name="title_core_loglevel">سطح گزارشات</string>
+    <string name="title_outbound_domain_resolve_method">روش نام‌گشایی دامنهٔ خروجی (outbound)</string>
+    <string name="title_mode">حالت</string>
+    <string name="title_mode_help">برای اطلاعات و راهنمایی بیشتر، روی این متن کلیک کنید</string>
+    <string name="title_language">زبان</string>
+    <string name="title_ui_settings">تنظیمات رابط کاربری</string>
+    <string name="title_pref_ui_mode_night">تنظیمات حالت رابط کاربری</string>
+    <string name="title_pref_dynamic_color">فعال‌سازی رنگ پویا</string>
+    <string name="summary_pref_dynamic_color">فقط روی اندروید ۱۲+ کار می‌کند</string>
+    <string name="title_pref_use_hev_tunnel">استفاده از Hev TUN</string>
+    <string name="summary_pref_use_hev_tunnel">اگر فعال باشد، تونل VPN از hev-socks5-tunnel استفاده می‌کند؛ در غیر این صورت از xray-core استفاده خواهد شد.</string>
+    <string name="title_pref_hev_tunnel_loglevel">سطح گزارش‌های Hev TUN</string>
+    <string name="title_pref_hev_tunnel_rw_timeout">مهلت خواندن/نوشتن Hev TUN (ثانیه؛ پیش‌فرض TCP/UDP: 300/60)</string>
+    <string name="title_mode_settings">تنظیمات حالت</string>
+    <string name="title_root_mode_enabled">فعال‌سازی حالت Root (کاربران Root)</string>
+    <string name="summary_root_mode_enabled">برای پروکسی شفاف سطح پایین از دسترسی Root استفاده می‌کند. حالت Root به‌جای سرویس VPN در Android، ترافیک شبکه را مستقیماً مدیریت می‌کند. هنگام فعال بودن این حالت، حالت عادی، مسیریابی جداگانهٔ برنامه‌ها و تنظیمات مرتبط با VPN اعمال نمی‌شوند.</string>
+    <string name="toast_root_required">این قابلیت به دسترسی Root نیاز دارد</string>
+    <string name="title_root_lan_sharing">اشتراک VPN با شبکهٔ محلی / دستگاه‌های متصل (کاربران Root)</string>
+    <string name="summary_root_lan_sharing">ترافیک دستگاه‌های متصل به نقطهٔ اتصال Wi-Fi و USB را از VPN عبور می‌دهد.</string>
+
+    <string name="title_logcat" translatable="false">Logcat</string>
+    <string name="logcat_copy">کپی</string>
+    <string name="logcat_clear">پاک کردن</string>
+    <string name="logcat_update">به‌روزرسانی</string>
+    <string name="logcat_share">اشتراک‌گذاری گزارش</string>
+    <string name="title_service_restart">راه‌اندازی مجدد خدمات</string>
+    <string name="title_del_all_config">حذف تمام کانفیگ های گروه فعلی</string>
+    <string name="title_del_duplicate_config">حذف کانفیگ های تکراری گروه فعلی</string>
+    <string name="title_del_invalid_config">حذف کانفیگ های نامعتبر گروه فعلی (ابتدا آزمایش کنید)</string>
+    <string name="title_export_all">صادر کردن کانفیگ‌ها به کلیپ‌بورد</string>
+    <string name="title_sub_setting">اشتراک‌ها</string>
+    <string name="action_add_subscription">افزودن اشتراک</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_update_subscriptions">به‌روزرسانی اشتراک‌ها</string>
+    <string name="sub_setting_remarks">ملاحظات</string>
+    <string name="sub_setting_url">URL اختیاری</string>
+    <string name="sub_setting_user_agent" translatable="false">User Agent</string>
+    <string name="sub_setting_request_headers">سرآیندهای درخواست (قالب JSON)</string>
+    <string name="sub_setting_filter">فیلتر عبارت منظم برای نام‌ها</string>
+    <string name="sub_setting_override_address">جایگزینی نشانی</string>
+    <string name="sub_setting_override_port">جایگزینی پورت</string>
+    <string name="sub_setting_override_tip">برای نگه داشتن مقدار اشتراک خالی بگذارید</string>
+    <string name="sub_setting_enable">فعال کردن به‌روزرسانی</string>
+    <string name="sub_auto_update">فعال سازی به‌روزرسانی خودکار</string>
+    <string name="sub_allow_insecure_url">مجاز کردن آدرس HTTP ناامن</string>
+    <string name="sub_setting_pre_profile">پروکسی ورودی</string>
+    <string name="sub_setting_next_profile">پروکسی خروجی</string>
+    <string name="sub_setting_pre_profile_tip">لطفاً مطمئن شوید که نام مستعار وجود دارد و منحصر به فرد است</string>
+    <string name="sub_setting_entry_proxy_tip">پروکسی انتخاب‌شده پیش از هر پروفایل این اشتراک، به‌عنوان حلقهٔ ورودی زنجیرهٔ پروکسی آن پروفایل اضافه می‌شود.</string>
+    <string name="sub_setting_exit_proxy_tip">پروکسی انتخاب‌شده پس از هر پروفایل این اشتراک، به‌عنوان حلقهٔ خروجی زنجیرهٔ پروکسی آن پروفایل اضافه می‌شود.</string>
+    <string name="toast_invalid_update_interval">بازه بروزرسانی نامعتبر است. حداقل مقدار 15 دقیقه است.</string>
+    <string name="toast_invalid_override_port">پورت جایگزین نامعتبر است. عددی بین 1 تا 65535 وارد کنید.</string>
+    <string name="title_sub_update">به‌روزرسانی گروه فعلی اشتراک</string>
+    <string name="title_sub_update_more">به‌روزرسانی گروه فعلی اشتراک (بیشتر)</string>
+    <string name="title_ping_all_server">آزمایش تأخیر TCP (TCPing)</string>
+    <string name="title_real_ping_all_server">آزمایش تأخیر واقعی</string>
+    <string name="title_user_asset_setting">فایل های منبع جغرافیایی</string>
+    <string name="title_sort_by_test_results">مرتب‌سازی بر اساس نتایج آزمایش</string>
+    <string name="title_filter_config">فیلتر کردن کانفیگ‌ها</string>
+    <string name="filter_config_all">همه</string>
+    <string name="summary_scan_qrcode">برای باز کردن دوربین و اسکن، روی صفحه بزنید</string>
+    <string name="title_del_duplicate_config_count">حذف %d کانفیگ تکراری</string>
+    <string name="title_del_config_count">حذف %d کانفیگ</string>
+    <string name="title_import_config_count">وارد کردن %d کانفیگ</string>
+    <string name="title_export_config_count">صادر کردن %d کانفیگ</string>
+    <plurals name="title_update_config_count">
+        <item quantity="one">%1$d کانفیگ به‌روزرسانی شد</item>
+        <item quantity="other">%1$d کانفیگ به‌روزرسانی شد</item>
+    </plurals>
+    <plurals name="title_update_asset_count">
+        <item quantity="one">%1$d فایل منبع به‌روزرسانی شد</item>
+        <item quantity="other">%1$d فایل منبع به‌روزرسانی شد</item>
+    </plurals>
+    <string name="title_update_subscription_result">بروزرسانی %1$d کانفیگ انجام شد (%2$d موفق، %3$d شکست خورده، %4$d نادیده گرفته شده)</string>
+    <string name="title_update_subscription_no_subscription">هیچ اشتراکی وجود ندارد</string>
+    <string name="toast_server_not_found_in_group">سرور انتخاب‌شده در گروه فعلی پیدا نشد</string>
+    <string name="title_locate_selected_config">یافتن پیکربندی انتخاب‌شده</string>
+
+    <string name="tasker_start_service">شروع خدمات</string>
+    <string name="tasker_setting_confirm">تایید</string>
+
+    <!-- RoutingSettingActivity -->
+    <string name="routing_settings_domain_strategy">استراتژی دامنه</string>
+    <string name="routing_settings_title">تنظیمات مسیریابی</string>
+    <string name="routing_settings_tips">یک قانون فقط زمانی اعمال می‌شود که همهٔ شرط‌های تطبیق واردشده هم‌زمان برقرار باشند (AND). قوانین از بالا به پایین بررسی می‌شوند و نخستین قانون منطبق اعمال می‌شود.</string>
+    <string name="routing_settings_comma_tip">چند ورودی را با کاما (,) جدا کنید.</string>
+    <string name="routing_settings_save">ذخیره</string>
+    <string name="routing_settings_delete">حذف</string>
+    <string name="routing_settings_rule_title">تنظیمات قانون مسیریابی</string>
+    <string name="routing_settings_add_rule">اضافه کردن قانون</string>
+    <string name="routing_settings_import_predefined_rulesets">وارد کردن مجموعه قوانین از پیش تعریف شده</string>
+    <string name="routing_settings_import_rulesets_tip">مجموعه قوانین موجود حذف خواهند شد، آیا مطمئن هستید که ادامه می دهید؟</string>
+    <string name="routing_settings_import_rulesets_from_clipboard">وارد کردن مجموعه قوانین از کلیپ بورد</string>
+    <string name="routing_settings_import_rulesets_from_qrcode">وارد کردن مجموعه قوانین از کد QR</string>
+    <string name="routing_settings_export_rulesets_to_clipboard">صادر کردن مجموعه قوانین به کلیپ بورد</string>
+    <string name="routing_settings_locked">قفل است، این قانون را هنگام وارد کردن از پیش تنظیم‌ ها حفظ کنید</string>
+    <string name="routing_settings_enable_rule">فعال کردن قانون</string>
+    <string name="routing_settings_domain" translatable="false">domain</string>
+    <string name="routing_settings_ip" translatable="false">ip</string>
+    <string name="routing_settings_process">process (نام بسته — فقط هنگام استفاده از Xray TUN، فعال بودن routeOnly و Android 10+ پشتیبانی می‌شود)</string>
+    <string name="routing_settings_process_select">انتخاب نام بسته</string>
+    <string name="routing_settings_port" translatable="false">port</string>
+    <string name="routing_settings_protocol" translatable="false">protocol</string>
+    <string name="routing_settings_protocol_tip" translatable="false">[http,tls,bittorrent]</string>
+    <string name="routing_settings_network" translatable="false">network</string>
+    <string name="routing_settings_outbound_tag_hint">proxy / direct / block / &lt;%1$s&gt;</string>
+    <string name="routing_settings_outbound_tag" translatable="false">outboundTag</string>
+
+    <string name="connection_test_pending">اتصال را بررسی کنید</string>
+    <string name="connection_test_testing">در حال آزمایش…</string>
+    <string name="connection_test_testing_count">تست کردن %d کانفیگ…</string>
+    <string name="connection_test_available">اتصال در %1$s با موفقیت برقرار شد</string>
+    <string name="server_test_delay_value">%1$d میلی‌ثانیه</string>
+    <string name="connection_test_error">آزمایش اتصال ناموفق بود: %s</string>
+    <string name="connection_test_fail">اینترنت در دسترس نیست</string>
+    <string name="connection_test_error_status_code">کد خطا: #%d</string>
+    <string name="connection_connected">متصل است.\nبرای بررسی اتصال ضربه بزنید.</string>
+    <string name="connection_not_connected">متصل نیست</string>
+    <string name="connection_running_task_left">آزمایش‌های در حال اجرا: %s</string>
+
+    <string name="import_subscription_success">اشتراک با موفقیت وارد شد</string>
+    <string name="import_subscription_failure">وارد کردن اشتراک ناموفق بود</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Port Hopping Interval (seconds or min-max)</string>
+    <string name="title_observatory_settings">تنظیمات پایش اتصال (Observatory)</string>
+    <string name="title_pref_observatory_least_ping_interval">فاصله leastPing</string>
+    <string name="title_pref_observatory_least_load_interval">فاصله leastLoad</string>
+    <string name="title_pref_observatory_least_load_method">روش HTTP برای leastLoad</string>
+    <string name="title_pref_observatory_least_load_sampling">نمونه‌برداری leastLoad</string>
+    <string name="title_pref_observatory_least_load_timeout">مهلت زمانی leastLoad</string>
+    <string name="toast_invalid_observatory_duration">مدت زمان نامعتبر است. از مقداری مانند 3m یا 30s استفاده کنید.</string>
+    <string name="toast_invalid_observatory_sampling">مقدار نمونه‌برداری نامعتبر است. از یک عدد مثبت استفاده کنید.</string>
+    <string name="toast_invalid_aether_listen_port">برای پورت شنود Aether پورتی از 1024 تا 65532 وارد کنید</string>
+    <string name="toast_aether_listen_port_local_proxy">پورت شنود Aether و سه پورت پس از آن نباید پورت پروکسی محلی را در بر بگیرند</string>
+
+    <string name="update_check_for_update">بررسی به روز رسانی</string>
+    <string name="update_already_latest_version">در حال حاضر آخرین نسخه نصب شده است</string>
+    <string name="update_new_version_found">نسخه جدید پیدا شد: %s</string>
+    <string name="update_now">اکنون به روز رسانی کنید</string>
+    <string name="update_check_pre_release">بررسی نسخه پیش از انتشار</string>
+    <string name="update_checking_for_update">در حال بررسی برای به‌روزرسانی…</string>
+
+    <string name="title_policy_group_type">نوع گروه خط مشی</string>
+    <string name="title_policy_group_subscription_id">از گروه اشتراک</string>
+    <string name="title_policy_group_subscription_filter">فیلتر توضیحات با عبارت منظم</string>
+    <string name="title_policy_group_test_outbounds">آزمایش خروجی‌ها (outbounds)</string>
+    <string name="title_policy_group_fallback">خروجی پشتیبان (outbound، اختیاری)</string>
+
+    <string name="server_proxy_chain_members">اعضای زنجیره پروکسی</string>
+    <string name="server_proxy_chain_pick_members">برای انتخاب عضو اینجا بزنید</string>
+    <string name="server_proxy_chain_member_unselected">یک عضو را انتخاب کنید</string>
+    <string name="server_proxy_chain_members_unselected">لطفاً برای هر ردیف زنجیره یک عضو انتخاب کنید</string>
+    <string name="server_proxy_chain_members_insufficient">تعداد اعضا کافی نیست</string>
+
+    <!-- BackupActivity -->
+    <string name="title_configuration_backup_restore">پشتیبان‌گیری و بازیابی</string>
+    <string name="title_configuration_backup">پشتیبان گیری از پیکربندی</string>
+    <string name="title_configuration_restore">بازیابی پیکربندی</string>
+    <string name="title_profile_storage_cleanup">ترمیم فضای ذخیره‌سازی پروفایل‌ها</string>
+    <string name="summary_profile_storage_cleanup">حذف داده‌های پروفایل بلااستفاده</string>
+    <string name="message_profile_storage_cleanup">داده‌های پروفایلی که دیگر در هیچ گروهی استفاده نمی‌شوند حذف شوند؟ پروفایل انتخاب‌شده و داده‌هایی که نمی‌توان با اطمینان بلااستفاده بودنشان را تشخیص داد حفظ خواهند شد.</string>
+    <string name="toast_profile_storage_cleanup">پروفایل‌های بلااستفاده حذف شدند: %1$d</string>
+    <string name="toast_profile_storage_cleanup_skipped">امکان تشخیص مطمئن داده‌های پروفایل بلااستفاده وجود نداشت. هیچ موردی حذف نشد.</string>
+    <string name="title_configuration_share">اشتراک گذاری پیکربندی</string>
+    <string name="title_webdav_config_setting">تنظیمات WebDAV</string>
+    <string name="title_webdav_config_setting_unknown">لطفاً ابتدا WebDAV را پیکربندی کنید.</string>
+    <string name="title_webdav_url">URL سرور WebDAV</string>
+    <string name="title_webdav_user">نام کاربری</string>
+    <string name="title_webdav_pass">رمز عبور</string>
+    <string name="title_webdav_remote_path">دایرکتوری راه دور (اختیاری)</string>
+
+    <string name="share_method_qrcode">کد QR</string>
+    <string name="share_method_clipboard">کپی لینک کانفیگ</string>
+    <string name="share_method_full_content">کپی کانفیگ کامل</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_close">بستن</string>
+
+    <string name="share_subscription_qrcode">کد QR</string>
+    <string name="share_subscription_clipboard">خروجی گرفتن در کلیپ‌ بورد</string>
+
+    <string-array name="mode_entries">
+        <item>VPN</item>
+        <item>فقط پروکسی</item>
+    </string-array>
+
+    <string-array name="browser_dialer_mode">
+        <item>غیرفعال</item>
+        <item>OkHttp</item>
+        <item>WebView</item>
+    </string-array>
+
+    <string-array name="ui_mode_night">
+        <item>پیش فرض سیستم</item>
+        <item>روشن</item>
+        <item>تاریک</item>
+    </string-array>
+
+    <string name="routing_preset_china_whitelist">لیست سفید چین ( دور زدن سرزمین اصلی )</string>
+    <string name="routing_preset_china_blacklist">لیست سیاه چین</string>
+    <string name="routing_preset_global">جهانی (Global)</string>
+    <string name="routing_preset_iran_whitelist">فهرست سفید ایران</string>
+    <string name="routing_preset_russia_whitelist">لیست سفید روسیه</string>
+
+    <string-array name="vpn_bypass_lan">
+        <item>پیش فرض کانفیگ</item>
+        <item>دور زده شود</item>
+        <item>دور زده نشود</item>
+    </string-array>
+
+    <string-array name="outbound_domain_resolve_method">
+        <item>نام‌گشایی نشود</item>
+        <item>نام‌گشایی و به DNS Hosts افزوده شود</item>
+        <item>نام‌گشایی و جایگزین دامنه شود</item>
+    </string-array>
+
+    <string-array name="policy_group_type">
+        <item>کمترین پینگ (leastPing)</item>
+        <item>کمترین بار (leastLoad)</item>
+        <item>تصادفی (random)</item>
+        <item>چرخشی (roundRobin)</item>
+    </string-array>
+
+    <string name="backup_location_local">محلی</string>
+    <string name="backup_location_webdav" translatable="false">WebDAV</string>
+
+    <string name="acc_refresh">تازه‌سازی گزارش</string>
+    <string name="toast_permission_denied_for">مجوز %1$s داده نشد</string>
+    <string name="acc_add_subscription">افزودن اشتراک</string>
+    <string name="toast_malformed_json_detail">قالب پیکربندی نامعتبر است: %1$s</string>
+    <string name="acc_add_asset">افزودن منبع فایل‌های جغرافیایی</string>
+    <string name="acc_download_file">دانلود فایل‌های منبع</string>
+    <string name="acc_qr_code">کد QR</string>
+    <string name="acc_copy_log">کپی گزارش</string>
+    <string name="acc_copy_address">کپی نشانی %1$s</string>
+    <string name="acc_clear_log">پاک کردن گزارش</string>
+    <string name="acc_add_rule">افزودن قانون مسیریابی</string>
+    <string name="acc_start">شروع سرویس</string>
+    <string name="acc_stop">توقف سرویس</string>
+    <string name="acc_back">بازگشت</string>
+    <string name="acc_search">جستجو</string>
+    <string name="acc_invalid_field_value">مقدار نامعتبر</string>
+    <string name="acc_add">افزودن کانفیگ</string>
+    <string name="acc_more">گزینه‌های بیشتر</string>
+    <string name="acc_selected_server">انتخاب شده</string>
+    <string name="acc_share_subscription">اشتراک‌گذاری لینک اشتراک</string>
+    <string name="acc_share_log">اشتراک‌گذاری گزارش</string>
+    <string name="acc_remove">حذف عضو زنجیره پروکسی</string>
+    <string name="acc_add_member">افزودن عضو زنجیره پروکسی</string>
+    <string name="acc_start_scanner">شروع اسکنر QR</string>
+    <string name="acc_stop_scanner">توقف اسکنر QR</string>
+    <string name="acc_turn_torch_on">روشن کردن چراغ‌قوه</string>
+    <string name="acc_turn_torch_off">خاموش کردن چراغ‌قوه</string>
+    <string name="acc_select_image">انتخاب تصویر برای اسکن</string>
+    <string name="acc_locked">این قانون هنگام وارد کردن تنظیمات از پیش تعیین‌شده حفظ می‌شود</string>
+    <string name="acc_open_menu">باز کردن منوی پیمایش</string>
+    <string name="acc_edit">ویرایش</string>
+    <string name="acc_delete">حذف</string>
+    <string name="acc_save">ذخیره</string>
+    <string name="acc_update_subscriptions">به‌روزرسانی اشتراک‌ها</string>
+    <string name="acc_per_app_proxy_information">اطلاعات پروکسی به تفکیک برنامه</string>
+    <string name="permission_camera">دوربین</string>
+    <string name="permission_notification">اعلان</string>
+    <string name="permission_local_network">شبکه محلی</string>
+    <string name="subscription_update_updating">در حال به‌روزرسانی اشتراک: %1$s</string>
+    <string name="subscription_update_progress">در حال آزمایش %2$s: %1$s</string>
+    <string name="tasker_blurb_start">شروع %1$s</string>
+    <string name="tasker_blurb_stop">توقف %1$s</string>
+    <string name="connection_test_empty_message">جزئیاتی در دسترس نیست</string>
+    <string name="value_unknown">ناشناخته</string>
+    <string name="aether_lab_protocol">پروتکل</string>
+    <string name="aether_lab_transport">حامل</string>
+    <string name="aether_lab_masque_sni">نام سرور MASQUE (SNI)</string>
+    <string name="aether_hint_masque_sni">یک نام، فهرستی جداشده با کاما، یا auto برای نام‌های خود Cloudflare؛ اسکن نامی را که پاسخ داد اول می‌گذارد</string>
+    <string name="aether_lab_scan_mode">حالت اسکن</string>
+    <string name="aether_lab_obfuscation">مبهم‌سازی</string>
+    <string name="aether_lab_ip_version">نسخه IP</string>
+    <string name="aether_lab_exit_final_mask">JSON خام finalMask برای exit-node، قالب: { FinalMaskObject }</string>
+    <string name="aether_exit_node_freedom">freedom (پیش‌فرض)</string>
+    <string name="label_numbered">%1$s (%2$d)</string>
+    <string name="aether_hint_exit_node">هسته از راه خروجی این پروفایل به بیرون وصل می‌شود، مانند گامی از زنجیرهٔ پروکسی؛ finalMask، dialMode و tcpUserTimeout پایین فقط برای freedom است</string>
+    <string name="aether_exit_node_unusable">پروفایل exit-node «%1$s» خروجی نمی‌سازد؛ پروفایل دیگری یا freedom را انتخاب کنید</string>
+    <string name="aether_exit_node_ech_unusable">echOutbound پروفایل exit-node «%1$s» قابل استفاده نیست؛ آن را در همان پروفایل درست کنید، یا پروفایل دیگری یا freedom را انتخاب کنید</string>
+    <string name="toast_profile_name_not_found">هیچ پروفایلی با نام «%1$s» پیدا نشد</string>
+    <string name="toast_profile_name_duplicate">دو پروفایل با نام «%1$s» پیدا شد؛ لطفاً نام یکی را تغییر دهید</string>
+    <string name="toast_profile_no_server">پروفایل «%1$s» نشانی سرور ندارد، پس زنجیره پروکسی نمی‌تواند از آن بگذرد</string>
+    <string name="toast_profile_group_not_fallback">«%1$s» یک گروه خط مشی است، و گروه خط مشی نمی‌تواند خروجی پشتیبان باشد؛ پروفایل دیگری انتخاب کنید</string>
+    <string name="toast_profile_group_not_hop">«%1$s» یک گروه خط مشی است، پس زنجیره پروکسی نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
+    <string name="toast_profile_chain_not_hop">«%1$s» یک زنجیره پروکسی است، پس زنجیره پروکسی دیگری نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
+    <string name="toast_profile_custom_not_hop">«%1$s» یک کانفیگ سفارشی است، پس زنجیره پروکسی نمی‌تواند از آن بگذرد؛ پروفایل دیگری انتخاب کنید</string>
+    <string name="toast_profile_custom_not_fallback">«%1$s» یک کانفیگ سفارشی است، و کانفیگ سفارشی نمی‌تواند خروجی پشتیبان باشد؛ پروفایل دیگری انتخاب کنید</string>
+    <string name="aether_keys_hint_fragment">ClientHello درخواست‌های WARP API را تکه‌تکه می‌فرستد، برای شبکه‌هایی که نام API را فیلتر می‌کنند</string>
+    <string name="aether_lab_fragment">تکه‌تکه کردن ClientHello</string>
+    <string name="aether_lab_fragment_size">اندازه تکه‌ها (بایت)</string>
+    <string name="aether_lab_fragment_delay">تأخیر بین تکه‌ها (میلی‌ثانیه)</string>
+    <string name="aether_lab_wiw_outer">مسیر بیرونی</string>
+    <string name="aether_lab_wiw_inner">مسیر درونی</string>
+    <string name="aether_hint_endpoint">خالی بگذارید تا اسکن شود</string>
+    <string name="aether_hint_gool_peer">خالی بگذارید تا نشانی‌ای که WARP می‌دهد استفاده شود</string>
+    <string name="aether_hint_nat64">نحوه رسیدن WireGuard به نشانی‌اش. پیش‌فرض: از طریق یک NAT64 عمومی در NL، GB، FI یا US که کشور خروجی تونل اجازه دهد، و کشور آن کشور خروجی می‌شود. off مستقیم وصل می‌شود؛ یا کشورها (NL,GB) یا پیشوندهای IPv6 /96 را بنویسید</string>
+    <string name="aether_action_scan">اسکن برای یافتن سرور</string>
+    <string name="aether_action_scanning">در حال اسکن…</string>
+    <string name="aether_scan_success">سرور پیدا شد</string>
+    <string name="aether_scan_failed">سروری پیدا نشد</string>
+    <string name="aether_invalid_endpoint">یک نشانی IP و پورت وارد کنید، یا نشانی را خالی بگذارید تا اسکن شود</string>
+    <string name="aether_invalid_hop">نشانی و پورت را با هم بنویسید، مثل 162.159.192.1:2408</string>
+    <string name="aether_same_hop">دو مسیر باید نشانی متفاوت داشته باشند</string>
+    <string name="aether_invalid_fragment">یک عدد یا بازه مثل 16-32 بنویسید: اندازه 1 تا 4096 بایت، تأخیر 0 تا 1000 میلی‌ثانیه</string>
+    <string name="aether_listen_port_taken">پورت %1$d، که هستهٔ Aether روی آن گوش می‌دهد، در اختیار یکی از inboundهای این پیکربندی است، مانند پورت پروکسی محلی یا پورتی که سه تا بالاتر از پورت شنود Aether است؛ پورت شنود Aether را در تنظیمات، یا پورت‌های فرمان را تغییر دهید</string>
+    <string name="aether_secondary_port_taken">یکی از inboundهای این پیکربندی همین حالا روی %1$d گوش می‌دهد، که سه تا بالاتر از پورت شنود Aether است و هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
+    <string name="aether_listen_port_in_use">پورت %1$d، که هستهٔ Aether روی آن گوش می‌دهد، در اختیار برنامهٔ دیگری است؛ پورت شنود Aether را در تنظیمات، یا پورت‌های فرمان را تغییر دهید</string>
+    <string name="aether_secondary_port_in_use">پورت %1$d، که سه تا بالاتر از پورت شنود Aether است و Xray آن را باز می‌کند تا هستهٔ Aether از راه آن به بیرون وصل شود، در اختیار برنامهٔ دیگری است؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
+    <string name="aether_listen_port_invalid">فرمان Aether به هسته می‌گوید روی %1$d گوش دهد که پورت نیست (1 تا 65535)؛ پورت‌های فرمان را تغییر دهید</string>
+    <string name="aether_listen_address_invalid">فرمان Aether به %1$s نشانی‌ای می‌دهد که هسته نمی‌پذیرد؛ پس از آن یک نشانی IP و یک پورت بنویسید، مانند 127.0.0.1:20808</string>
+    <string name="aether_listen_address_unreachable">فرمان Aether به %1$s نشانی‌ای می‌دهد که برنامه به آن وصل نمی‌شود: برنامه از راه 127.0.0.1 به هسته وصل می‌شود؛ بنابراین پس از آن 127.0.0.1 (یا 0.0.0.0 برای همهٔ نشانی‌ها) و یک پورت بنویسید</string>
+    <string name="aether_listen_port_shared">فرمان Aether به هسته می‌گوید با دو شنونده روی %1$d گوش دهد (شنونده‌ای که فرمان نامی از آن نمی‌برد باز هم گوش می‌دهد: آنکه برنامه به آن وصل می‌شود روی پورت شنود Aether، و بقیه روی پورت پیش‌فرض هسته: 1819، 1820 یا 1821)؛ به هر شنونده پورت جداگانه‌ای بدهید</string>
+    <string name="aether_lab_psiphon">سایفون</string>
+    <string name="aether_lab_psiphon_mode">نحوه اتصال سایفون</string>
+    <string name="aether_lab_psiphon_tactics">تاکتیک‌های سایفون</string>
+    <string name="aether_hint_psiphon_tactics">تنظیماتی که سایفون پیش از اتصال برای شبکه شما می‌گیرد. حالت خودکار آن‌ها را خاموش می‌گذارد، چون سایفون اینجا همیشه پشت پروکسی اجرا می‌شود</string>
+    <string name="aether_lab_psiphon_cdn_ips">آی‌پی‌های CDN</string>
+    <string name="aether_lab_psiphon_cdn_sni">نام سرورهای CDN (SNI)</string>
+    <string name="aether_hint_psiphon_list">با کاما جدا کنید؛ خالی بگذارید تا فهرست داخلی استفاده شود</string>
+    <string name="aether_lab_psiphon_region">کشور خروجی</string>
+    <string name="aether_psiphon_region_any">هر کشوری</string>
+    <string name="aether_lab_handshake_via">دست‌دهی از طریق سایفون</string>
+    <string name="aether_handshake_via_off">خاموش</string>
+    <string name="aether_hint_handshake_via">سایفون در این کشور دست‌دهی HTTP/3 را انجام می‌دهد؛ سپس اتصال با سرعت کامل به خط شما منتقل می‌شود و خروجی WARP در همان کشور می‌ماند. سایفون آنجا باید به همان گره Cloudflare برسد که خط شما می‌رسد (از ایران، DE می‌رسد). اتصال بیشتر طول می‌کشد</string>
+    <string name="aether_lab_psiphon_bundled_list">شروع از فهرست سرورهای همراه برنامه</string>
+    <string name="aether_hint_psiphon_bundled_list">روشن: سایفون بی‌درنگ سرورهای psiphon_servers.dat را امتحان می‌کند و فهرست تازه را فقط وقتی می‌گیرد که آن‌ها کار نکنند. خاموش: پیش از نخستین اتصال فهرست تازه را می‌گیرد، پس فهرست باید در دسترس باشد، مثلاً از پشت WARP</string>
+    <string name="aether_action_clear_psiphon">پاک کردن داده‌های سایفون</string>
+    <string name="aether_hint_clear_psiphon">سرورهایی که سایفون یاد گرفته و فهرست‌هایی که گرفته فراموش می‌شوند. شروع بعدی دوباره از فهرست همراه برنامه است، یا اگر گزینهٔ بالا خاموش باشد، از یک دریافت تازه</string>
+    <string name="aether_log_psiphon_cleared">داده‌های سایفون پاک شد</string>
+    <string name="aether_log_psiphon_clear_failed">داده‌های سایفون پاک نشد</string>
+    <string name="aether_psiphon_clear_blocked">پیش از پاک کردن داده‌های سایفون، اتصال Aether را قطع کنید؛ اتصال فعلی از آن‌ها استفاده می‌کند</string>
+    <string name="aether_psiphon_unavailable">این نسخه کلاینت سایفون را ندارد؛ پروفایلی که از سایفون استفاده کند نمی‌تواند وصل شود</string>
+    <string name="aether_psiphon_needs_masque">حالت «اول سایفون، بعد WARP» فقط با پروتکل MASQUE کار می‌کند</string>
+    <string name="aether_next_port_taken">با تور یا سایفون در مسیر، هسته پورت‌های بعد از پورت شنود Aether را هم استفاده می‌کند و هیچ‌کدام نمی‌تواند پورت پروکسی محلی برنامه باشد؛ پورت شنود Aether را در تنظیمات تغییر دهید</string>
+    <string name="aether_lab_tor">تور (Tor)</string>
+    <string name="aether_lab_tor_bridges">پل‌ها</string>
+    <string name="aether_lab_tor_bridge_lines">خط‌های پل</string>
+    <string name="aether_hint_tor_bridge_lines">هر خط یک پل، مانند torrc: obfs4 1.2.3.4:443 FINGERPRINT cert=… iat-mode=0</string>
+    <string name="aether_tor_transports_unavailable">این نسخه انتقال‌های اتصال‌پذیر (pluggable transport) را ندارد، پس پل‌های تور قابل استفاده نیستند؛ تور فقط جایی وصل می‌شود که مسدود نباشد</string>
+    <string name="aether_tor_needs_masque">حالت «اول تور، بعد WARP» فقط با پروتکل MASQUE کار می‌کند</string>
+    <string name="aether_tor_psiphon_conflict">تور و سایفون فقط به این شکل با هم کار می‌کنند: یکی درون تونل و دیگری دور آن</string>
+    <string name="aether_tor_bridges_missing">دست‌کم یک خط پل بنویسید، یا تنظیم دیگری برای پل‌ها انتخاب کنید</string>
+    <string name="aether_lab_ech">Encrypted Client Hello (ECH)</string>
+    <string name="aether_hint_ech">نام سرور را در دست‌دهی MASQUE پنهان می‌کند؛ بدون کلید قابل استفاده، Aether وصل نمی‌شود</string>
+    <string name="aether_lab_ech_dns">DNS برای ECH</string>
+    <string name="aether_lab_ech_domain">دامنه‌ی ECH</string>
+    <string name="aether_invalid_ech_dns">DNS برای ECH باید udp://IP، tcp://IP یا نشانی https:// یک سرور DNS-over-HTTPS باشد</string>
+    <string name="aether_invalid_ech_domain">دامنه‌ی ECH باید نام دامنه باشد، مانند cloudflare-ech.com</string>
+    <string name="aether_invalid_masque_sni">نام سرور MASQUE (SNI) باید نام دامنه باشد، مانند chatgpt.com، یا فهرستی از آن‌ها جداشده با کاما، یا auto</string>
+    <string name="aether_lab_dns">DNS درون تونل</string>
+    <string name="aether_hint_dns">با کاما جدا کنید؛ خالی بگذارید تا 1.1.1.1 و 1.0.0.1 استفاده شود</string>
+    <string name="aether_invalid_dns">نشانی‌های DNS مانند 1.1.1.1 یا 10.0.0.1:5353 را با کاما جدا بنویسید</string>
+    <string name="aether_lab_exit_loc">کشور خروجی تونل</string>
+    <string name="aether_hint_exit_loc">DE,SE فقط همان‌ها را مجاز می‌کند؛ !IR,RU آن‌ها را رد می‌کند؛ خالی یعنی هر کشوری</string>
+    <string name="aether_invalid_exit_loc">کدهای دوحرفی کشور را با کاما جدا بنویسید، با ! در ابتدا برای رد کردن</string>
+    <string name="aether_invalid_nat64">NAT64 فقط off، کشورهای NL، GB، FI و US، یا پیشوندهای IPv6 /96 جداشده با کاما را می‌پذیرد</string>
+    <string name="aether_lab_tor_relays">منبع پل‌ها</string>
+    <string name="aether_lab_other_settings">تنظیمات دیگر</string>
+    <string name="aether_lab_command">فرمان Aether</string>
+    <string name="aether_command_custom">دستی ویرایش شده: این فرمان همان‌طور که نوشته شده اجرا می‌شود و تنظیمات بالا اعمال نمی‌شوند، به‌جز تنظیمات Xray-core</string>
+    <string name="aether_action_use_settings">استفاده از تنظیمات</string>
+    <string name="aether_invalid_command">فرمان باید آرگومان‌های هسته Aether را داشته باشد و پورت گوش‌دادن پس از --bind بیاید</string>
+    <string name="aether_unsupported_abi">هسته Aether برای این دستگاه در دسترس نیست</string>
+    <string name="aether_core_stopped">هسته Aether متوقف شده است</string>
+    <string name="aether_core_stopped_no_ech_key">هسته Aether متوقف شد: ECH روشن است ولی هیچ کلید ECH قابل استفاده‌ای پیدا نشد. بدون آن، نام سرور به‌صورت آشکار فرستاده می‌شد.</string>
+    <string name="aether_core_stopped_chain_ended">تور یا سایفون درون تونل Aether از کار افتاد، پس اتصال متوقف شد: %1$s</string>
+    <string name="aether_core_connecting">هسته Aether هنوز در حال اتصال است</string>
+    <string name="dns_unsupported_abi">موتور DNS برای این دستگاه در دسترس نیست</string>
+    <string name="dns_core_stopped">موتور DNS از کار ایستاد</string>
+    <string name="dns_core_connecting">موتور DNS هنوز در حال اتصال است</string>
+    <string name="dns_config_single_profile">یک کانفیگ می‌تواند فقط از یک پروفایل موتور DNS با تنظیماتش استفاده کند؛ پروفایل‌های دیگر را با همان تنظیمات در یک گروه سیاستی یا زنجیره قرار دهید</string>
+    <string name="dns_chain_one_profile">یک زنجیره پروکسی می‌تواند فقط یک پروفایل موتور DNS داشته باشد</string>
+    <string name="dns_config_invalid">پروفایل DNS «%1$s» ناقص است یا تنظیمات نامعتبر دارد</string>
+    <string name="dns_listen_port_taken">پورت %1$d موتور DNS قبلاً توسط یک ورودی دیگر همین کانفیگ استفاده شده است؛ پورت پروکسی محلی را تغییر دهید</string>
+    <string name="dns_listen_port_in_use">پورت %1$d موتور DNS توسط برنامه دیگری در حال استفاده است</string>
+    <string name="dns_lab_name">نام</string>
+    <string name="dns_lab_domains">دامنه‌ها</string>
+    <string name="dns_lab_key">کلید رمزنگاری</string>
+    <string name="dns_lab_method">روش رمزنگاری</string>
+    <string name="dns_lab_resolvers">ریزالورها (اختیاری)</string>
+    <string name="dns_lab_tls_server_name">نام سرور TLS</string>
+    <string name="dns_lab_tls_pin">پین کلید عمومی TLS</string>
+    <string name="dns_lab_zone">دامنه تونل (زون)</string>
+    <string name="dns_lab_public_key">کلید عمومی Ed25519</string>
+    <string name="dns_lab_soar_transport">انتقال TCP</string>
+    <string name="dns_lab_preset">پیش‌تنظیم کانفیگ</string>
+    <string name="dns_lab_tunnel_mode">حالت تونل</string>
+    <string name="dns_lab_transport">روش انتقال به ریزالور</string>
+    <string name="dns_lab_ip_mode">حالت IP ریزالور</string>
+    <string name="dns_lab_query_types">انواع کوئری</string>
+    <string name="dns_lab_qname_label_length">طول برچسب QNAME</string>
+    <string name="dns_lab_rate_limit">محدودیت نرخ کوئری (در ثانیه)</string>
+    <string name="dns_lab_rate_scope">دامنه محدودیت نرخ</string>
+    <string name="dns_lab_rate_burst">انفجار محدودیت نرخ</string>
+    <string name="dns_lab_timing_mask">جیتر زمان‌بندی</string>
+    <string name="dns_lab_bg_parallelism">موازی‌سازی اسکن پس‌زمینه</string>
+    <string name="dns_lab_dot_port">پورت DoT</string>
+    <string name="dns_lab_doh_port">پورت DoH</string>
+    <string name="dns_lab_doh_path">مسیر DoH</string>
+    <string name="dns_lab_standby_domains">دامنه‌های پشتیبان</string>
+    <string name="dns_lab_hold_ms">نگهداری (میلی‌ثانیه)</string>
+    <string name="dns_lab_fec_data">قطعه‌های داده FEC</string>
+    <string name="dns_lab_fec_parity">قطعه‌های توازن FEC</string>
+    <string name="dns_lab_failover_ms">جابه‌جایی پس از (میلی‌ثانیه)</string>
+    <string name="dns_lab_safe_qname">Safe QName</string>
+    <string name="dns_lab_max_qname">Max QName</string>
+    <string name="dns_lab_max_answer">حداکثر اندازه پاسخ (بایت)</string>
+    <string name="dns_lab_max_path_window">پنجره مسیر</string>
+    <string name="dns_lab_max_inflight">حداکثر درخواست هم‌زمان</string>
+    <string name="dns_lab_session_idle_ms">بی‌کاری نشست (میلی‌ثانیه)</string>
+    <string name="dns_lab_discovery_country">کد کشور</string>
+    <string name="dns_lab_discovery_candidates">کاندیدهای کشف</string>
+    <string name="dns_lab_discovery_want">تعداد مطلوب کشف</string>
+    <string name="dns_lab_discovery_concurrency">هم‌زمانی کشف</string>
+    <string name="dns_lab_discovery_pace">فاصله کشف (میلی‌ثانیه)</string>
+    <string name="dns_lab_discovery_sample">نمونه‌گیری از رنج‌ها</string>
+    <string name="dns_lab_discovery_network_id">شناسه شبکه کشف</string>
+    <string name="dns_lab_dns_padding">اندازه بلوک پدینگ DNS</string>
+    <string name="dns_lab_soar_max_streams">حداکثر استریم</string>
+    <string name="dns_lab_soar_stream_window">پنجره استریم (کیلوبایت)</string>
+    <string name="dns_lab_soar_send_buffer">بافر ارسال (کیلوبایت)</string>
+    <string name="dns_lab_soar_session_idle">بی‌کاری نشست (ثانیه)</string>
+    <string name="dns_lab_soar_dial_timeout">مهلت اتصال (ثانیه)</string>
+    <string name="dns_lab_adaptive_rate_limit">محدودسازی تطبیقی نرخ ریزالور</string>
+    <string name="dns_lab_fec_enabled">فعال‌سازی FEC برای دانلود</string>
+    <string name="dns_lab_qname_loss_guard">محافظ افت QNAME</string>
+    <string name="dns_lab_label_count_jitter">جیتر تعداد برچسب QNAME</string>
+    <string name="dns_lab_http3_fallback">بازگشت DoH3 به DoH</string>
+    <string name="dns_lab_discovery_enabled">کشف ریزالور</string>
+    <string name="dns_lab_discovery_cache">کش کردن ریزالورهای کشف‌شده</string>
+    <string name="dns_section_basic">پایه</string>
+    <string name="dns_section_resolvers">ریزالورها و انتقال</string>
+    <string name="dns_section_tunnel">تونل</string>
+    <string name="dns_section_tls">ریزالور رمزنگاری‌شده</string>
+    <string name="dns_section_cottenmax">CottenMax</string>
+    <string name="dns_section_discovery">کشف ریزالور</string>
+    <string name="dns_section_soar">تنظیمات Soar</string>
+    <string name="dns_section_soar_discovery">کشف</string>
+    <string name="dns_section_soar_tuning">تنظیم دقیق تونل</string>
+    <string name="dns_hint_zone">یک زون واگذارشده، مثلاً t.example.com</string>
+    <string name="dns_hint_public_key">کلید عمومی Ed25519 سرور Soar به صورت Base64 (۳۲ بایت)</string>
+    <string name="dns_hint_domains">یک یا چند دامنه تونل جداشده با ویرگول</string>
+    <string name="dns_hint_key">کلید مشترک با سرور</string>
+    <string name="dns_hint_resolvers">در هر خط یا جداشده با ویرگول: IP، IP:port، [IPv6]:port یا IPv4/CIDR. خالی بگذارید تا از ریزالورهای عمومی استفاده شود.</string>
+    <string name="dns_hint_qname">خالی یعنی مطابق پیش‌تنظیم کانفیگ؛ در غیر این صورت ۱۶ تا ۶۳</string>
+    <string name="dns_hint_rate_limit">۰ سخت‌گیری را خاموش می‌کند؛ CottenMax از آن پشتیبانی نمی‌کند</string>
+    <string name="dns_hint_rate_scope">اینکه محدودیت روی همه کوئری‌ها، هر ریزالور یا هر دامنه اعمال شود</string>
+    <string name="dns_hint_jitter">زمان‌بندی کوئری‌ها را تصادفی می‌کند: خاموش، کم یا زیاد</string>
+    <string name="dns_hint_standby_domains">فقط پس از خطای دامنه‌های فعال امتحان می‌شوند؛ حداکثر ۸ دامنه در کل</string>
+    <string name="dns_hint_hold">مدتی که سرور می‌تواند یک درخواست بیکار را نگه دارد (۰ تا ۱۵۰۰ میلی‌ثانیه، گام ۱۰۰)</string>
+    <string name="dns_hint_padding">۰ پدینگ را خاموش می‌کند؛ ۱۶ تا 4096 با انتقال رمزنگاری‌شده</string>
+    <string name="dns_hint_discovery_country">کد دوحرفی کشور مثل IR؛ خالی یعنی فهرست‌های داخل کشور غیرفعال شود</string>
+    <string name="dns_hint_discovery_candidates">نشانی ریزالورهایی که پیش از فهرست‌های همراه امتحان می‌شوند</string>
+    <string name="dns_hint_soar_transport">auto در صورت خطای UDP، TCP/53 را اضافه می‌کند؛ on برای همه ریزالورها؛ only فقط TCP؛ off هرگز</string>
+    <string name="dns_hint_soar_resolvers">ریزالورهای صریح اختیاری؛ وقتی کشف خاموش است الزامی است</string>
+    <string name="dns_hint_soar_country">کد دوحرفی مثل IR؛ خالی یعنی فقط ریزالورهای جهانی</string>
+    <string name="dns_hint_soar_discovery_want">پس از این تعداد مسیر سالم، افزودن ریزالور متوقف می‌شود (۱ تا ۳۲)</string>
+    <string name="dns_method_none">بدون رمزنگاری</string>
+    <string name="dns_method_xor">XOR</string>
+    <string name="dns_method_chacha">ChaCha20</string>
+    <string name="dns_method_aes128">AES-128-GCM</string>
+    <string name="dns_method_aes192">AES-192-GCM</string>
+    <string name="dns_method_aes256">AES-256-GCM</string>
+    <string name="dns_preset_default">پیش‌فرض</string>
+    <string name="dns_preset_speed">سرعت</string>
+    <string name="dns_preset_survival">بقا</string>
+    <string name="dns_preset_tcp_survival">بقای TCP</string>
+    <string name="dns_mode_legacy">Legacy (سازگار)</string>
+    <string name="dns_mode_cottenmax">CottenMax</string>
+    <string name="dns_transport_preset">مطابق پیش‌تنظیم</string>
+    <string name="dns_transport_auto">خودکار</string>
+    <string name="dns_transport_udp">UDP</string>
+    <string name="dns_transport_tcp">TCP</string>
+    <string name="dns_transport_dot">DoT</string>
+    <string name="dns_transport_doh">DoH</string>
+    <string name="dns_transport_doh3">DoH3</string>
+    <string name="dns_transport_doq">DoQ</string>
+    <string name="dns_ip_auto">خودکار</string>
+    <string name="dns_ip_dual">دوگانه</string>
+    <string name="dns_ip_ipv4">IPv4</string>
+    <string name="dns_ip_ipv6">IPv6</string>
+    <string name="dns_querytypes_preset">مطابق پیش‌تنظیم</string>
+    <string name="dns_querytypes_txt">TXT</string>
+    <string name="dns_querytypes_txt_https">TXT + HTTPS</string>
+    <string name="dns_querytypes_all">TXT + CNAME + HTTPS + A</string>
+    <string name="dns_scope_total">همه کوئری‌ها</string>
+    <string name="dns_scope_resolver">هر ریزالور</string>
+    <string name="dns_scope_domain">هر دامنه</string>
+    <string name="dns_jitter_off">خاموش</string>
+    <string name="dns_jitter_light">کم</string>
+    <string name="dns_jitter_strong">زیاد</string>
+    <string name="dns_soar_tcp_auto">خودکار</string>
+    <string name="dns_soar_tcp_on">روشن</string>
+    <string name="dns_soar_tcp_only">فقط</string>
+    <string name="dns_soar_tcp_off">خاموش</string>
+    <string name="dns_label_required_format">%1$s *</string>
+    <string name="dns_error_name_required">نام الزامی است</string>
+    <string name="dns_error_domain_required">دامنه الزامی است</string>
+    <string name="dns_error_domain_invalid">دامنه نامعتبر است: %1$s</string>
+    <string name="dns_error_domain_count">حداکثر %1$d دامنه فعال و پشتیبان مجاز است</string>
+    <string name="dns_error_key_required">کلید رمزنگاری الزامی است</string>
+    <string name="dns_error_method_invalid">روش رمزنگاری نامعتبر است</string>
+    <string name="dns_error_resolver_invalid">ریزالور نامعتبر است: %1$s</string>
+    <string name="dns_error_single_zone">دقیقاً یک دامنه تونل وارد کنید</string>
+    <string name="dns_error_zone_invalid">دامنه تونل معتبر وارد کنید، مثلاً t.example.com</string>
+    <string name="dns_error_zone_too_long">دامنه تونل برای Safe QName انتخاب‌شده بیش از حد طولانی است</string>
+    <string name="dns_error_public_key_required">کلید عمومی الزامی است</string>
+    <string name="dns_error_public_key_invalid">کلید عمومی باید کلید Ed25519 به صورت Base64 (۳۲ بایت) باشد</string>
+    <string name="dns_error_discovery_or_resolver">یک ریزالور وارد کنید یا کشف را فعال کنید</string>
+    <string name="dns_error_country">کد کشور باید دو حرف باشد یا خالی بماند</string>
+    <string name="dns_error_option_invalid">مقدار گزینه نامعتبر است</string>
+    <string name="dns_error_number_invalid">%1$s باید عدد باشد</string>
+    <string name="dns_error_range">%1$s باید بین %2$d و %3$d باشد</string>
+    <string name="dns_error_too_long">%1$s حداکثر می‌تواند %2$d نویسه باشد</string>
+    <string name="dns_error_hold_step">مقدار نگهداری باید بین ۰ تا ۱۵۰۰ میلی‌ثانیه و مضرب ۱۰۰ باشد</string>
+    <string name="dns_error_max_qname">Max QName باید دست‌کم برابر Safe QName باشد</string>
+    <string name="dns_error_rate_limit_max">CottenMax از محدودیت سخت نرخ کوئری پشتیبانی نمی‌کند؛ حالت Legacy را انتخاب کنید یا محدودیت نرخ را ۰ بگذارید</string>
+    <string name="dns_error_padding_tls">پدینگ DNS به انتقال رمزنگاری‌شده (DoT، DoH، DoH3 یا DoQ) نیاز دارد</string>
+    <string name="dns_error_fec_range">تعداد قطعه‌ها باید بین %1$d و %2$d باشد</string>
+    <string name="menu_add_title_import">وارد کردن</string>
+    <string name="menu_add_title_manual">افزودن دستی</string>
+    <string name="menu_add_back">بازگشت</string>
+    <string name="menu_add_category_proxy">پروتکل‌های پروکسی</string>
+    <string name="menu_add_category_structure">ساختارها</string>
+    <string name="menu_add_category_dns">دی‌ان‌اس</string>
+    <string name="menu_add_protocol_vmess">VMess</string>
+    <string name="menu_add_protocol_vless">VLESS</string>
+    <string name="menu_add_protocol_shadowsocks">Shadowsocks</string>
+    <string name="menu_add_protocol_socks">SOCKS</string>
+    <string name="menu_add_protocol_http">HTTP</string>
+    <string name="menu_add_protocol_trojan">Trojan</string>
+    <string name="menu_add_protocol_wireguard">WireGuard</string>
+    <string name="menu_add_protocol_hysteria2">Hysteria2</string>
+    <string name="menu_add_protocol_masque">MASQUE</string>
+    <string name="menu_add_protocol_aether">Aether</string>
+    <string name="menu_add_structure_group">گروه سیاستی</string>
+    <string name="menu_add_structure_chain">زنجیره پروکسی</string>
+    <string name="menu_add_dns_master">MasterDNS</string>
+    <string name="menu_add_dns_storm">StormDNS</string>
+    <string name="menu_add_dns_cotten">CottenDNS</string>
+    <string name="menu_add_dns_soar">Soar</string>
+    <string name="credit_masterdns_role">کلاینت تونل DNS مستر (MIT)</string>
+    <string name="credit_stormdns_role">کلاینت تونل DNS استورم (MIT)</string>
+    <string name="credit_cottendns_role">کلاینت تونل DNS کاتن (MIT)</string>
+    <string name="credit_soar_role">کتابخانه کلاینت Soar از Lantern (Apache-2.0)</string>
+    <string name="credit_soar_client_role">پوشش SOCKS5 برای Soar در CatNG (GPL-3.0)</string>
+    <string name="menu_item_import_config_manually_aether">افزودن دستی کانفیگ Aether</string>
+    <string name="aether_action_renew_key">دریافت کلیدهای جدید WARP…</string>
+    <string name="aether_action_renewing_key">در حال دریافت کلیدهای جدید WARP…</string>
+    <string name="aether_log_title">لاگ</string>
+    <string name="aether_log_empty">نتیجه اسکن‌ها و وضعیت کلید WARP اینجا نمایش داده می‌شود</string>
+    <string name="aether_log_scan_started">در حال اسکن برای یافتن سرور…</string>
+    <string name="aether_log_scan_found">پیدا شد: %1$s</string>
+    <string name="aether_log_scan_found_hops">مسیر بیرونی %1$s و مسیر درونی %2$s پیدا شد</string>
+    <string name="aether_log_scan_cancelled">اسکن لغو شد</string>
+    <string name="aether_log_key_renewing">در حال ثبت کلیدهای جدید WARP؛ کلیدهای فعلی تا آماده شدن همه کلیدهای جدید سر جای خود می‌مانند…</string>
+    <string name="aether_log_key_renewed">کلیدهای جدید WARP جایگزین شدند و از اتصال بعدی استفاده می‌شوند</string>
+    <string name="aether_log_key_renew_failed">ثبت کلیدهای جدید WARP ناموفق بود؛ کلیدهای فعلی حفظ شد</string>
+    <string name="aether_log_key_renew_cancelled">دریافت کلیدهای جدید WARP لغو شد</string>
+    <string name="aether_log_masque_key_ready">کلید MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_masque_key_missing">کلید MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_wireguard_key_ready">کلید WireGuard: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_wireguard_key_missing">کلید WireGuard: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_outer_key_ready">کلید مسیر بیرونی: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_outer_key_missing">کلید مسیر بیرونی: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_inner_key_ready">کلید مسیر درونی: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_inner_key_missing">کلید مسیر درونی: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_wireguard_inner_key_ready">کلید مسیر درونی WireGuard: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_wireguard_inner_key_missing">کلید مسیر درونی WireGuard: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_masque_inner_key_ready">کلید مسیر درونی MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_masque_inner_key_missing">کلید مسیر درونی MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_log_gool_key_ready">کلید WireGuard over MASQUE: دستگاه %1$s، IPv4 %2$s، IPv6 %3$s</string>
+    <string name="aether_log_gool_key_missing">کلید WireGuard over MASQUE: هنوز ثبت نشده؛ در اولین اسکن یا اتصال ثبت می‌شود</string>
+    <string name="aether_renew_blocked">پیش از دریافت این کلیدها، اتصال Aether را قطع کنید؛ اتصال فعلی از آن‌ها استفاده می‌کند</string>
+    <string name="aether_action_get_keys">دریافت کلیدهای جدید WARP</string>
+    <string name="aether_keys_lab_kind">دریافت کلید جدید برای</string>
+    <string name="aether_keys_kind_all">همه</string>
+    <string name="aether_keys_lab_enroll_address">نشانی API</string>
+    <string name="aether_keys_hint_ech">نام سرور را در درخواست‌های WARP API پنهان می‌کند؛ بدون کلید ECH قابل استفاده، هیچ کلید WARP درخواست نمی‌شود</string>
+    <string name="aether_lab_fingerprint">اثرانگشت</string>
+    <string name="aether_lab_opener">بازکنندهٔ اتصال</string>
+    <string name="aether_hint_opener">پیش از هر دست‌دهی HTTP/3 فرستاده می‌شود تا شبکه‌ای که جریان‌های UDP ناشناخته را قطع می‌کند، آن را مانند یک تماس عبور دهد</string>
+    <string name="aether_keys_invalid_enroll_address">نشانی API باید یک نشانی IP یا نام دامنه باشد، با پورت یا بدون آن، مثل 188.114.97.6:443 یا [2606:4700::1]:8443</string>
+    <string name="aether_keys_lab_api_sni">نام سرور API (SNI)</string>
+    <string name="aether_keys_lab_api_host">میزبان API</string>
+    <string name="aether_keys_hint_enroll_address">خالی بگذارید تا نشانی نام سرور API استفاده شود</string>
+    <string name="aether_keys_hint_api_sni">خالی بگذارید تا میزبان API استفاده شود</string>
+    <string name="aether_keys_hint_api_host">خالی بگذارید تا api.devices.cloudflare.com استفاده شود؛ اگر پاسخی ندهد و نام سرور هم خالی باشد، api.cloudflareclient.com استفاده می‌شود. Cloudflare نام سروری را که با میزبان فرق داشته باشد نمی‌پذیرد</string>
+    <string name="aether_keys_invalid_api_sni">نام سرور API باید نام دامنه باشد، مانند api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_api_host">میزبان API باید نام دامنه باشد، مانند api.devices.cloudflare.com</string>
+    <string name="aether_keys_invalid_command">فرمان باید کلید ثبت کند: --register و پس از آن all، wg، masque، mim، gool-classic (WARP-in-WARP) یا gool (WireGuard over MASQUE)</string>
+    <string name="aether_keys_log_empty">خروجی هسته و کلیدهای WARP اینجا نمایش داده می‌شود</string>
+    <string name="aether_scan_blocked">پیش از اسکن، اتصال Aether را قطع کنید؛ اسکن یک تونل دوم با کلید اتصال فعلی باز می‌کند</string>
+    <string name="aether_keys_missing">کلید WARP لازم را ندارید؛ لطفاً اول آن را دریافت کنید</string>
+    <string name="aether_action_save_anyway">با این حال ذخیره کن</string>
+    <string name="aether_action_scan_anyway">با این حال اسکن کن</string>
+    <string name="aether_chain_one_profile">یک زنجیره پروکسی فقط می‌تواند یک پروفایل Aether داشته باشد</string>
+    <string name="aether_exit_node_name_taken">در مسیریابی اینجا از پروفایلی با نام exit-node استفاده شده، و exit-node نام outbound ـی است که هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ نام آن پروفایل را تغییر دهید</string>
+    <string name="aether_chain_hop_missing">گامی که پروفایل Aether این زنجیرهٔ پروکسی از راه آن به بیرون وصل می‌شود ساخته نشد، و هستهٔ Aether بدون آن به اینترنت می‌رسید</string>
+    <string name="config_main_outbound_missing">پروفایل انتخاب‌شده ساخته نشد، و همهٔ ترافیک بدون آن مستقیم به اینترنت می‌رسید؛ تنظیماتش را بررسی کنید</string>
+    <string name="config_routing_target_unbuilt">پروفایل «%1$s» که یک قانون مسیریابی ترافیک را به آن می‌فرستد ساخته نشد؛ آن را درست کنید، یا قانون‌هایی را که از آن استفاده می‌کنند خاموش کنید</string>
+    <string name="config_group_fallback_unbuilt">پروفایل «%1$s» که خروجی پشتیبان یک گروه خط مشی است ساخته نشد؛ آن را درست کنید، یا خروجی پشتیبان دیگری برای گروه انتخاب کنید</string>
+    <string name="aether_config_single_profile">یک پیکربندی فقط می‌تواند از یک پروفایل Aether استفاده کند</string>
+    <string name="aether_config_two_exits">اینجا یک هستهٔ Aether باید از دو راه به بیرون وصل شود: همان تونل هم به‌تنهایی و هم پشت یک گام زنجیرهٔ پروکسی، یا پشت دو گام متفاوت، یا با دو تنظیم متفاوت exit-node به کار رفته است</string>
+    <string name="aether_custom_no_outbound">هیچ خروجی SOCKS در پیکربندی به %1$s:%2$d وصل نمی‌شود؛ فرمان Aether همان‌جا گوش می‌دهد</string>
+    <string name="aether_custom_exit_node_selected">یک balancer یا observatory در این پیکربندی outbound هایی را برمی‌گزیند که تگشان با %1$s شروع می‌شود، و exit-node هم جزو آن‌هاست، همان outbound ـی که هستهٔ Aether از راه آن به بیرون وصل می‌شود؛ آن selector را تغییر دهید</string>
+    <string name="aether_custom_invalid_command">aetherCommand باید خط فرمان هسته Aether به صورت متن باشد و نشانی گوش‌دادن آن پس از --bind بیاید: %1$s</string>
+    <string name="title_aether_core">هسته Aether</string>
+    <string name="summary_aether_core">هستهٔ Aether نسخهٔ 2.5.2 ساختهٔ CluvexStudio (مجوز AGPL-3.0) همراه برنامه است. CatNG وابسته به پروژهٔ Aether نیست و از سوی آن تأیید نشده است. برای دیدن نسخهٔ دقیق کد منبع ضربه بزنید.</string>
+    <string-array name="aether_scan_entries">
+        <item>توربو</item>
+        <item>متعادل</item>
+        <item>دقیق</item>
+        <item>تأییدشده</item>
+        <item>تضمینی</item>
+    </string-array>
+    <string-array name="aether_psiphon_entries">
+        <item>خاموش</item>
+        <item>اول WARP، بعد سایفون</item>
+        <item>اول سایفون، بعد WARP</item>
+        <item>فقط سایفون</item>
+    </string-array>
+    <string name="aether_lab_psiphon_cdn_sets">فهرست‌های لبهٔ CDN برای اسکن</string>
+    <string name="aether_hint_psiphon_cdn_sets">کدام فهرست‌های لبهٔ داخلی سایفون در اسکن فرانتینگ امتحان شوند. هیچ‌کدام یعنی همه؛ در کنار IPهای خودتان، پس از آن‌ها امتحان می‌شوند</string>
+    <string name="aether_psiphon_cdn_sets_all">همهٔ فهرست‌های داخلی سایفون</string>
+    <string-array name="aether_psiphon_cdn_set_entries">
+        <item>Cloudflare</item>
+        <item>Fastly</item>
+        <item>CloudFront</item>
+        <item>Akamai (فهرست سایفون)</item>
+        <item>Bunny (فهرست سایفون)</item>
+        <item>Vercel</item>
+        <item>GitHub</item>
+        <item>لبه‌های گزینش‌شدهٔ فرانتینگ</item>
+        <item>بازنویسی‌های قدیمی اندروید</item>
+    </string-array>
+    <string-array name="aether_psiphon_mode_entries">
+        <item>خودکار</item>
+        <item>فقط از طریق CDN</item>
+        <item>فقط مستقیم</item>
+    </string-array>
+    <string-array name="aether_opener_entries">
+        <item>خودکار</item>
+        <item>STUN</item>
+        <item>QUIC v2</item>
+        <item>خاموش</item>
+    </string-array>
+    <string-array name="aether_psiphon_tactics_entries">
+        <item>خودکار</item>
+        <item>خاموش</item>
+        <item>روشن</item>
+    </string-array>
+    <string-array name="aether_tor_entries">
+        <item>خاموش</item>
+        <item>اول WARP، بعد تور</item>
+        <item>اول تور، بعد WARP</item>
+        <item>فقط تور</item>
+    </string-array>
+    <string-array name="aether_tor_bridges_entries">
+        <item>وقتی تور مسدود است</item>
+        <item>از همان ابتدا</item>
+        <item>هرگز</item>
+        <item>خط‌های پل خودم</item>
+    </string-array>
+    <string-array name="aether_tor_relays_entries">
+        <item>bridgedb و رله‌های عمومی</item>
+        <item>فقط رله‌های عمومی</item>
+        <item>فقط bridgedb</item>
+    </string-array>
+    <string-array name="aether_obfuscation_entries">
+        <item>خودکار</item>
+        <item>خاموش</item>
+        <item>سبک</item>
+        <item>فایروال</item>
+        <item>متعادل</item>
+        <item>GFW</item>
+        <item>شدید</item>
+    </string-array>
+    <string name="sub_info_open_support">باز کردن لینک پشتیبانی</string>
+    <string name="sub_info_open_page">باز کردن صفحه اطلاعات اشتراک</string>
+    <string name="sub_info_unlimited">نامحدود</string>
+
+    <string name="action_exit">خروج</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_more">بیشتر</string>
+    <string name="action_clear">پاک کردن</string>
+    <string name="connection_connected_tv">متصل است</string>
+    <string name="empty_server_list">هنوز سروری نداری</string>
+    <string name="empty_server_list_hint">از دکمه + یک پروفایل اضافه کن یا یک اشتراک وارد کن.</string>
+    <string name="empty_search_result">سروری با این جستجو پیدا نشد</string>
+    <string name="scanner_cancel">لغو</string>
+    <string name="scanner_title">اسکن کد</string>
+    <string name="scanner_hint">دوربین را به‌سمت کد روی صفحهٔ رایانه بگیرید</string>
+    <string name="scanner_paste_link">چسباندن لینک</string>
+    <string name="about_description">کلاینت مدرن VPN برای اندروید، مبتنی بر PattNG و v2rayNG با هسته‌های Xray و Aether.</string>
+    <string name="about_section_links">پیوندها</string>
+    <string name="about_section_credits">پروژه‌های متن‌باز</string>
+    <string name="about_feedback_summary">گزارش خطا یا پیشنهاد قابلیت در گیت‌هاب</string>
+    <string name="about_privacy_summary">سیاست حفظ حریم خصوصی CatNG</string>
+    <string name="about_translators_summary">مترجمان و مشارکت‌کنندگان ترجمه</string>
+    <string name="about_oss_license_summary">مجوزهای کتابخانه‌های متن‌باز استفاده‌شده در برنامه</string>
+    <string name="credit_pattng_role">هسته و پایهٔ اندروید (GPL-3.0)</string>
+    <string name="credit_v2rayng_role">کلاینت اصلی اندروید، ساختهٔ 2dust (GPL-3.0)</string>
+    <string name="credit_xray_role">هستهٔ پروکسی Xray</string>
+    <string name="credit_libxray_role">پوشش اندرویدی Xray (فورک PattNG)</string>
+    <string name="credit_psiphon_role">هستهٔ تونل Psiphon</string>
+    <string name="credit_hev_role">پل SOCKS5 به TUN</string>
+    <string name="credit_vazirmatn_role">قلم فارسی و لاتین، ساختهٔ صابر راستی‌کردار</string>
+    <string name="credit_rules_dat_role">قواعد Geosite و GeoIP، ساختهٔ Loyalsoldier</string>
+    <string name="credit_geoip_loyalsoldier_role">پایگاه دادهٔ GeoIP</string>
+    <string name="credit_geoip_v2fly_role">پایگاه دادهٔ GeoIP پروژهٔ v2fly</string>
+    <string name="credit_domain_list_role">فهرست دامنه‌های v2fly</string>
+    <string name="about_license_note">CatNG نرم‌افزار آزاد تحت مجوز GPL-3.0 است. هر مؤلفهٔ شخص ثالث تابع مجوز خودش است.</string>
+    <string name="title_thefeed">Thefeed</string>
+    <string name="thefeed_open_feed">ورود به فید</string>
+    <string name="thefeed_open_feed_summary">فید، میرور، چت، تلگرام و تنظیمات</string>
+    <string name="thefeed_profiles_title">کانفیگ‌ها</string>
+    <string name="thefeed_add_profile">افزودن کانفیگ</string>
+    <string name="thefeed_edit_profile">ویرایش کانفیگ</string>
+    <string name="thefeed_delete_confirm">این کانفیگ Thefeed حذف شود؟</string>
+    <string name="thefeed_active">فعال</string>
+    <string name="thefeed_invalid_server_key_short">کلید سرور نامعتبر است</string>
+    <string name="thefeed_share_profile">اشتراک‌گذاری کانفیگ</string>
+    <string name="thefeed_share_qr">کد QR</string>
+    <string name="thefeed_share_clipboard">کپی لینک در کلیپ‌بورد</string>
+    <string name="thefeed_import_clipboard">ورود از کلیپ‌بورد</string>
+    <string name="thefeed_import_qr">اسکن کد QR</string>
+    <string name="thefeed_clipboard_empty">کلیپ‌بورد خالی است</string>
+    <string name="thefeed_import_invalid">لینک thefeed:// نامعتبر است</string>
+    <string name="thefeed_import_success">کانفیگ Thefeed وارد شد</string>
+    <string name="thefeed_import_resolvers_title">بانک ریزالورها</string>
+    <string name="thefeed_import_resolvers">%1$d ریزالور به بانک مشترک ریزالورها اضافه شود؟</string>
+    <string name="thefeed_yes">اضافه کن</string>
+    <string name="thefeed_no">رد کن</string>
+    <string name="thefeed_no_profiles">هنوز کانفیگ Thefeed ندارید</string>
+    <string name="thefeed_no_profiles_hint">از منو یک کانفیگ اضافه کنید یا لینک thefeed:// را وارد کنید.</string>
+    <string name="thefeed_field_nickname">نام (اختیاری)</string>
+    <string name="thefeed_field_domain">دامنه</string>
+    <string name="thefeed_field_key">کلید</string>
+    <string name="thefeed_field_server_key">کلید سرور (اختیاری)</string>
+    <string name="thefeed_field_extra_domains">دامنه‌های جایگزین (با ویرگول جدا کنید)</string>
+    <string name="thefeed_domain_required">دامنه و کلید الزامی‌اند</string>
+    <string name="thefeed_domain_invalid">دامنه نامعتبر است</string>
+    <string name="thefeed_server_key_invalid">کلید سرور باید کلید base64 با ۳۲ بایت باشد</string>
+    <string name="thefeed_starting">در حال راه‌اندازی موتور Thefeed…</string>
+    <string name="thefeed_start_failed">راه‌اندازی Thefeed ممکن نشد</string>
+    <string name="thefeed_connecting">در حال اتصال…</string>
+    <string name="thefeed_reconnecting">در حال اتصال مجدد…</string>
+    <string name="thefeed_retry">تلاش دوباره</string>
+    <string name="thefeed_lock_title">Thefeed قفل است</string>
+    <string name="thefeed_lock_subtitle">برای باز کردن رمز عبور را وارد کنید</string>
+    <string name="thefeed_lock_hint">رمز عبور</string>
+    <string name="thefeed_unlock">ورود</string>
+    <string name="thefeed_wrong_password">رمز عبور اشتباه است</string>
+    <string name="thefeed_open_failed">باز کردن فایل ممکن نشد</string>
+    <string name="thefeed_save_failed">ذخیره ناموفق بود</string>
+    <string name="thefeed_saved_file">%1$s در پوشهٔ Downloads ذخیره شد</string>
+    <string name="credit_thefeed_role">خوانندهٔ فید تعبیه‌شده (MIT)</string>
+    <string name="credit_uac_role">موتورهای UAC: Xray، Tor، PoW و Direct (AGPL-3.0)</string>
+    <string name="title_resolvers">ریزالور</string>
+    <string name="resolver_builtin_default_name">ریزالور پیش‌فرض</string>
+    <string name="resolver_builtin_badge">پیش‌فرض</string>
+    <string name="resolver_add">افزودن لیست ریزالور</string>
+    <string name="resolver_delete_confirm">این لیست ریزالور حذف شود؟</string>
+    <string name="resolver_count">%1$d ریزالور</string>
+    <string name="resolver_field_title">لیست ریزالورها</string>
+    <string name="resolver_custom_option">سفارشی (دستی)</string>
+    <string name="resolver_new_option">New</string>
+    <string name="resolver_missing_option">لیست حذف‌شده</string>
+    <string name="resolver_missing_hint">این لیست ریزالور دیگر وجود ندارد؛ لیست دیگری یا سفارشی انتخاب کنید.</string>
+    <string name="resolver_custom_hint">آدرس‌های ریزالور را پایین وارد کنید یا یک لیست ذخیره‌شده انتخاب کنید.</string>
+    <string name="resolver_title_new">ریزالور جدید</string>
+    <string name="resolver_title_edit">ویرایش ریزالور</string>
+    <string name="resolver_lab_name">نام *</string>
+    <string name="resolver_lab_list">لیست ریزالورها</string>
+    <string name="resolver_list_hint">در هر خط یک ریزالور یا با ویرگول جدا کنید: IP، IP:port، [IPv6]:port یا IPv4/CIDR</string>
+    <string name="resolver_action_scan">اسکن ریزالورها</string>
+    <string name="resolver_action_scanning">در حال اسکن…</string>
+    <string name="resolver_log_empty">نتیجهٔ اسکن ریزالورها اینجا نمایش داده می‌شود</string>
+    <string name="resolver_scan_started">در حال اسکن %1$d ریزالور…</string>
+    <string name="resolver_scan_ok">%1$s: سالم (%2$d میلی‌ثانیه)</string>
+    <string name="resolver_scan_failed">%1$s: %2$s</string>
+    <string name="resolver_scan_done">%1$d از %2$d ریزالور پاسخ داد</string>
+    <string name="resolver_scan_failed_all">اسکن ریزالورها ناموفق بود</string>
+    <string name="resolver_scan_cancelled">اسکن لغو شد</string>
+    <string name="resolver_scan_empty">برای اسکن حداقل یک ریزالور وارد کنید</string>
+    <string name="resolver_scan_reason_timeout">بی‌پاسخ</string>
+    <string name="resolver_scan_reason_invalid">آدرس نامعتبر</string>
+    <string name="resolver_scan_reason_range">بازه اسکن نشد</string>
+    <string name="resolver_scan_reason_bad_reply">پاسخ نامعتبر</string>
+    <string name="resolver_scan_reason_error">خطا</string>
+    <string name="resolver_error_name_required">نام الزامی است</string>
+    <string name="resolver_error_list_required">لیست ریزالورها الزامی است</string>
+    <string name="resolver_error_name_exists">لیستی با این نام از قبل وجود دارد</string>
+    <string name="menu_add_category_aether">Aether</string>
+    <string name="menu_add_category_uac">UAC</string>
+    <string name="menu_add_uac_xray">UAC Xray</string>
+    <string name="menu_add_uac_tor">UAC Tor</string>
+    <string name="menu_add_uac_pow">UAC PoW</string>
+    <string name="menu_add_uac_direct">UAC Direct</string>
+    <string name="uac_unsupported_abi">موتور UAC برای این دستگاه در دسترس نیست</string>
+    <string name="uac_core_stopped">موتور UAC متوقف شد</string>
+    <string name="uac_core_connecting">موتور UAC هنوز در حال اتصال است</string>
+    <string name="uac_config_single_profile">یک کانفیگ فقط می‌تواند از یک پروفایل موتور UAC بومی با تنظیمات خودش استفاده کند</string>
+    <string name="uac_chain_one_profile">زنجیره پروکسی فقط می‌تواند یک پروفایل موتور UAC بومی داشته باشد</string>
+    <string name="uac_config_invalid">پروفایل UAC «%1$s» نامعتبر است: %2$s</string>
+    <string name="uac_section_basic">پروفایل</string>
+    <string name="uac_section_engine">موتور UAC</string>
+    <string name="uac_label_required">%1$s *</string>
+    <string name="uac_lab_xray_source">آدرس کانفیگ یا لینک vless/trojan</string>
+    <string name="uac_hint_xray_source">آدرس UAC Free-Configs هنگام ذخیره دریافت می‌شود؛ لینک vless:// یا trojan:// خودتان هم پذیرفته می‌شود.</string>
+    <string name="uac_action_fetch">دریافت بهترین کانفیگ</string>
+    <string name="uac_fetching">در حال دریافت…</string>
+    <string name="uac_fetch_success">کانفیگ UAC Xray انتخاب شد</string>
+    <string name="uac_fetch_failed">دریافت کانفیگ UAC ناموفق بود: %1$s</string>
+    <string name="uac_xray_selected">انتخاب‌شده: %1$s</string>
+    <string name="uac_lab_tor_country">کشور خروجی (اختیاری)</string>
+    <string name="uac_hint_tor_country">مثلاً US، DE — برای خودکار خالی بگذارید</string>
+    <string name="uac_lab_tor_transport">انتقال</string>
+    <string name="uac_option_tor_auto">خودکار</string>
+    <string name="uac_lab_tor_bridges">بریج‌های سفارشی (اختیاری)</string>
+    <string name="uac_hint_tor_bridges">در هر خط یک Bridge torrc؛ خالی یعنی بریج‌های همراه UAC استفاده شوند.</string>
+    <string name="uac_lab_pow_protocol">پروتکل</string>
+    <string name="uac_lab_pow_masque_transport">انتقال MASQUE</string>
+    <string name="uac_lab_scan_mode">حالت اسکن</string>
+    <string name="uac_lab_h2_fragment">تجزیه HTTP/2</string>
+    <string name="uac_hint_h2_fragment">در صورت امکان ClientHello پروتکل HTTP/2 را تقسیم می‌کند.</string>
+    <string name="uac_lab_direct_transport">انتقال</string>
+    <string name="uac_option_direct_h3">H3 (کاوش STUN)</string>
+    <string name="uac_option_scan_turbo">سریع</string>
+    <string name="uac_option_scan_balanced">متعادل</string>
+    <string name="uac_option_scan_thorough">کامل</string>
+</resources>
