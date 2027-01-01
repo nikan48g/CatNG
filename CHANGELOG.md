@@ -25,6 +25,10 @@ All notable changes to **CatNG** will be documented in this file.
   `GlassPalette`/`NoirPalette`, plus design-aware corner shapes.
 - Added six Home connect controls (`BentoConnectStyles.kt`): the existing Slide bar plus Morph,
   Button, Rail, Hold and Tile, selectable in Settings and setup.
+- Ported ZedSecure's visual recipes into the design layer: Glass rim lights, inner highlights, the
+  Live glass wallpaper and capsule dock (`ZedDesignKit.kt`, `BentoComponents.kt`, `BentoDock.kt`),
+  Noir's accent glow and sharp outlined panels, and design-aware card, dock and corner styling so
+  switching Bento / Pixel / Classic / Liquid Glass / Noir restyles the whole app.
 - Added `values-es` strings for the new setup, routing, palette and connect strings so Spanish can
   be picked in the app language list.
 
