@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="docs/assets/icon.png" width="104" alt="CatNG">
 </p>
 
@@ -69,10 +69,10 @@ floating dock, slide-to-connect, and a tiled Settings hub.
 
 | Device | APK |
 |---|---|
-| Most phones | `CatNG_1.3.1_arm64-v8a.apk` |
-| Older 32-bit phones | `CatNG_1.3.1_armeabi-v7a.apk` |
-| Emulators, Intel tablets and Chromebooks | `CatNG_1.3.1_x86_64.apk` |
-| Any device | `CatNG_1.3.1_universal.apk` |
+| Most phones | `CatNG_1.4.0_arm64-v8a.apk` |
+| Older 32-bit phones | `CatNG_1.4.0_armeabi-v7a.apk` |
+| Emulators, Intel tablets and Chromebooks | `CatNG_1.4.0_x86_64.apk` |
+| Any device | `CatNG_1.4.0_universal.apk` |
 
 **Android TV:** the TV interface is included and needs compatibility testing.
 
@@ -146,3 +146,4 @@ page.
 and is not affiliated with or endorsed by PattNG, v2rayNG or any upstream project or maintainer.
 Bundled components keep their own licenses; see [Credits and notices](docs/CREDITS.md) and
 [PRIVACY.md](PRIVACY.md).
+

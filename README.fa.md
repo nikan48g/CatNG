@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="docs/assets/icon.png" width="104" alt="CatNG">
 </p>
 
@@ -71,10 +71,10 @@ Lyrebird، و چهار هستهٔ تونل DNS برای شبکه‌هایی که
 
 | دستگاه | فایل APK |
 |---|---|
-| بیشتر گوشی‌ها | `CatNG_1.3.1_arm64-v8a.apk` |
-| گوشی‌های ۳۲ بیتی قدیمی | `CatNG_1.3.1_armeabi-v7a.apk` |
-| امولاتور، تبلت‌های Intel و Chromebook | `CatNG_1.3.1_x86_64.apk` |
-| همهٔ دستگاه‌ها | `CatNG_1.3.1_universal.apk` |
+| بیشتر گوشی‌ها | `CatNG_1.4.0_arm64-v8a.apk` |
+| گوشی‌های ۳۲ بیتی قدیمی | `CatNG_1.4.0_armeabi-v7a.apk` |
+| امولاتور، تبلت‌های Intel و Chromebook | `CatNG_1.4.0_x86_64.apk` |
+| همهٔ دستگاه‌ها | `CatNG_1.4.0_universal.apk` |
 
 **Android TV:** رابط موجود است و به آزمون سازگاری نیاز دارد.
 
@@ -137,3 +137,4 @@ PattNG، v2rayNG یا هیچ پروژه یا نگهدارندهٔ بالادست
 مجوزهای خود را دارند؛ [کردیت‌ها و اعلان‌ها](docs/CREDITS.md) و [PRIVACY.md](PRIVACY.md) را ببینید.
 
 </div>
+

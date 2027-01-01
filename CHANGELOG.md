@@ -4,6 +4,8 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-01
+
 ### Added - Android setup, region routing and ZedSecure appearance
 
 - Added a first-run setup flow (`ui/setup/SetupFlow.kt`, shown from `MainActivity` until finished)
@@ -29,6 +31,11 @@ All notable changes to **CatNG** will be documented in this file.
   Live glass wallpaper and capsule dock (`ZedDesignKit.kt`, `BentoComponents.kt`, `BentoDock.kt`),
   Noir's accent glow and sharp outlined panels, and design-aware card, dock and corner styling so
   switching Bento / Pixel / Classic / Liquid Glass / Noir restyles the whole app.
+- Added dedicated Home screens for each design (`ZedHomeScreens.kt`): a Liquid Glass large-title
+  layout with translucent modules, a Noir editorial layout with hairline rows and monospace numbers,
+  a Material 3 Expressive Pixel layout with tonal hero and stat cells, and a Classic flat card layout.
+- CatNG for Windows now ships alongside this release as `CatNG_1.4.0_windows-x64.zip`, built from
+  the ZedSecure desktop base with CatNG's Aether, UAC, Thefeed and DNS engines.
 - Added `values-es` strings for the new setup, routing, palette and connect strings so Spanish can
   be picked in the app language list.
 

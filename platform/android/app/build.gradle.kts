@@ -1,4 +1,4 @@
-import com.android.build.api.variant.BuildConfigField
+﻿import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.FilterConfiguration
 import java.util.Properties
 
@@ -38,7 +38,7 @@ android {
         applicationId = "com.catng.app"
         minSdk = 29
         targetSdk = 37
-        versionCode = 5
+        versionCode = 6
         versionName = providers.gradleProperty("catngVersion").orNull?.takeIf { it.isNotBlank() } ?: "1.0.0"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
@@ -255,3 +255,4 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 }
+

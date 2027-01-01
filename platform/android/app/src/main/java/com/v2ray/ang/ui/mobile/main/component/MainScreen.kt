@@ -84,6 +84,7 @@ fun MainScreen(
     val shareQRCodeBitmap = uiState.shareQRCodeBitmap
     val dockTabs = rememberBentoDockTabs()
     val connectStyle by remember { BentoPreferences.connectStyleFlow() }.collectAsStateWithLifecycle()
+    val design by com.v2ray.ang.ui.mobile.compose.ThemeManager.design.collectAsStateWithLifecycle()
     val tabStateHolder = rememberSaveableStateHolder()
 
     // PattNG: a move of a profile the storage refused is told once, each refusal by its number, so that one set again
@@ -261,15 +262,31 @@ fun MainScreen(
                         val picks = remember(groupState.rows, selectedGuid) {
                             fastestPicks(groupState.rows, selectedGuid)
                         }
-                        BentoHomeScreen(
-                            uiState = uiState,
-                            activeProfile = activeProfile,
-                            stats = stats,
-                            picks = picks,
-                            onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
-                            onTestCurrent = { onAction(MainAction.TestCurrentServer) },
-                            onOpenConfigs = { onSelectTab(MainTab.Configs) },
-                        )
+                        val onSelectServer: (String) -> Unit = { guid -> onAction(MainAction.SelectServer(guid)) }
+                        val onTestCurrent: () -> Unit = { onAction(MainAction.TestCurrentServer) }
+                        val onOpenConfigs: () -> Unit = { onSelectTab(MainTab.Configs) }
+                        when (design) {
+                            "glass" -> GlassHomeScreen(
+                                uiState = uiState, activeProfile = activeProfile, stats = stats, picks = picks,
+                                onSelectServer = onSelectServer, onTestCurrent = onTestCurrent, onOpenConfigs = onOpenConfigs,
+                            )
+                            "noir" -> NoirHomeScreen(
+                                uiState = uiState, activeProfile = activeProfile, stats = stats, picks = picks,
+                                onSelectServer = onSelectServer, onTestCurrent = onTestCurrent, onOpenConfigs = onOpenConfigs,
+                            )
+                            "pixel" -> PixelHomeScreen(
+                                uiState = uiState, activeProfile = activeProfile, stats = stats, picks = picks,
+                                onSelectServer = onSelectServer, onTestCurrent = onTestCurrent, onOpenConfigs = onOpenConfigs,
+                            )
+                            "classic" -> ClassicHomeScreen(
+                                uiState = uiState, activeProfile = activeProfile, stats = stats, picks = picks,
+                                onSelectServer = onSelectServer, onTestCurrent = onTestCurrent, onOpenConfigs = onOpenConfigs,
+                            )
+                            else -> BentoHomeScreen(
+                                uiState = uiState, activeProfile = activeProfile, stats = stats, picks = picks,
+                                onSelectServer = onSelectServer, onTestCurrent = onTestCurrent, onOpenConfigs = onOpenConfigs,
+                            )
+                        }
                     }
                     MainTab.Configs -> tabStateHolder.SaveableStateProvider(MainTab.Configs.name) {
                         if (groups.isNotEmpty()) {
