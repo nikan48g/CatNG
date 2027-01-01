@@ -64,6 +64,7 @@ import com.v2ray.ang.extension.isComplexType
 import com.v2ray.ang.extension.moveItem
 import com.v2ray.ang.extension.nullIfBlank
 import com.v2ray.ang.handler.AngConfigManager
+import com.v2ray.ang.ui.bento.Bento
 import com.v2ray.ang.ui.mobile.compose.ReorderableGridItem
 import com.v2ray.ang.ui.mobile.compose.ReorderableListItem
 import com.v2ray.ang.ui.mobile.compose.colorConfigType
@@ -410,45 +411,54 @@ private fun EmptyServerState(
     searching: Boolean,
     contentPadding: PaddingValues
 ) {
-    val colors = MaterialTheme.colorScheme
+    val c = Bento.colors
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(contentPadding)
-            .padding(horizontal = 32.dp),
+            .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Box(
+        Column(
             modifier = Modifier
-                .size(88.dp)
-                .clip(RoundedCornerShape(28.dp))
-                .background(colors.surfaceContainerHigh),
-            contentAlignment = Alignment.Center
+                .fillMaxWidth()
+                .clip(com.v2ray.ang.ui.bento.BentoShapes.card())
+                .background(c.surface)
+                .padding(horizontal = 24.dp, vertical = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_dns_24dp),
-                contentDescription = null,
-                tint = colors.onSurfaceVariant,
-                modifier = Modifier.size(38.dp)
-            )
-        }
-        Spacer(Modifier.height(18.dp))
-        Text(
-            text = stringResource(if (searching) R.string.empty_search_result else R.string.empty_server_list),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.onSurface,
-            textAlign = TextAlign.Center
-        )
-        if (!searching) {
-            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .size(72.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(c.surface2),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_dns_24dp),
+                    contentDescription = null,
+                    tint = c.muted,
+                    modifier = Modifier.size(34.dp)
+                )
+            }
+            Spacer(Modifier.height(18.dp))
             Text(
-                text = stringResource(R.string.empty_server_list_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant,
+                text = stringResource(if (searching) R.string.empty_search_result else R.string.empty_server_list),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = c.ink,
                 textAlign = TextAlign.Center
             )
+            if (!searching) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.empty_server_list_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = c.muted,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }
@@ -460,8 +470,8 @@ private fun ServerListItem(
     doubleColumnDisplay: Boolean,
     actions: ServerRowActions
 ) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
+    val c = Bento.colors
+    val shape = RoundedCornerShape(22.dp)
     val testResult = if (row.testDelayMillis == 0L) {
         ""
     } else {
@@ -472,7 +482,8 @@ private fun ServerListItem(
     } else {
         null
     }
-    val resultColor = if (row.testDelayMillis < 0L) colorPingRed else colorPing
+    val resultColor = if (row.testDelayMillis < 0L) c.bad else c.pingColor(row.testDelayMillis.toInt())
+    val protocolColor = colorConfigType
 
     Box(
         modifier = Modifier
@@ -489,32 +500,32 @@ private fun ServerListItem(
                 .fillMaxWidth()
                 .clickable { actions.select(row.guid) },
             shape = shape,
-            color = if (isSelected) colors.primaryContainer else colors.surfaceContainerLow,
+            color = if (isSelected) c.selected else c.surface,
             border = BorderStroke(
                 width = if (isSelected) 1.5.dp else 1.dp,
-                color = if (isSelected) colors.primary else colors.outlineVariant.copy(alpha = 0.55f)
+                color = if (isSelected) c.lime.copy(alpha = 0.75f) else c.line.copy(alpha = 0.55f)
             )
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min)
-                    .padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                    .padding(start = 10.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Protocol badge: a compact bolt glyph tinted in the protocol colour.
+                // Protocol badge: a compact bolt glyph on a tonal Bento container.
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(13.dp))
-                        .background(colorConfigType.copy(alpha = if (isSelected) 0.22f else 0.12f)),
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (isSelected) c.stage else c.surface2),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_bolt_24dp),
                         contentDescription = null,
-                        tint = colorConfigType,
-                        modifier = Modifier.size(21.dp)
+                        tint = protocolColor,
+                        modifier = Modifier.size(22.dp)
                     )
                 }
                 Column(
@@ -528,7 +539,7 @@ private fun ServerListItem(
                             modifier = Modifier.weight(1f),
                             style = MaterialTheme.typography.titleSmall.copy(lineBreak = LineBreak.Paragraph),
                             fontWeight = FontWeight.SemiBold,
-                            color = colors.onSurface,
+                            color = c.ink,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -538,7 +549,7 @@ private fun ServerListItem(
                                     painterResource(R.drawable.ic_more_vert_24dp),
                                     stringResource(R.string.acc_more),
                                     Modifier.size(22.dp),
-                                    tint = colors.onSurfaceVariant
+                                    tint = c.muted
                                 )
                             }
                         } else {
@@ -547,7 +558,7 @@ private fun ServerListItem(
                                     painterResource(R.drawable.ic_share_24dp),
                                     stringResource(R.string.title_configuration_share),
                                     Modifier.size(22.dp),
-                                    tint = colors.onSurfaceVariant
+                                    tint = c.muted
                                 )
                             }
                             IconButton(onClick = { actions.edit(row.guid, row.profile) }, Modifier.size(34.dp)) {
@@ -555,7 +566,7 @@ private fun ServerListItem(
                                     painterResource(R.drawable.ic_edit_24dp),
                                     stringResource(R.string.acc_edit),
                                     Modifier.size(22.dp),
-                                    tint = colors.onSurfaceVariant
+                                    tint = c.muted
                                 )
                             }
                             IconButton(onClick = { actions.remove(row.guid, row.remarks) }, Modifier.size(34.dp)) {
@@ -563,7 +574,7 @@ private fun ServerListItem(
                                     painterResource(R.drawable.ic_delete_24dp),
                                     stringResource(R.string.acc_delete),
                                     Modifier.size(22.dp),
-                                    tint = colors.onSurfaceVariant
+                                    tint = c.muted
                                 )
                             }
                         }
@@ -575,14 +586,14 @@ private fun ServerListItem(
                                 Modifier
                                     .size(18.dp)
                                     .clip(CircleShape)
-                                    .background(colors.primary.copy(alpha = 0.18f)),
+                                    .background(c.lime.copy(alpha = 0.18f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     row.subscriptionBadge.uppercase(),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.primary
+                                    color = c.lime
                                 )
                             }
                             Spacer(Modifier.width(6.dp))
@@ -591,7 +602,7 @@ private fun ServerListItem(
                             row.statistics,
                             Modifier.weight(1f),
                             style = MaterialTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant,
+                            color = c.muted,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -600,18 +611,25 @@ private fun ServerListItem(
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            row.typeDescription,
-                            modifier = Modifier.weight(1f, fill = false),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colorConfigType,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f, fill = false)
+                                .clip(CircleShape)
+                                .background(c.surface2)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                row.typeDescription,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Medium,
+                                color = protocolColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                         if (testResult.isNotEmpty()) {
-                            Spacer(modifier = Modifier.width(8.dp))
                             Box(
                                 modifier = Modifier
                                     .clip(CircleShape)

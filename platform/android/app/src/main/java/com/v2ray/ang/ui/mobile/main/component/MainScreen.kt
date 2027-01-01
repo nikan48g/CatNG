@@ -3,21 +3,21 @@ package com.v2ray.ang.ui.mobile.main.component
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -27,39 +27,59 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.v2ray.ang.R
+import com.v2ray.ang.core.ConnectionStatsMonitor
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.toastError
-import com.v2ray.ang.ui.mobile.compose.LocalDarkTheme
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoDock
+import com.v2ray.ang.ui.bento.BentoDockReservedHeight
+import com.v2ray.ang.ui.bento.BentoMetrics
+import com.v2ray.ang.ui.bento.BentoSlideHeight
+import com.v2ray.ang.ui.bento.BentoSlideToConnect
+import com.v2ray.ang.ui.bento.MainTab
+import com.v2ray.ang.ui.bento.SceneState
+import com.v2ray.ang.ui.bento.fastestPicks
+import com.v2ray.ang.ui.bento.homeSceneState
+import com.v2ray.ang.ui.bento.rememberBentoDockTabs
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SubscriptionUpdateDialog
 import com.v2ray.ang.ui.mobile.main.MainAction
 import com.v2ray.ang.vm.MainViewModel
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+
+private val BentoDockGap = 8.dp
 
 @Composable
 fun MainScreen(
     mainViewModel: MainViewModel,
+    selectedTab: MainTab,
+    onSelectTab: (MainTab) -> Unit,
+    onSelectDestination: (BentoDestination) -> Unit,
     onAction: (MainAction) -> Unit,
-    onNavigate: (MainDestination) -> Unit,
 ) {
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val activeProfile by mainViewModel.activeProfile.collectAsStateWithLifecycle()
     val groups = uiState.groups
     val isLoading by mainViewModel.isLoading.collectAsStateWithLifecycle()
     val isRunning = uiState.isRunning
     val displayText = mainViewModel.formatStatus(uiState.status)
+    val slideText = displayText.lineSequence().firstOrNull()?.takeIf { it.isNotBlank() } ?: displayText
     val selectedGuid = uiState.selectedGuid
     val doubleColumnDisplay = uiState.doubleColumnDisplay
     val confirmRemove = uiState.confirmRemove
     val shareQRCodeBitmap = uiState.shareQRCodeBitmap
+    val dockTabs = rememberBentoDockTabs()
 
     // PattNG: a move of a profile the storage refused is told once, each refusal by its number, so that one set again
     // right after the last was told is told too; the groups are shown anew, as stored.
@@ -73,8 +93,6 @@ fun MainScreen(
         }
     }
 
-    val isDarkTheme = LocalDarkTheme.current
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var showSearch by rememberSaveable { mutableStateOf(false) }
     val searchQuery = uiState.searchQuery
@@ -110,9 +128,6 @@ fun MainScreen(
     }
 
     val latestGroups by rememberUpdatedState(groups)
-    // Height of the floating connection bar, so the server lists can scroll clear of it.
-    var bottomBarHeightPx by remember { mutableIntStateOf(0) }
-
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.settledPage }
             .distinctUntilChanged()
@@ -123,6 +138,20 @@ fun MainScreen(
                 }
             }
     }
+
+    val monitor = remember(mainViewModel) { ConnectionStatsMonitor() }
+    val statsActive = homeSceneState(isRunning, uiState.status) == SceneState.Connected
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner, statsActive) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            monitor.update(this, isRunning = statsActive, connected = statsActive)
+            awaitCancellation()
+        }
+    }
+    DisposableEffect(mainViewModel) {
+        onDispose { monitor.reset() }
+    }
+    val stats by monitor.stats.collectAsStateWithLifecycle()
 
     MainDialogs(
         showDelAllConfirm = showDelAllConfirm,
@@ -164,131 +193,161 @@ fun MainScreen(
         )
     }
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            MainDrawerContent(
-                drawerState = drawerState,
-                onNavigate = { route ->
-                    scope.launch { drawerState.close() }
-                    onNavigate(route)
-                }
-            )
-        }
-    ) {
+    val bottomInset = BentoSlideHeight + BentoDockGap + BentoDockReservedHeight()
+
+    Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             contentWindowInsets = ScaffoldDefaults.contentWindowInsets,
             topBar = {
-                MainTopBar(
-                    isLoading = isLoading,
-                    showSearch = showSearch,
-                    searchQuery = searchQuery,
-                    onSearchQueryChange = { onAction(MainAction.Search(it)) },
-                    onSearchClose = {
-                        onAction(MainAction.Search(""))
-                        showSearch = false
-                    },
-                    onSearchToggle = { show: Boolean -> showSearch = show },
-                    onMenuClick = { scope.launch { drawerState.open() } },
-                    onAction = onAction,
-                    onMoreMenuAction = { action ->
-                        when (action) {
-                            MainMoreMenuAction.RestartService -> onAction(MainAction.RestartService)
-                            MainMoreMenuAction.DeleteAll -> showDelAllConfirm = true
-                            MainMoreMenuAction.DeleteDuplicate -> showDelDuplicateConfirm = true
-                            MainMoreMenuAction.DeleteInvalid -> showDelInvalidConfirm = true
-                            MainMoreMenuAction.ExportAll -> onAction(MainAction.ExportAll)
-                            MainMoreMenuAction.LocateSelected -> onAction(MainAction.LocateSelectedServer)
-                            MainMoreMenuAction.SortByTestResults -> onAction(MainAction.SortByTestResults)
-                            MainMoreMenuAction.TestAll -> onAction(MainAction.TestAllServers)
-                            MainMoreMenuAction.TestAllRealPing -> onAction(MainAction.TestRealAllServers)
-                            MainMoreMenuAction.UpdateSubscriptions -> onAction(MainAction.UpdateSubscriptions)
-                            MainMoreMenuAction.UpdateSubscriptionsMore -> showSubscriptionUpdateDialog = true
-                        }
-                    }
-                )
+                when (selectedTab) {
+                    MainTab.Home -> BentoHomeTopBar(
+                        isRunning = isRunning,
+                        status = uiState.status,
+                    )
+                    MainTab.Configs -> MainTopBar(
+                        isLoading = isLoading,
+                        isRunning = isRunning,
+                        status = uiState.status,
+                        showSearch = showSearch,
+                        searchQuery = searchQuery,
+                        onSearchQueryChange = { onAction(MainAction.Search(it)) },
+                        onSearchClose = {
+                            onAction(MainAction.Search(""))
+                            showSearch = false
+                        },
+                        onSearchToggle = { show: Boolean -> showSearch = show },
+                        onAction = onAction,
+                        onMoreMenuAction = { action ->
+                            when (action) {
+                                MainMoreMenuAction.RestartService -> onAction(MainAction.RestartService)
+                                MainMoreMenuAction.DeleteAll -> showDelAllConfirm = true
+                                MainMoreMenuAction.DeleteDuplicate -> showDelDuplicateConfirm = true
+                                MainMoreMenuAction.DeleteInvalid -> showDelInvalidConfirm = true
+                                MainMoreMenuAction.ExportAll -> onAction(MainAction.ExportAll)
+                                MainMoreMenuAction.LocateSelected -> onAction(MainAction.LocateSelectedServer)
+                                MainMoreMenuAction.SortByTestResults -> onAction(MainAction.SortByTestResults)
+                                MainMoreMenuAction.TestAll -> onAction(MainAction.TestAllServers)
+                                MainMoreMenuAction.TestAllRealPing -> onAction(MainAction.TestRealAllServers)
+                                MainMoreMenuAction.UpdateSubscriptions -> onAction(MainAction.UpdateSubscriptions)
+                                MainMoreMenuAction.UpdateSubscriptionsMore -> showSubscriptionUpdateDialog = true
+                            }
+                        },
+                    )
+                }
             },
             floatingActionButton = {},
         ) { innerPadding ->
             val layoutDirection = LocalLayoutDirection.current
-            val bottomBarHeight = with(LocalDensity.current) { bottomBarHeightPx.toDp() }
-
             Box(
-                Modifier
+                modifier = Modifier
                     .fillMaxSize()
+                    .padding(
+                        start = innerPadding.calculateStartPadding(layoutDirection),
+                        top = innerPadding.calculateTopPadding(),
+                        end = innerPadding.calculateEndPadding(layoutDirection),
+                        bottom = bottomInset,
+                    )
             ) {
-                if (groups.isNotEmpty()) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            // No bottom padding: the lists run behind the floating connection bar.
-                            .padding(
-                                start = innerPadding.calculateStartPadding(layoutDirection),
-                                top = innerPadding.calculateTopPadding(),
-                                end = innerPadding.calculateEndPadding(layoutDirection)
-                            )
-                    ) {
-                        if (groups.size > 1) {
-                            GroupTabBar(
-                                groups = groups,
-                                selectedTabIndex = pagerState.currentPage.coerceIn(0, groups.lastIndex),
-                                mainViewModel = mainViewModel,
-                                onTabClick = { targetIndex ->
-                                    scope.launch {
-                                        pagerState.navigateToPageOptimized(
-                                            targetPage = targetIndex,
-                                            animateAdjacentPage = true
-                                        )
-                                    }
-                                }
-                            )
+                when (selectedTab) {
+                    MainTab.Home -> {
+                        val groupState by mainViewModel.serverGroupState(uiState.selectedGroupId)
+                            .collectAsStateWithLifecycle()
+                        val picks = remember(groupState.rows, selectedGuid) {
+                            fastestPicks(groupState.rows, selectedGuid)
                         }
+                        BentoHomeScreen(
+                            uiState = uiState,
+                            activeProfile = activeProfile,
+                            stats = stats,
+                            picks = picks,
+                            onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
+                            onTestCurrent = { onAction(MainAction.TestCurrentServer) },
+                            onOpenConfigs = { onSelectTab(MainTab.Configs) },
+                        )
+                    }
+                    MainTab.Configs -> {
+                        if (groups.isNotEmpty()) {
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                if (groups.size > 1) {
+                                    GroupTabBar(
+                                        groups = groups,
+                                        selectedTabIndex = pagerState.currentPage.coerceIn(0, groups.lastIndex),
+                                        mainViewModel = mainViewModel,
+                                        onTabClick = { targetIndex ->
+                                            scope.launch {
+                                                pagerState.navigateToPageOptimized(
+                                                    targetPage = targetIndex,
+                                                    animateAdjacentPage = true
+                                                )
+                                            }
+                                        }
+                                    )
+                                }
 
-                        HorizontalPager(
-                            state = pagerState,
-                            modifier = Modifier.fillMaxSize(),
-                            userScrollEnabled = true,
-                            beyondViewportPageCount = 1,
-                            key = { page -> groups.getOrNull(page)?.id ?: "group-page-$page" }
-                        ) { page ->
-                            val group = groups.getOrNull(page) ?: return@HorizontalPager
+                                HorizontalPager(
+                                    state = pagerState,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f),
+                                    userScrollEnabled = true,
+                                    beyondViewportPageCount = 1,
+                                    key = { page -> groups.getOrNull(page)?.id ?: "group-page-$page" }
+                                ) { page ->
+                                    val group = groups.getOrNull(page) ?: return@HorizontalPager
 
-                            GroupPagerPage(
-                                groupId = group.id,
-                                mainViewModel = mainViewModel,
-                                selectedGuid = selectedGuid,
-                                locateTarget = uiState.locateTarget,
-                                doubleColumnDisplay = doubleColumnDisplay,
-                                searchQuery = searchQuery,
-                                onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
-                                onEditServer = { guid, profile -> onAction(MainAction.EditServer(guid, profile)) },
-                                onShareServer = { guid, profile ->
-                                    shareTarget = Triple(guid, profile, false)
-                                },
-                                onMoreServer = { guid, profile ->
-                                    shareTarget = Triple(guid, profile, true)
-                                },
-                                onRemoveServer = removeServer,
-                                contentPadding = PaddingValues(
-                                    start = 0.dp,
-                                    top = 0.dp,
-                                    end = 0.dp,
-                                    bottom = bottomBarHeight + 8.dp
-                                )
-                            )
+                                    GroupPagerPage(
+                                        groupId = group.id,
+                                        mainViewModel = mainViewModel,
+                                        selectedGuid = selectedGuid,
+                                        locateTarget = uiState.locateTarget,
+                                        doubleColumnDisplay = doubleColumnDisplay,
+                                        searchQuery = searchQuery,
+                                        onSelectServer = { guid -> onAction(MainAction.SelectServer(guid)) },
+                                        onEditServer = { guid, profile -> onAction(MainAction.EditServer(guid, profile)) },
+                                        onShareServer = { guid, profile ->
+                                            shareTarget = Triple(guid, profile, false)
+                                        },
+                                        onMoreServer = { guid, profile ->
+                                            shareTarget = Triple(guid, profile, true)
+                                        },
+                                        onRemoveServer = removeServer,
+                                        contentPadding = PaddingValues(bottom = 12.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
-                MainBottomBar(
-                    displayText = displayText,
-                    isRunning = isRunning,
-                    isDarkTheme = isDarkTheme,
-                    onAction = onAction,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .onSizeChanged { bottomBarHeightPx = it.height }
-                )
             }
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth(),
+        ) {
+            BentoSlideToConnect(
+                displayText = slideText,
+                isRunning = isRunning,
+                status = uiState.status,
+                onToggle = { onAction(MainAction.ToggleService) },
+                modifier = Modifier.padding(horizontal = BentoMetrics.gutter),
+            )
+            Spacer(Modifier.height(BentoDockGap))
+            BentoDock(
+                tabs = dockTabs,
+                current = when (selectedTab) {
+                    MainTab.Home -> BentoDestination.Home
+                    MainTab.Configs -> BentoDestination.Configs
+                },
+                onSelect = { destination ->
+                    when (destination) {
+                        BentoDestination.Home -> onSelectTab(MainTab.Home)
+                        BentoDestination.Configs -> onSelectTab(MainTab.Configs)
+                        else -> onSelectDestination(destination)
+                    }
+                },
+            )
         }
     }
 }

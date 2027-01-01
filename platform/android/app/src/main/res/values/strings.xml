@@ -1202,4 +1202,17 @@
     <string name="bento_slide_connecting">Connecting — tap to cancel</string>
     <string name="bento_slide_retry">Slide to retry</string>
     <string name="bento_tap_connect">Tap to connect</string>
+    <string name="bento_session">Session</string>
+    <string name="bento_total_traffic">Total data</string>
+    <string name="bento_download">Download</string>
+    <string name="bento_upload">Upload</string>
+    <string name="bento_fastest">Fastest</string>
+    <string name="bento_no_server">No server selected</string>
+    <string name="bento_no_server_hint">Tap to add or choose a config</string>
+    <string name="bento_current_server">Current server</string>
+    <string name="bento_tap_test">Tap to test</string>
+    <string name="bento_status_connected">Connected</string>
+    <string name="bento_status_connecting">Connecting</string>
+    <string name="bento_status_disconnected">Disconnected</string>
+    <string name="bento_status_testing">Testing</string>
 </resources>

@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -47,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.dto.GroupMapItem
 import com.v2ray.ang.dto.entities.ServersCache
+import com.v2ray.ang.ui.bento.Bento
 import com.v2ray.ang.vm.MainViewModel
 import kotlinx.coroutines.flow.StateFlow
 
@@ -72,18 +72,16 @@ fun GroupTabBar(
     modifier: Modifier = Modifier
 ) {
     val selectedIndex = selectedTabIndex.coerceIn(0, groups.lastIndex)
-    val colors = MaterialTheme.colorScheme
-    // The plain surface color equals the screen background in dark mode, so the bar needs its own tone there.
-    val dark = colors.surface.luminance() < 0.5f
+    val c = Bento.colors
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp),
         shape = CircleShape,
-        color = if (dark) colors.surfaceContainerHigh else colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.primary.copy(alpha = if (dark) 0.28f else 0.18f)),
-        shadowElevation = 3.dp
+        color = c.surface,
+        border = BorderStroke(1.dp, c.line.copy(alpha = 0.55f)),
+        shadowElevation = 0.dp
     ) {
         BoxWithConstraints {
             val barPaddingPx = with(LocalDensity.current) { TAB_BAR_PADDING.roundToPx() }
@@ -168,7 +166,7 @@ private fun GroupTabItem(
     val servers by serverFlow.collectAsStateWithLifecycle()
     // The default group (empty id) never showed a count.
     val count = if (group.id.isEmpty()) 0 else servers.size
-    val colors = MaterialTheme.colorScheme
+    val c = Bento.colors
     val bringIntoView = remember { BringIntoViewRequester() }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { SELECTED_TAB_MARGIN.toPx() }
@@ -189,7 +187,7 @@ private fun GroupTabItem(
             .bringIntoViewRequester(bringIntoView)
             .onSizeChanged { size = it }
             .clip(CircleShape)
-            .background(if (selected) colors.primary else Color.Transparent)
+            .background(if (selected) c.lime else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.Center,
@@ -199,7 +197,7 @@ private fun GroupTabItem(
             text = group.remarks,
             style = MaterialTheme.typography.bodySmall,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
+            color = if (selected) c.onLime else c.muted,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis
@@ -211,8 +209,8 @@ private fun GroupTabItem(
                     .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
                     .clip(CircleShape)
                     .background(
-                        if (selected) colors.onPrimary.copy(alpha = 0.24f)
-                        else colors.onSurfaceVariant.copy(alpha = 0.16f)
+                        if (selected) c.onLime.copy(alpha = 0.22f)
+                        else c.surface2
                     )
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center
@@ -221,7 +219,7 @@ private fun GroupTabItem(
                     text = count.toString(),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
                     fontWeight = FontWeight.SemiBold,
-                    color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
+                    color = if (selected) c.onLime else c.muted,
                     maxLines = 1
                 )
             }

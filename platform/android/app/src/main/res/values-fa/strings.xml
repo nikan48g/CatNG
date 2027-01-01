@@ -1192,4 +1192,17 @@
     <string name="bento_slide_connecting">در حال اتصال — برای لغو بزنید</string>
     <string name="bento_slide_retry">برای تلاش دوباره بکشید</string>
     <string name="bento_tap_connect">برای اتصال بزنید</string>
+    <string name="bento_session">نشست</string>
+    <string name="bento_total_traffic">کل داده</string>
+    <string name="bento_download">دانلود</string>
+    <string name="bento_upload">آپلود</string>
+    <string name="bento_fastest">سریع‌ترین‌ها</string>
+    <string name="bento_no_server">سروری انتخاب نشده</string>
+    <string name="bento_no_server_hint">برای افزودن یا انتخاب کانفیگ بزنید</string>
+    <string name="bento_current_server">سرور فعلی</string>
+    <string name="bento_tap_test">برای تست بزنید</string>
+    <string name="bento_status_connected">متصل</string>
+    <string name="bento_status_connecting">در حال اتصال</string>
+    <string name="bento_status_disconnected">قطع</string>
+    <string name="bento_status_testing">در حال تست</string>
 </resources>

@@ -10,6 +10,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.LauncherManager
@@ -21,6 +24,9 @@ import com.v2ray.ang.extension.toastSuccess
 import com.v2ray.ang.handler.SettingsChangeManager
 import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.helper.QRCodeScanContract
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.MainTab
 import com.v2ray.ang.ui.mobile.AboutActivity
 import com.v2ray.ang.ui.mobile.BackupActivity
 import com.v2ray.ang.ui.mobile.CheckUpdateActivity
@@ -61,6 +67,8 @@ open class MainActivity : HelperBaseComponentActivity() {
     /** PattNG: whether this screen hands over to the TV screen, see [televisionDestination]. */
     private var forwardingToTv = false
 
+    private var mainTab by mutableStateOf(MainTab.Home)
+
     /**
      * PattNG: the TV screen, when the phone's main screen opens on a TV, as from the notification, after an import or
      * from the scanner shortcut (upstream opens it from the TV launcher alone), with the intent's extras, so that an
@@ -77,7 +85,10 @@ open class MainActivity : HelperBaseComponentActivity() {
     }
 
     private val qrScanner = registerForActivityResult(QRCodeScanContract()) { text ->
-        if (text != null) mainViewModel.onAction(MainAction.ImportBatchConfig(text))
+        if (text != null) {
+            mainTab = MainTab.Configs
+            mainViewModel.onAction(MainAction.ImportBatchConfig(text))
+        }
     }
 
     private val requestVpnPermission =
@@ -123,8 +134,16 @@ open class MainActivity : HelperBaseComponentActivity() {
         }
         mainViewModel.onAction(MainAction.Initialize)
 
+        mainTab = savedInstanceState?.getString(STATE_MAIN_TAB)
+            ?.let { name -> MainTab.entries.firstOrNull { it.name == name } }
+            ?: MainTab.Home
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
-        handleRefreshIntent(intent)
+        handleIntentLanding(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_MAIN_TAB, mainTab.name)
     }
 
     override fun onStart() {
@@ -136,12 +155,22 @@ open class MainActivity : HelperBaseComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        handleIntentLanding(intent)
+    }
+
+    private fun handleIntentLanding(intent: Intent?) {
+        when (intent?.getStringExtra(BentoNavigator.EXTRA_MAIN_TAB)) {
+            BentoNavigator.MAIN_TAB_CONFIGS -> mainTab = MainTab.Configs
+            BentoNavigator.MAIN_TAB_HOME -> mainTab = MainTab.Home
+        }
+        intent?.removeExtra(BentoNavigator.EXTRA_MAIN_TAB)
         handleRefreshIntent(intent)
     }
 
     private fun handleRefreshIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, false) == true) {
             intent.removeExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT)
+            mainTab = MainTab.Configs
             mainViewModel.onAction(MainAction.RefreshGroups)
         }
     }
@@ -149,7 +178,9 @@ open class MainActivity : HelperBaseComponentActivity() {
     @Composable
     override fun ScreenContent() {
         if (forwardingToTv) return
-        BackHandler { moveTaskToBack(false) }
+        BackHandler {
+            if (mainTab == MainTab.Configs) mainTab = MainTab.Home else moveTaskToBack(false)
+        }
         MainContent(mainViewModel, ::handleMainAction, ::navigateTo)
     }
 
@@ -159,7 +190,19 @@ open class MainActivity : HelperBaseComponentActivity() {
         onAction: (MainAction) -> Unit,
         onNavigate: (MainDestination) -> Unit
     ) {
-        MainScreen(mainViewModel, onAction, onNavigate)
+        MainScreen(
+            mainViewModel = mainViewModel,
+            selectedTab = mainTab,
+            onSelectTab = { mainTab = it },
+            onSelectDestination = { destination ->
+                when (destination) {
+                    BentoDestination.Home -> mainTab = MainTab.Home
+                    BentoDestination.Configs -> mainTab = MainTab.Configs
+                    else -> settingsActivityLauncher.launch(BentoNavigator.intent(this, destination))
+                }
+            },
+            onAction = onAction,
+        )
     }
 
     private fun handleMainAction(action: MainAction) {
@@ -319,5 +362,9 @@ open class MainActivity : HelperBaseComponentActivity() {
             return true
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    companion object {
+        private const val STATE_MAIN_TAB = "com.v2ray.ang.state.MAIN_TAB"
     }
 }

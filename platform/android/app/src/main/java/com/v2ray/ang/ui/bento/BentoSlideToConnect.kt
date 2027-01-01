@@ -81,6 +81,7 @@ import kotlin.math.sin
 private const val THRESHOLD = 0.72f
 private val WAVE_AMP = 4.5.dp
 private val WAVE_LENGTH = 32.dp
+val BentoSlideHeight: androidx.compose.ui.unit.Dp = 84.dp
 
 @Composable
 fun BentoSlideToConnect(
@@ -150,7 +151,7 @@ fun BentoSlideToConnect(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .height(84.dp)
+            .height(BentoSlideHeight)
             .clip(BentoShapes.block())
             .background(c.lime)
             .semantics(mergeDescendants = true) {
