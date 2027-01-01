@@ -79,18 +79,34 @@ fun BentoDock(
         contentAlignment = Alignment.Center,
     ) {
         if (!visible) return@Box
-        val shape = RoundedCornerShape(30.dp)
+        val design = BentoDesignState.design
+        val shape = when (design) {
+            BentoDesigns.GLASS -> RoundedCornerShape(50)
+            BentoDesigns.NOIR -> RoundedCornerShape(18.dp)
+            BentoDesigns.CLASSIC -> RoundedCornerShape(14.dp)
+            else -> RoundedCornerShape(30.dp)
+        }
+        val elevation = when (design) {
+            BentoDesigns.NOIR -> 0.dp
+            BentoDesigns.CLASSIC -> 3.dp
+            BentoDesigns.GLASS -> 18.dp
+            else -> 10.dp
+        }
+        val shadowColor = if (design == BentoDesigns.GLASS) Color.Black.copy(alpha = if (c.dark) 0.5f else 0.14f) else c.ink.copy(alpha = 0.18f)
+        val surface = if (design == BentoDesigns.GLASS) {
+            Modifier.clip(shape).background(c.dock).glassSurface(shape, c.dark)
+        } else {
+            Modifier.clip(shape).background(c.dock).border(1.dp, c.dockLine, shape)
+        }
         Row(
             modifier = Modifier
                 .shadow(
-                    elevation = 10.dp,
+                    elevation = elevation,
                     shape = shape,
-                    ambientColor = c.ink.copy(alpha = 0.18f),
-                    spotColor = c.ink.copy(alpha = 0.18f),
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor,
                 )
-                .clip(shape)
-                .background(c.dock)
-                .border(1.dp, c.dockLine, shape)
+                .then(surface)
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,

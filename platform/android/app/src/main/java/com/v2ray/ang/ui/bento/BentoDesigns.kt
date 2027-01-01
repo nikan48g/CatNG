@@ -30,50 +30,51 @@ object BentoDesigns {
 
     /** ZedSecure Glass palette defaults (Clear material, Blue tint, dark/light values). */
     private fun glass(dark: Boolean): BentoColors {
-        val blueprint = BentoColors(
+        val tileAlpha = if (dark) 0.72f else 0.80f
+        return BentoColors(
             dark = dark,
-            ground = if (dark) Color(0xFF000000) else Color(0xFFF2F2F7),
-            surface = if (dark) Color(0xFF1C1C1E) else Color(0xFFFFFFFF),
-            surface2 = if (dark) Color(0xFF2C2C2E) else Color(0xFFF9F9FB),
-            line = if (dark) Color(0xFF3A3A3C) else Color(0xFFD1D1D6),
+            ground = Color.Transparent,
+            // GlassPalette defaults: dark cell/module 0x612C2C30, light 0x80FFFFFF.
+            surface = if (dark) Color(0x612C2C30) else Color(0x80FFFFFF),
+            surface2 = if (dark) Color(0x661E1E20) else Color(0x61FFFFFF),
+            line = if (dark) Color(0x1FFFFFFF) else Color(0x293C3C43),
             ink = if (dark) Color.White else Color.Black,
             muted = if (dark) Color(0x9EEBEBF5) else Color(0x9E3C3C43),
-            stage = if (dark) Color(0xFF1C1C1E) else Color(0xFFE5E5EA),
+            stage = if (dark) Color(0x661C1C1E) else Color(0x61E5E5EA),
             onStage = if (dark) Color.White else Color.Black,
             chipOnStage = Color(0x1FFFFFFF),
             goodOnStage = Color(0xFF30D158),
             lime = if (dark) Color(0xFF0091FF) else Color(0xFF0088FF),
             onLime = Color.White,
             blue = BentoTone(
-                if (dark) Color(0xFF0A3D66) else Color(0xFFD6E9FF),
+                (if (dark) Color(0xFF0A3D66) else Color(0xFFD6E9FF)).copy(alpha = tileAlpha),
                 if (dark) Color(0xFF8FD3FF) else Color(0xFF0050A8),
             ),
             violet = BentoTone(
-                if (dark) Color(0xFF2A1E52) else Color(0xFFE7DCFF),
+                (if (dark) Color(0xFF2A1E52) else Color(0xFFE7DCFF)).copy(alpha = tileAlpha),
                 if (dark) Color(0xFFC9B8FF) else Color(0xFF3F2494),
             ),
             cyan = BentoTone(
-                if (dark) Color(0xFF0A3B40) else Color(0xFFC7EEF0),
+                (if (dark) Color(0xFF0A3B40) else Color(0xFFC7EEF0)).copy(alpha = tileAlpha),
                 if (dark) Color(0xFF8FE8F0) else Color(0xFF0B4D55),
             ),
             pink = BentoTone(
-                if (dark) Color(0xFF4A1730) else Color(0xFFFFD9E7),
+                (if (dark) Color(0xFF4A1730) else Color(0xFFFFD9E7)).copy(alpha = tileAlpha),
                 if (dark) Color(0xFFFF9EC4) else Color(0xFF7A1845),
             ),
             coral = BentoTone(
-                if (dark) Color(0xFF4A2418) else Color(0xFFFFDCCD),
+                (if (dark) Color(0xFF4A2418) else Color(0xFFFFDCCD)).copy(alpha = tileAlpha),
                 if (dark) Color(0xFFFFB08A) else Color(0xFF7A2F14),
             ),
             good = if (dark) Color(0xFF30D158) else Color(0xFF34C759),
             mid = if (dark) Color(0xFFFFD600) else Color(0xFFFFCC00),
             bad = if (dark) Color(0xFFFF453A) else Color(0xFFFF3B30),
-            selected = if (dark) Color(0xFF0A3D66) else Color(0xFFD6E9FF),
-            dock = if (dark) Color(0xFF1E1E20) else Color(0xFFFFFFFF),
+            selected = if (dark) Color(0x661C1C1E) else Color(0x66E5E5EA),
+            dock = if (dark) Color(0xCC1E1E20) else Color(0xCCFFFFFF),
             dockLine = if (dark) Color(0x1FFFFFFF) else Color(0x1A000000),
             danger = if (dark) Color(0xFF3A1A1A) else Color(0xFFFFE5E5),
             onDanger = if (dark) Color(0xFFFF9A94) else Color(0xFFB3261E),
         )
-        return blueprint
     }
 
     /** ZedSecure Noir palette defaults (Black ground, Lime accent). */
@@ -90,7 +91,7 @@ object BentoDesigns {
         val text3 = Color(0xFF5C5C58)
         return BentoColors(
             dark = true,
-            ground = Color(0xFF000000),
+            ground = Color.Transparent,
             surface = raised,
             surface2 = raised2,
             line = line2,

@@ -22,6 +22,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -311,12 +312,30 @@ fun AppTheme(
         LocalBentoStyle provides BentoStyle(bentoColors, reduceMotion),
         LocalAppNotification provides AppNotificationManager
     ) {
+        val backgroundModifier = Modifier
+            .fillMaxSize()
+            .then(
+                if (design == com.v2ray.ang.ui.bento.BentoDesigns.GLASS ||
+                    design == com.v2ray.ang.ui.bento.BentoDesigns.NOIR
+                ) {
+                    Modifier.drawBehind {
+                        val kit = com.v2ray.ang.ui.bento.ZedDesignKit
+                        if (design == com.v2ray.ang.ui.bento.BentoDesigns.GLASS) {
+                            with(kit) { drawGlassWallpaper(effectiveDark) }
+                        } else {
+                            with(kit) { drawNoirGlow(bentoColors.lime, effectiveDark) }
+                        }
+                    }
+                } else {
+                    Modifier
+                }
+            )
         MaterialTheme(
             colorScheme = colorScheme,
             typography = CatTypography,
             shapes = CatShapes
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
+            Box(modifier = backgroundModifier) {
                 AppNotificationBridge()
                 content()
             }

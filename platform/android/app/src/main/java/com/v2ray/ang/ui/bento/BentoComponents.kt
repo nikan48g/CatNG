@@ -65,8 +65,8 @@ object BentoShapes {
     private fun scale(base: Int): Float = when (BentoDesignState.design) {
         BentoDesigns.PIXEL -> 1.05f
         BentoDesigns.CLASSIC -> 0.62f
-        BentoDesigns.GLASS -> 1.25f
-        BentoDesigns.NOIR -> 0.12f
+        BentoDesigns.GLASS -> 0.92f
+        BentoDesigns.NOIR -> 0.70f
         else -> 1f
     }
 
@@ -220,14 +220,15 @@ fun BentoCard(
         animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMedium),
         label = "bento-card-press",
     )
+    val dark = Bento.colors.dark
+    val design = BentoDesignState.design
     Box(
         modifier = modifier
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
             }
-            .clip(shape)
-            .background(tone.container)
+            .zedCardSurface(tone, shape, design, dark)
             .then(
                 if (onClick != null) {
                     Modifier.clickable(
