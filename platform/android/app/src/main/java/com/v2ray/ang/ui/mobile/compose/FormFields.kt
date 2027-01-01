@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.DropdownMenuItem
@@ -30,6 +31,38 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.v2ray.ang.ui.bento.Bento
+
+@Composable
+private fun bentoFieldColors(): androidx.compose.material3.TextFieldColors {
+    val c = Bento.colors
+    return OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = c.surface,
+        unfocusedContainerColor = c.surface,
+        disabledContainerColor = c.surface.copy(alpha = 0.55f),
+        errorContainerColor = c.surface,
+        focusedBorderColor = c.lime,
+        unfocusedBorderColor = c.line.copy(alpha = 0.75f),
+        disabledBorderColor = c.line.copy(alpha = 0.35f),
+        errorBorderColor = c.bad,
+        focusedTextColor = c.ink,
+        unfocusedTextColor = c.ink,
+        disabledTextColor = c.muted.copy(alpha = 0.6f),
+        focusedLabelColor = c.lime,
+        unfocusedLabelColor = c.muted,
+        disabledLabelColor = c.muted.copy(alpha = 0.5f),
+        focusedPlaceholderColor = c.muted,
+        unfocusedPlaceholderColor = c.muted,
+        focusedSupportingTextColor = c.muted,
+        unfocusedSupportingTextColor = c.muted,
+        errorSupportingTextColor = c.bad,
+        cursorColor = c.lime,
+        selectionColors = TextSelectionColors(
+            handleColor = c.lime,
+            backgroundColor = c.lime.copy(alpha = 0.4f)
+        ),
+    )
+}
 
 @Composable
 fun FormTextField(
@@ -61,16 +94,9 @@ fun FormTextField(
             singleLine = false,
             maxLines = maxLines,
             enabled = enabled,
+            shape = RoundedCornerShape(18.dp),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                cursorColor = MaterialTheme.colorScheme.secondary,
-                selectionColors = TextSelectionColors(
-                    handleColor = MaterialTheme.colorScheme.secondary,
-                    backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
-                )
-            ),
+            colors = bentoFieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .then(LocalEditorFocus.current?.target() ?: Modifier)
@@ -132,15 +158,8 @@ fun FormDropdownField(
             supportingText = supportingText?.let { { Text(it) } },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                cursorColor = MaterialTheme.colorScheme.secondary,
-                selectionColors = TextSelectionColors(
-                    handleColor = MaterialTheme.colorScheme.secondary,
-                    backgroundColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)
-                )
-            ),
+            shape = RoundedCornerShape(18.dp),
+            colors = bentoFieldColors(),
             modifier = Modifier
                 .then(LocalEditorFocus.current?.target() ?: Modifier)
                 .menuAnchor(
@@ -159,7 +178,8 @@ fun FormDropdownField(
             onDismissRequest = { expanded = false },
             modifier = Modifier.verticalScrollbar(menuScrollState),
             scrollState = menuScrollState,
-            containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(18.dp),
+            containerColor = Bento.colors.surface2
         ) {
             // A first entry, by its name, whose pick blanks the field, as the default of a preset field does.
             defaultOption?.let { name ->

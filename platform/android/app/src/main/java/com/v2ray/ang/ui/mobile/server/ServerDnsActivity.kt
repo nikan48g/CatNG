@@ -753,19 +753,10 @@ private fun ResolverListPicker(
 
 @Composable
 private fun SectionTitle(@StringRes title: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-        HorizontalDivider(
-            modifier = Modifier.padding(top = 10.dp),
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-        )
-        Text(
-            text = androidx.compose.ui.res.stringResource(title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 2.dp),
-        )
-    }
+    com.v2ray.ang.ui.bento.BentoSectionTitle(
+        text = androidx.compose.ui.res.stringResource(title),
+        modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp),
+    )
 }
 
 @Composable

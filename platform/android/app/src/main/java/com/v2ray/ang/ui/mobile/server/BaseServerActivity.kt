@@ -40,10 +40,14 @@ import com.v2ray.ang.R
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.enums.NetworkType
+import com.v2ray.ang.ui.bento.Bento
+import com.v2ray.ang.ui.bento.BentoBackButton
+import com.v2ray.ang.ui.bento.BentoIconButton
+import com.v2ray.ang.ui.bento.BentoMetrics
+import com.v2ray.ang.ui.bento.BentoTopBar
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.base.EditorLoading
 import com.v2ray.ang.ui.mobile.base.EditorOutcomeEffect
-import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
 import com.v2ray.ang.ui.mobile.compose.FormDropdownField
 import com.v2ray.ang.ui.mobile.compose.FormTextField
@@ -577,6 +581,7 @@ abstract class BaseServerActivity : BaseComponentActivity() {
         var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
         val scrollState = rememberScrollState()
         val focus = rememberEditorFocus()
+        val c = Bento.colors
         // PattNG: read off the main thread, see ProfileEditorViewModel.isRunning; no delete is offered until it is known.
         val running by viewModel.isRunning.collectAsStateWithLifecycle()
         EditorOutcomeEffect(
@@ -586,31 +591,36 @@ abstract class BaseServerActivity : BaseComponentActivity() {
         )
         Scaffold(
             contentWindowInsets = WindowInsets(0),
+            containerColor = c.ground,
             topBar = {
-                AppTopBar(
+                BentoTopBar(
                     title = title,
-                    onBackClick = { finish() },
-                    navigationIcon = {
-                        IconButton(onClick = ::finish, modifier = focus.target()) {
-                            Icon(painterResource(R.drawable.ic_arrow_back_24dp), stringResource(R.string.acc_back))
-                        }
+                    navigation = {
+                        BentoBackButton(
+                            onClick = ::finish,
+                            modifier = focus.target(),
+                        )
                     },
                     actions = {
                         if (editGuid.isNotEmpty() && running == false) {
-                            IconButton(onClick = { showDeleteDialog = true }, modifier = focus.target()) {
-                                Icon(
-                                    painterResource(R.drawable.ic_delete_24dp),
-                                    stringResource(R.string.acc_delete)
-                                )
-                            }
-                        }
-                        IconButton(onClick = onSaveClick, modifier = focus.target()) {
-                            Icon(
-                                painterResource(R.drawable.ic_fab_check),
-                                stringResource(R.string.acc_save)
+                            BentoIconButton(
+                                iconRes = R.drawable.ic_delete_24dp,
+                                label = stringResource(R.string.acc_delete),
+                                onClick = { showDeleteDialog = true },
+                                container = c.surface,
+                                content = c.ink,
+                                modifier = focus.target(),
                             )
                         }
-                    }
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_fab_check,
+                            label = stringResource(R.string.acc_save),
+                            onClick = onSaveClick,
+                            container = c.lime,
+                            content = c.onLime,
+                            modifier = focus.target(),
+                        )
+                    },
                 )
             }
         ) { innerPadding ->
@@ -622,8 +632,9 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                     .imePadding()
                     .verticalScroll(scrollState)
                     .verticalScrollbar(scrollState)
-                    .padding(bottom = 36.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(horizontal = BentoMetrics.gutter)
+                    .padding(top = 4.dp, bottom = 36.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CompositionLocalProvider(LocalEditorFocus provides focus) { content() }
                 NavigationBarsSpacer()

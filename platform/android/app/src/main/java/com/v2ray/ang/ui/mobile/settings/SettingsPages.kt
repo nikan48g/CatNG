@@ -82,6 +82,7 @@ private fun SettingsPageFrame(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun SettingsGroup(
     title: String,
+    wrapInCard: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = Bento.colors
@@ -90,13 +91,17 @@ private fun SettingsGroup(
             text = title,
             modifier = Modifier.padding(start = 2.dp),
         )
-        BentoCard(
-            tone = c.surfaceTone,
-            shape = BentoShapes.card(),
-            contentPadding = PaddingValues(0.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.fillMaxWidth(), content = content)
+        if (wrapInCard) {
+            BentoCard(
+                tone = c.surfaceTone,
+                shape = BentoShapes.card(),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(modifier = Modifier.fillMaxWidth(), content = content)
+            }
+        } else {
+            content()
         }
     }
 }
@@ -716,7 +721,7 @@ internal fun SettingsNavigationPage() {
             )
         }
 
-        SettingsGroup(title = stringResource(R.string.bento_nav_current)) {
+        SettingsGroup(title = stringResource(R.string.bento_nav_current), wrapInCard = true) {
             tabs.forEach { dest ->
                 val isFixed = dest in fixed
                 val middleIndex = middle.indexOf(dest)
@@ -782,7 +787,7 @@ internal fun SettingsNavigationPage() {
             }
         }
 
-        SettingsGroup(title = stringResource(R.string.bento_nav_available)) {
+        SettingsGroup(title = stringResource(R.string.bento_nav_available), wrapInCard = true) {
             if (middle.size >= maxOptional) {
                 Text(
                     text = stringResource(R.string.bento_nav_limit),
