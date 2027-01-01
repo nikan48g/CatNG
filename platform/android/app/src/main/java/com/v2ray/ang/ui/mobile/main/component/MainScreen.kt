@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -80,6 +81,7 @@ fun MainScreen(
     val confirmRemove = uiState.confirmRemove
     val shareQRCodeBitmap = uiState.shareQRCodeBitmap
     val dockTabs = rememberBentoDockTabs()
+    val tabStateHolder = rememberSaveableStateHolder()
 
     // PattNG: a move of a profile the storage refused is told once, each refusal by its number, so that one set again
     // right after the last was told is told too; the groups are shown anew, as stored.
@@ -250,7 +252,7 @@ fun MainScreen(
                     )
             ) {
                 when (selectedTab) {
-                    MainTab.Home -> {
+                    MainTab.Home -> tabStateHolder.SaveableStateProvider(MainTab.Home.name) {
                         val groupState by mainViewModel.serverGroupState(uiState.selectedGroupId)
                             .collectAsStateWithLifecycle()
                         val picks = remember(groupState.rows, selectedGuid) {
@@ -266,7 +268,7 @@ fun MainScreen(
                             onOpenConfigs = { onSelectTab(MainTab.Configs) },
                         )
                     }
-                    MainTab.Configs -> {
+                    MainTab.Configs -> tabStateHolder.SaveableStateProvider(MainTab.Configs.name) {
                         if (groups.isNotEmpty()) {
                             Column(modifier = Modifier.fillMaxSize()) {
                                 if (groups.size > 1) {

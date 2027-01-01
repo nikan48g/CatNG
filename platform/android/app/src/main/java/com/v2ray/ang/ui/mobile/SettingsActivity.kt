@@ -50,7 +50,7 @@ class SettingsActivity : BaseComponentActivity() {
             onModeHelpClicked = { viewModel.openModeHelp(this) },
             onSystemVpnSettingsClicked = { viewModel.openSystemVpnSettings(this) },
             onOpenDestination = { destination ->
-                settingsActivityLauncher.launch(BentoNavigator.intent(this, destination))
+                BentoNavigator.open(this, destination)
             },
             onOpenActivity = { activityClass ->
                 settingsActivityLauncher.launch(Intent(this, activityClass))

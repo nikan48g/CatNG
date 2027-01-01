@@ -89,16 +89,24 @@ object BentoNavigator {
         return intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 
+    /**
+     * Switches to a dock tab in place: an existing tab activity is reordered to the front instead
+     * of being finished and recreated, the transition animation is suppressed, and the previous
+     * tab stays in the task so its scroll/page state is still there when the user comes back.
+     */
     fun open(context: Context, destination: BentoDestination) {
         if (context is MainActivity && (destination == BentoDestination.Home || destination == BentoDestination.Configs)) {
             return
         }
-        val intent = intent(context, destination)
-        val targetClass = intent.component?.className
-        val currentClass = (context as? Activity)?.javaClass?.name
-        context.startActivity(intent)
-        if (context is Activity && context !is MainActivity && targetClass != currentClass) {
-            context.finish()
+        val tabIntent = Intent(intent(context, destination)).apply {
+            flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_NO_ANIMATION
+        }
+        context.startActivity(tabIntent)
+        if (context is Activity) {
+            @Suppress("DEPRECATION")
+            context.overridePendingTransition(0, 0)
         }
     }
 }

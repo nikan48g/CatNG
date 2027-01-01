@@ -205,7 +205,7 @@ open class MainActivity : HelperBaseComponentActivity() {
                 when (destination) {
                     BentoDestination.Home -> mainTab = MainTab.Home
                     BentoDestination.Configs -> mainTab = MainTab.Configs
-                    else -> settingsActivityLauncher.launch(BentoNavigator.intent(this, destination))
+                    else -> BentoNavigator.open(this, destination)
                 }
             },
             onAction = onAction,

@@ -31,6 +31,7 @@ class UrlSchemeActivity : BaseComponentActivity() {
                         is UrlSchemeViewModel.UrlSchemeViewModelEvent.ImportFinished -> {
                             startActivity(Intent(this@UrlSchemeActivity, MainActivity::class.java).apply {
                                 if (event.imported) putExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, true)
+                                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                             })
                             finish()
                         }

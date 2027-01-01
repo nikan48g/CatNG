@@ -4,6 +4,18 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+## [1.3.1] - 2027-01-01
+
+### Fixed - In-place dock tabs and release signing
+
+- Switching between dock tabs now reuses the existing screen instead of opening a new page: the
+  destination activity is brought to the front with no transition animation and is not finished, so
+  its scroll position, Settings detail page, search and other state stay as they were. Home and
+  Configs keep their scroll positions across tab switches through Compose saveable state.
+- Release APKs for 1.3.1 are built from the `release` variant and signed with the CatNG release key
+  (credentials stay outside the repository in `platform/android/local.properties`, which is
+  gitignored); debug builds keep using the debug key.
+
 ## [1.3.0] - 2027-01-01
 
 ### Added - Bento UI redesign

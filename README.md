@@ -69,10 +69,10 @@ floating dock, slide-to-connect, and a tiled Settings hub.
 
 | Device | APK |
 |---|---|
-| Most phones | `CatNG_1.3.0_arm64-v8a.apk` |
-| Older 32-bit phones | `CatNG_1.3.0_armeabi-v7a.apk` |
-| Emulators, Intel tablets and Chromebooks | `CatNG_1.3.0_x86_64.apk` |
-| Any device | `CatNG_1.3.0_universal.apk` |
+| Most phones | `CatNG_1.3.1_arm64-v8a.apk` |
+| Older 32-bit phones | `CatNG_1.3.1_armeabi-v7a.apk` |
+| Emulators, Intel tablets and Chromebooks | `CatNG_1.3.1_x86_64.apk` |
+| Any device | `CatNG_1.3.1_universal.apk` |
 
 **Android TV:** the TV interface is included and needs compatibility testing. **Windows:** planned
 but not implemented yet.

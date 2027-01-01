@@ -43,6 +43,7 @@ class ScScannerActivity : HelperBaseComponentActivity() {
                 startActivity(
                     Intent(this, MainActivity::class.java).apply {
                         putExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, true)
+                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     }
                 )
             }
