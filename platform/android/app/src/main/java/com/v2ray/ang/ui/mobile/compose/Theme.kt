@@ -195,6 +195,29 @@ object ThemeManager {
     )
     val dynamicColorEnabled: StateFlow<Boolean> = _dynamicColorEnabled.asStateFlow()
 
+    private val _palette = MutableStateFlow(
+        MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_PALETTE, DEFAULT_PALETTE) ?: DEFAULT_PALETTE
+    )
+    val palette: StateFlow<String> = _palette.asStateFlow()
+
+    private val _amoled = MutableStateFlow(
+        MmkvManager.decodeSettingsBool(AppConfig.PREF_BENTO_AMOLED, false)
+    )
+    val amoled: StateFlow<Boolean> = _amoled.asStateFlow()
+
+    private val _design = MutableStateFlow(
+        com.v2ray.ang.ui.bento.BentoDesigns.normalize(MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_DESIGN, com.v2ray.ang.ui.bento.BentoDesigns.BENTO))
+    )
+    val design: StateFlow<String> = _design.asStateFlow()
+
+    const val DEFAULT_PALETTE = "emerald"
+
+    fun setDesign(design: String) {
+        val value = com.v2ray.ang.ui.bento.BentoDesigns.normalize(design)
+        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_DESIGN, value)
+        _design.value = value
+    }
+
     fun setThemeMode(mode: String) {
         MmkvManager.encodeSettings(AppConfig.PREF_UI_MODE_NIGHT, mode)
         _themeMode.value = mode
@@ -205,11 +228,29 @@ object ThemeManager {
         _dynamicColorEnabled.value = enabled
     }
 
+    fun setPalette(palette: String) {
+        val value = if (palette in com.v2ray.ang.ui.bento.ZedBentoPalettes.IDS) palette else DEFAULT_PALETTE
+        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_PALETTE, value)
+        _palette.value = value
+    }
+
+    fun setAmoled(enabled: Boolean) {
+        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_AMOLED, enabled)
+        _amoled.value = enabled
+    }
+
     fun refresh() {
         _themeMode.value =
             MmkvManager.decodeSettingsString(AppConfig.PREF_UI_MODE_NIGHT, DEFAULT_THEME_MODE) ?: DEFAULT_THEME_MODE
         _dynamicColorEnabled.value =
             MmkvManager.decodeSettingsBool(AppConfig.PREF_DYNAMIC_COLOR, false)
+        _palette.value =
+            MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_PALETTE, DEFAULT_PALETTE) ?: DEFAULT_PALETTE
+        _amoled.value =
+            MmkvManager.decodeSettingsBool(AppConfig.PREF_BENTO_AMOLED, false)
+        _design.value = com.v2ray.ang.ui.bento.BentoDesigns.normalize(
+            MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_DESIGN, com.v2ray.ang.ui.bento.BentoDesigns.BENTO)
+        )
     }
 }
 
@@ -231,14 +272,25 @@ fun AppTheme(
     content: @Composable () -> Unit
 ) {
     val dynamicColor by ThemeManager.dynamicColorEnabled.collectAsState()
+    val palette by ThemeManager.palette.collectAsState()
+    val amoled by ThemeManager.amoled.collectAsState()
+    val design by ThemeManager.design.collectAsState()
     val context = LocalContext.current
     val dynamicScheme = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else {
         null
     }
-    val bentoColors = remember(darkTheme, dynamicScheme?.primary) {
-        BentoPalettes.brand(darkTheme, accent = dynamicScheme?.primary)
+    val effectiveDark = if (design == com.v2ray.ang.ui.bento.BentoDesigns.NOIR) true else darkTheme
+    val bentoColors = remember(effectiveDark, dynamicScheme?.primary, palette, amoled, design) {
+        com.v2ray.ang.ui.bento.BentoDesignState.design = design
+        com.v2ray.ang.ui.bento.BentoDesigns.colors(
+            design = design,
+            palette = palette,
+            dark = effectiveDark,
+            seed = dynamicScheme?.primary ?: Color(0xFF7C5CFF),
+            amoled = amoled,
+        )
     }
     val reduceMotion = rememberReduceMotion()
     val colorScheme = bentoColorScheme(bentoColors)
@@ -248,14 +300,14 @@ fun AppTheme(
             val activity = view.context as? Activity ?: return@SideEffect
             val window = activity.window
             WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !darkTheme
-                isAppearanceLightNavigationBars = !darkTheme
+                isAppearanceLightStatusBars = !effectiveDark
+                isAppearanceLightNavigationBars = !effectiveDark
             }
         }
     }
 
     CompositionLocalProvider(
-        LocalDarkTheme provides darkTheme,
+        LocalDarkTheme provides effectiveDark,
         LocalBentoStyle provides BentoStyle(bentoColors, reduceMotion),
         LocalAppNotification provides AppNotificationManager
     ) {

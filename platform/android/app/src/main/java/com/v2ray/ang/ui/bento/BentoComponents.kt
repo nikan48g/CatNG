@@ -62,22 +62,32 @@ import androidx.compose.ui.unit.sp
 import com.v2ray.ang.R
 
 object BentoShapes {
+    private fun scale(base: Int): Float = when (BentoDesignState.design) {
+        BentoDesigns.PIXEL -> 1.05f
+        BentoDesigns.CLASSIC -> 0.62f
+        BentoDesigns.GLASS -> 1.25f
+        BentoDesigns.NOIR -> 0.12f
+        else -> 1f
+    }
+
+    private fun r(base: Int): androidx.compose.ui.unit.Dp = (base * scale(base)).dp
+
     fun tile(prominent: Boolean): Shape =
-        if (prominent) RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp, bottomEnd = 36.dp, bottomStart = 12.dp)
-        else RoundedCornerShape(30.dp)
+        if (prominent) RoundedCornerShape(topStart = r(36), topEnd = r(36), bottomEnd = r(36), bottomStart = r(12))
+        else RoundedCornerShape(r(30))
 
-    fun hero(): Shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp, bottomEnd = 34.dp, bottomStart = 12.dp)
+    fun hero(): Shape = RoundedCornerShape(topStart = r(34), topEnd = r(34), bottomEnd = r(34), bottomStart = r(12))
 
-    fun card(): Shape = RoundedCornerShape(30.dp)
-    fun block(): Shape = RoundedCornerShape(26.dp)
-    fun small(): Shape = RoundedCornerShape(22.dp)
-    fun chip(): Shape = RoundedCornerShape(14.dp)
+    fun card(): Shape = RoundedCornerShape(r(30))
+    fun block(): Shape = RoundedCornerShape(r(26))
+    fun small(): Shape = RoundedCornerShape(r(22))
+    fun chip(): Shape = RoundedCornerShape(r(14))
 
     fun row(index: Int, count: Int): Shape = when {
-        count <= 1 -> RoundedCornerShape(22.dp)
-        index == 0 -> RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomEnd = 8.dp, bottomStart = 8.dp)
-        index == count - 1 -> RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomEnd = 22.dp, bottomStart = 22.dp)
-        else -> RoundedCornerShape(8.dp)
+        count <= 1 -> RoundedCornerShape(r(22))
+        index == 0 -> RoundedCornerShape(topStart = r(22), topEnd = r(22), bottomEnd = r(8), bottomStart = r(8))
+        index == count - 1 -> RoundedCornerShape(topStart = r(8), topEnd = r(8), bottomEnd = r(22), bottomStart = r(22))
+        else -> RoundedCornerShape(r(8))
     }
 }
 

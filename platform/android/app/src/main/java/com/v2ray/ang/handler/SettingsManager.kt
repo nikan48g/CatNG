@@ -123,6 +123,19 @@ object SettingsManager {
         return stored
     }
 
+    /**
+     * Replaces the editable routing rules with [rules] while keeping locked rules, as the setup
+     * flow and the region presets do. Returns the stored list, or null when the storage refused it.
+     */
+    fun applySetupRoutingRulesets(rules: List<RulesetItem>): List<RulesetItem>? {
+        val stored = changeRoutingRulesets {
+            val list = rulesetsAfterImport(MmkvManager.decodeRoutingRulesets(), rules)
+            if (MmkvManager.encodeRoutingRulesets(list)) list else null
+        }
+        if (stored == null) LogUtil.e(AppConfig.TAG, "SettingsManager: the storage refused the setup routing rulesets")
+        return stored
+    }
+
     /** PattNG: what every read, change and write of the stored routing rulesets holds, see [changeRoutingRulesets]. */
     private val routingRulesetsLock = Any()
 

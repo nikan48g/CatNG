@@ -15,6 +15,7 @@ enum class Language(
     VIETNAMESE("vi", "vi", "Tiếng Việt"),
     RUSSIAN("ru", "ru", "Русский"),
     PERSIAN("fa", "fa", "فارسی"),
+    SPANISH("es", "es", "Español"),
     ARABIC("ar", "ar", "عربي"),
     AZERBAIJANI("az", "az", "Azərbaycanca"),
     BANGLA("bn", "bn", "বাংলা"),

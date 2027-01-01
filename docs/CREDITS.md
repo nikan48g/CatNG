@@ -10,9 +10,13 @@ and the in-app open-source license page.
 
 - **[CluvexStudio](https://github.com/CluvexStudio)** — creator of the Aether core
   ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. CatNG Android's
-  Bento layout is inspired by ZedSecure with no ZedSecure code, assets or strings bundled; CatNG
-  for Windows in `platform/windows` is built from the open-source ZedSecure desktop base under
-  AGPL-3.0 with CatNG's branding, engines and credits, and its source is published there.
+  Bento layout started as an independent implementation inspired by ZedSecure, and several
+  appearance files now carry code ported from ZedSecure (AGPL-3.0): the Bento palettes and tonal
+  palette code in `ZedBentoPalettes.kt`, the Glass/Noir colour values in `BentoDesigns.kt`, and the
+  setup flow, region routing presets and connect styles adapted from ZedSecure's onboarding and
+  connect controls. CatNG for Windows in `platform/windows` is built from the open-source ZedSecure
+  desktop base under AGPL-3.0 with CatNG's branding, engines and credits, and its source is
+  published there.
 - **[patterniha](https://github.com/patterniha)** — creator of
   [PattNG](https://github.com/patterniha/PattNG), the AndroidLibXrayLite fork and the pinned
   Aether submodule.
@@ -46,6 +50,7 @@ and the in-app open-source license page.
 | CottenDns — WhiteDNS | <https://github.com/WhiteDNS/CottenDns> | DNS tunnel engine (`ac8e86ed`) | MIT (+ third-party notices) |
 | Soar — Lantern | <https://github.com/getlantern/soar> | Go DNS tunnel client library (`8e947a77`) | Apache-2.0 |
 | CatNG soar-client — CatNG contributors | this repository | CatNG's own SOCKS5 wrapper around Soar | GPL-3.0 |
+| ZedSecure appearance code in CatNG Android - CluvexStudio | <https://github.com/CluvexStudio/ZedSecure> | Bento palettes and exact tonal/mono palette math (`ZedBentoPalettes.kt`), Glass/Noir colour values (`BentoDesigns.kt`), setup/region/routing and connect styles adapted from ZedSecure (`ui/setup/`, `SetupManager.kt`, `BentoConnectStyles.kt`); AGPL-3.0 parts remain AGPL-3.0 | AGPL-3.0 |
 | ZedSecure - CluvexStudio | <https://github.com/CluvexStudio/ZedSecure> | CatNG for Windows desktop base (`platform/windows`, AGPL-3.0); modified for CatNG branding, engines and credits | AGPL-3.0 |
 | UAC SNI Spoofer Windows engines - Floxu1 | <https://github.com/Floxu1/UAC-SNI-Spoofer-Android> (release `3.0.0`) | Windows `uac-xray.exe`, `uac-tor.exe`, `uac-pt.exe`, `aether.dll`/`aether_jni.dll` (PoW), `Direct.dll`/`direct_jni.dll` (Direct) for `platform/windows`; notices in [`platform/windows/third-party/uac/`](../platform/windows/third-party/uac/) | AGPL-3.0-only + UAC Direct additional terms |
 | Aether Windows build - patterniha | <https://github.com/patterniha/Aether> (`v2.5.2`) | `aether.exe` for `platform/windows`; notices in [`platform/windows/third-party/aether/`](../platform/windows/third-party/aether/) | AGPL-3.0-only |
@@ -57,6 +62,7 @@ and the in-app open-source license page.
 
 | Project / maintainer | Repository | Used for | License |
 | --- | --- | --- | --- |
+| material-color-utilities / material-kolor - Google / MaterialKolor | <https://github.com/material-foundation/material-color-utilities> · <https://github.com/jordond/materialkolor> | Tonal palette math (HCT) for the ZedSecure-derived Bento palettes | Apache-2.0 |
 | Vazirmatn — Saber Rastikerdar | <https://github.com/rastikerdar/vazirmatn> | Persian + Latin UI font (Regular/Medium/SemiBold/Bold) | SIL OFL 1.1 |
 | Montserrat — Julieta Ula | <https://github.com/JulietaUla/Montserrat> | Montserrat Thin font resource | SIL OFL 1.1 |
 

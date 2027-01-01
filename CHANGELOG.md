@@ -4,6 +4,30 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+### Added - Android setup, region routing and ZedSecure appearance
+
+- Added a first-run setup flow (`ui/setup/SetupFlow.kt`, shown from `MainActivity` until finished)
+  with steps adapted from ZedSecure: welcome and language (now including Español), country/region
+  detection from SIM, mobile network, system language and an online lookup with a searchable
+  country list, routing options (direct local traffic, **Block ads**, block QUIC, direct BitTorrent,
+  proxy everything) with a live rule preview, appearance (design, theme, palette, dynamic color,
+  AMOLED black and connect control) and a ready summary. Setup can be run again from Settings.
+- Added region routing presets (`SetupManager.kt`, `SetupRouting`) ported from ZedSecure's
+  `RoutingPresets.forRegion` for Iran, China, Russia and other countries, plus an in-place
+  "Block ads" switch in Settings > Interface that adds or removes the
+  `geosite:category-ads-all` rule without touching the rest of the routing list.
+- Copied ZedSecure's Bento palette definitions and exact tonal/mono palette generation
+  (`ZedBentoPalettes.kt`, using material-color-utilities) into CatNG Android: CatNG Emerald, Brand
+  (Lime), Accent, Pastel, Vivid, Mono, Citrus, Matcha, Neon, Pistachio, Ocean, Sunset and Berry,
+  with a palette picker in Settings and setup. Added AMOLED black and dynamic-color seeding.
+- Added appearance designs modelled on ZedSecure's designs (`BentoDesigns.kt`): Bento, Pixel,
+  Classic, Liquid Glass and Noir, with Glass and Noir colour values taken from ZedSecure's
+  `GlassPalette`/`NoirPalette`, plus design-aware corner shapes.
+- Added six Home connect controls (`BentoConnectStyles.kt`): the existing Slide bar plus Morph,
+  Button, Rail, Hold and Tile, selectable in Settings and setup.
+- Added `values-es` strings for the new setup, routing, palette and connect strings so Spanish can
+  be picked in the app language list.
+
 ### Added - CatNG for Windows
 
 - Added the Windows x64 client in `platform/windows`, built from the ZedSecure desktop base

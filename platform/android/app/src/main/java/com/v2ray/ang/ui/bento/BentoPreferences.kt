@@ -44,4 +44,23 @@ object BentoPreferences {
     fun saveDockAutoHide(enabled: Boolean) {
         MmkvManager.encodeSettings(AppConfig.PREF_BENTO_DOCK_AUTO_HIDE, enabled)
     }
+
+    /** Connect bar styles, matching ZedSecure's Bento connect controls. */
+    val CONNECT_STYLES = listOf("slide", "morph", "button", "rail", "hold", "tile")
+
+    private val connectStyleState: MutableStateFlow<String> by lazy {
+        MutableStateFlow(connectStyle())
+    }
+
+    fun connectStyle(): String =
+        (MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_CONNECT_STYLE, "slide") ?: "slide")
+            .takeIf { it in CONNECT_STYLES } ?: "slide"
+
+    fun connectStyleFlow(): StateFlow<String> = connectStyleState.asStateFlow()
+
+    fun saveConnectStyle(style: String) {
+        val value = style.takeIf { it in CONNECT_STYLES } ?: "slide"
+        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_CONNECT_STYLE, value)
+        connectStyleState.value = value
+    }
 }

@@ -185,6 +185,11 @@ open class MainActivity : HelperBaseComponentActivity() {
     @Composable
     override fun ScreenContent() {
         if (forwardingToTv) return
+        var setupComplete by androidx.compose.runtime.remember { mutableStateOf(com.v2ray.ang.handler.SetupPreferences.isDone()) }
+        if (!setupComplete) {
+            com.v2ray.ang.ui.setup.SetupFlow(replay = false, onFinished = { setupComplete = true })
+            return
+        }
         BackHandler {
             if (mainTab == MainTab.Configs) mainTab = MainTab.Home else moveTaskToBack(false)
         }

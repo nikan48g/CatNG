@@ -123,9 +123,12 @@ CatNG stands on [PattNG](https://github.com/patterniha/PattNG), a fork of
 [StormDNS](https://github.com/iampedii/StormDNS),
 [CottenDns](https://github.com/WhiteDNS/CottenDns),
 [Soar](https://github.com/getlantern/soar),
-[Vazirmatn](https://github.com/rastikerdar/vazirmatn), routing and GeoIP data sources, and the
-AndroidX / Kotlin / Compose libraries. The Bento layout is inspired by ZedSecure by CluvexStudio; no
-ZedSecure code, assets or strings are bundled.
+[Vazirmatn](https://github.com/rastikerdar/vazirmatn), routing and GeoIP data sources, the
+AndroidX / Kotlin / Compose libraries and material-color-utilities. CatNG's Bento layout is inspired
+by ZedSecure by CluvexStudio; CatNG for Windows is built from ZedSecure's desktop base and CatNG
+Android carries appearance code ported from ZedSecure under AGPL-3.0 (Bento palettes and tonal
+palette code, Glass/Noir colours and the setup/routing/connect-style logic). No ZedSecure app icons
+or brand assets are used.
 
 <p align="center">
   <img src="docs/assets/credits.png" width="82%" alt="CatNG credits as Bento tiles in dark and light themes">

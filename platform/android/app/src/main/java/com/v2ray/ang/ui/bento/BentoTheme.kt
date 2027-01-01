@@ -75,8 +75,16 @@ data class BentoColors(
 
 object BentoPalettes {
 
-    fun brand(dark: Boolean, accent: Color? = null): BentoColors {
-        val base = if (dark) BrandDark else BrandLight
+    fun brand(dark: Boolean, accent: Color? = null, amoled: Boolean = false): BentoColors {
+        var base = if (dark) BrandDark else BrandLight
+        if (amoled && dark) {
+            base = base.copy(
+                ground = Color.Black,
+                surface = Color(0xFF111015),
+                surface2 = Color(0xFF1B1A21),
+                dock = Color(0xFF141319),
+            )
+        }
         if (accent == null) return base
         return base.copy(
             lime = accent,

@@ -4,7 +4,7 @@ CatNG is a derivative of [PattNG](https://github.com/patterniha/PattNG), which i
 
 ## Special thanks
 
-- **[CluvexStudio](https://github.com/CluvexStudio)** — creator of the Aether core ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. The Bento-style layout of CatNG is inspired by ZedSecure; no ZedSecure code, assets or strings are bundled.
+- **[CluvexStudio](https://github.com/CluvexStudio)** — creator of the Aether core ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. CatNG's Bento layout is inspired by ZedSecure; CatNG for Windows is built from ZedSecure's desktop base, and CatNG Android carries appearance code ported from ZedSecure (Bento palettes and tonal palette code, Glass/Noir colours, setup/routing presets and connect styles) under AGPL-3.0. No ZedSecure app icons or brand assets are used.
 - **[patterniha](https://github.com/patterniha)** — creator of [PattNG](https://github.com/patterniha/PattNG), the AndroidLibXrayLite fork and the pinned Aether submodule.
 - **Sarto / [Thefeed](https://github.com/sartoopjj/thefeed)** — embedded feed reader client.
 - **Floxu1** — [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android) and the UAC Xray/Tor/PoW/Direct engines.

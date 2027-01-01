@@ -44,8 +44,10 @@ import com.v2ray.ang.ui.bento.BentoDestination
 import com.v2ray.ang.ui.bento.BentoDock
 import com.v2ray.ang.ui.bento.BentoDockReservedHeight
 import com.v2ray.ang.ui.bento.BentoMetrics
+import com.v2ray.ang.ui.bento.BentoConnectBar
 import com.v2ray.ang.ui.bento.BentoSlideHeight
 import com.v2ray.ang.ui.bento.BentoSlideToConnect
+import com.v2ray.ang.ui.bento.BentoPreferences
 import com.v2ray.ang.ui.bento.MainTab
 import com.v2ray.ang.ui.bento.SceneState
 import com.v2ray.ang.ui.bento.fastestPicks
@@ -81,6 +83,7 @@ fun MainScreen(
     val confirmRemove = uiState.confirmRemove
     val shareQRCodeBitmap = uiState.shareQRCodeBitmap
     val dockTabs = rememberBentoDockTabs()
+    val connectStyle by remember { BentoPreferences.connectStyleFlow() }.collectAsStateWithLifecycle()
     val tabStateHolder = rememberSaveableStateHolder()
 
     // PattNG: a move of a profile the storage refused is told once, each refusal by its number, so that one set again
@@ -329,7 +332,8 @@ fun MainScreen(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth(),
         ) {
-            BentoSlideToConnect(
+            BentoConnectBar(
+                style = connectStyle,
                 displayText = slideText,
                 isRunning = isRunning,
                 status = uiState.status,

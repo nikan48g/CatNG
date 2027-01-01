@@ -207,6 +207,8 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
+    // Same palette engine as ZedSecure, so CatNG Android's palettes match ZedSecure's Bento colours.
+    implementation("com.materialkolor:material-color-utilities:5.0.1")
     implementation(libs.androidx.tv.material)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.lifecycle.runtime.compose)

@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -119,6 +121,14 @@ internal fun SettingsUiPage(viewModel: SettingsViewModel) {
     }
     var uiModeNight by rememberMmkvString(AppConfig.PREF_UI_MODE_NIGHT, "2")
     var dynamicColor by rememberMmkvBool(AppConfig.PREF_DYNAMIC_COLOR, false)
+    val palette by ThemeManager.palette.collectAsStateWithLifecycle()
+    val amoled by ThemeManager.amoled.collectAsStateWithLifecycle()
+    val connectStyle by remember { BentoPreferences.connectStyleFlow() }.collectAsStateWithLifecycle()
+    val design by ThemeManager.design.collectAsStateWithLifecycle()
+    var blockAds by remember { mutableStateOf(com.v2ray.ang.handler.SetupRouting.hasBlockAds()) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val regionCode = com.v2ray.ang.handler.SetupPreferences.regionCode()
+    val darkTheme = Bento.colors.dark
 
     val dynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     LaunchedEffect(dynamicColorSupported) {
@@ -186,6 +196,19 @@ internal fun SettingsUiPage(viewModel: SettingsViewModel) {
                 }
             )
             SettingsListItem(
+                title = stringResource(R.string.design_title),
+                entries = listOf(
+                    stringResource(R.string.design_bento),
+                    stringResource(R.string.design_pixel),
+                    stringResource(R.string.design_classic),
+                    stringResource(R.string.design_glass),
+                    stringResource(R.string.design_noir),
+                ),
+                values = com.v2ray.ang.ui.bento.BentoDesigns.DESIGNS,
+                selectedValue = design,
+                onSelected = { ThemeManager.setDesign(it) },
+            )
+            SettingsListItem(
                 title = stringResource(R.string.title_pref_ui_mode_night),
                 entries = uiModeNightEntries,
                 values = uiModeNightValues,
@@ -194,6 +217,61 @@ internal fun SettingsUiPage(viewModel: SettingsViewModel) {
                     uiModeNight = it
                     ThemeManager.setThemeMode(it)
                 }
+            )
+            SettingsListItem(
+                title = stringResource(R.string.connect_styles_title),
+                entries = listOf(
+                    stringResource(R.string.connect_style_slide),
+                    stringResource(R.string.connect_style_morph),
+                    stringResource(R.string.connect_style_button),
+                    stringResource(R.string.connect_style_rail),
+                    stringResource(R.string.connect_style_hold),
+                    stringResource(R.string.connect_style_tile),
+                ),
+                values = BentoPreferences.CONNECT_STYLES,
+                selectedValue = connectStyle,
+                onSelected = { BentoPreferences.saveConnectStyle(it) },
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.setup_amoled_title),
+                summary = stringResource(R.string.setup_amoled_sum),
+                checked = amoled,
+                enabled = darkTheme,
+                onCheckedChange = { ThemeManager.setAmoled(it) },
+            )
+        }
+        SettingsGroup(title = stringResource(R.string.setup_palette_title)) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 2.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                items(com.v2ray.ang.ui.bento.ZedBentoPalettes.IDS, key = { it }) { id ->
+                    com.v2ray.ang.ui.setup.PaletteSwatch(
+                        id = id,
+                        dark = darkTheme,
+                        seed = Color(0xFF7C5CFF),
+                        selected = palette == id,
+                    ) { ThemeManager.setPalette(id) }
+                }
+            }
+        }
+        SettingsGroup(title = stringResource(R.string.settings_setup_title), wrapInCard = true) {
+            SettingsMenuItem(
+                title = stringResource(R.string.settings_setup_replay),
+                subtitle = if (regionCode.isBlank()) stringResource(R.string.settings_setup_region_none)
+                else stringResource(R.string.settings_setup_region, com.v2ray.ang.handler.RegionNames.name(regionCode), regionCode),
+                onClick = {
+                    context.startActivity(android.content.Intent(context, com.v2ray.ang.ui.setup.SetupActivity::class.java))
+                },
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.settings_block_ads_title),
+                summary = stringResource(R.string.settings_block_ads_summary),
+                checked = blockAds,
+                onCheckedChange = { enabled ->
+                    blockAds = enabled
+                    com.v2ray.ang.handler.SetupRouting.setBlockAds(enabled)
+                },
             )
         }
     }
