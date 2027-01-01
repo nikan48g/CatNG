@@ -7,6 +7,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -35,6 +36,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -47,11 +50,19 @@ import com.v2ray.ang.R
 import com.v2ray.ang.dto.entities.RulesetItem
 import com.v2ray.ang.enums.RoutingType
 import com.v2ray.ang.helper.QRCodeScanContract
+import com.v2ray.ang.ui.bento.Bento
+import com.v2ray.ang.ui.bento.BentoCard
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoDock
+import com.v2ray.ang.ui.bento.BentoDockReservedHeight
+import com.v2ray.ang.ui.bento.BentoIconButton
+import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.BentoSectionTitle
+import com.v2ray.ang.ui.bento.BentoShapes
+import com.v2ray.ang.ui.bento.rememberBentoDockTabs
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
 import com.v2ray.ang.ui.mobile.compose.ReorderableListItem
 import com.v2ray.ang.ui.mobile.compose.SelectListDialog
 import com.v2ray.ang.ui.mobile.compose.SettingsListItem
@@ -134,6 +145,10 @@ fun RoutingSettingScreen(
     var showPresetDialog by remember { mutableStateOf(false) }
 
     val domainStrategies = stringArrayResource(R.array.routing_domain_strategy).toList()
+    val context = LocalContext.current
+    val c = Bento.colors
+    val dockTabs = rememberBentoDockTabs()
+    val dockReserved = BentoDockReservedHeight()
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
         // Lazy list indices include the preceding non-rule content, so resolve the stable rule keys.
@@ -141,6 +156,7 @@ fun RoutingSettingScreen(
         viewModel.move(from.key as? String ?: return@rememberReorderableLazyListState, to.key as? String ?: return@rememberReorderableLazyListState)
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
@@ -149,23 +165,27 @@ fun RoutingSettingScreen(
                 onBackClick = onBackClick,
                 isLoading = isLoading,
                 actions = {
-                    IconButton(onClick = onAddRule, enabled = !isLoading) {
-                        Icon(
-                            painterResource(R.drawable.ic_add_plain_24dp),
-                            contentDescription = stringResource(R.string.acc_add_rule)
-                        )
-                    }
+                    BentoIconButton(
+                        iconRes = R.drawable.ic_add_plain_24dp,
+                        label = stringResource(R.string.acc_add_rule),
+                        onClick = onAddRule,
+                        container = c.surface,
+                        content = c.ink,
+                        enabled = !isLoading,
+                    )
                     Box {
-                        IconButton(onClick = { showMenu = true }, enabled = !isLoading) {
-                            Icon(
-                                painterResource(R.drawable.ic_more_vert_24dp),
-                                contentDescription = stringResource(R.string.acc_more)
-                            )
-                        }
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_more_vert_24dp,
+                            label = stringResource(R.string.acc_more),
+                            onClick = { showMenu = true },
+                            container = c.surface,
+                            content = c.ink,
+                            enabled = !isLoading,
+                        )
                         DropdownMenu(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface
+                            containerColor = c.surface2
                         ) {
                             AppDropdownMenuItems(RoutingMenuAction.entries, { it.labelRes }, iconRes = { it.iconRes }) { action ->
                                 showMenu = false
@@ -188,7 +208,7 @@ fun RoutingSettingScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScrollbar(lazyListState),
-            contentPadding = NavigationBarsBottomPadding()
+            contentPadding = PaddingValues(bottom = dockReserved)
         ) {
             item(key = "domain_strategy") {
                 SettingsListItem(
@@ -200,10 +220,9 @@ fun RoutingSettingScreen(
                 )
             }
             item {
-                Text(
+                BentoSectionTitle(
                     text = stringResource(R.string.routing_settings_rule_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)
                 )
             }
 
@@ -226,10 +245,20 @@ fun RoutingSettingScreen(
                             }
                         )
                     }
-                    ItemDivider()
                 }
             }
         }
+    }
+        BentoDock(
+            tabs = dockTabs,
+            current = BentoDestination.Routing,
+            onSelect = { destination ->
+                if (destination != BentoDestination.Routing) {
+                    BentoNavigator.open(context, destination)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 
 
@@ -255,72 +284,84 @@ private fun RoutingRulesetItem(
     onEdit: () -> Unit,
     onEnabledChange: (Boolean) -> Unit
 ) {
-    Row(
+    val c = Bento.colors
+    BentoCard(
+        tone = c.surfaceTone,
+        shape = BentoShapes.small(),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = ruleset.remarks ?: "",
-                    style = MaterialTheme.typography.bodyLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (ruleset.locked == true) {
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Icon(
-                        painter = painterResource(R.drawable.ic_lock_24dp),
-                        contentDescription = stringResource(R.string.acc_locked),
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = ruleset.remarks ?: "",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = c.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (ruleset.locked == true) {
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            painter = painterResource(R.drawable.ic_lock_24dp),
+                            contentDescription = stringResource(R.string.acc_locked),
+                            modifier = Modifier.size(16.dp),
+                            tint = c.muted
+                        )
+                    }
+                }
+                val domainIpInfo = (ruleset.domain ?: ruleset.ip ?: ruleset.process ?: ruleset.port)?.toString() ?: ""
+                if (domainIpInfo.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = domainIpInfo,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = c.muted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (!ruleset.outboundTag.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = ruleset.outboundTag,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colorConfigType
                     )
                 }
             }
-            val domainIpInfo = (ruleset.domain ?: ruleset.ip ?: ruleset.process ?: ruleset.port)?.toString() ?: ""
-            if (domainIpInfo.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = domainIpInfo,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            if (!ruleset.outboundTag.isNullOrEmpty()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = ruleset.outboundTag,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colorConfigType
-                )
-            }
-        }
 
-        Column(
-            horizontalAlignment = Alignment.End,
-            modifier = Modifier.padding(start = 8.dp)
-        ) {
-            IconButton(onClick = onEdit, enabled = enabled) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_edit_24dp),
-                    contentDescription = stringResource(R.string.acc_edit)
+            Column(
+                horizontalAlignment = Alignment.End,
+                modifier = Modifier.padding(start = 8.dp)
+            ) {
+                BentoIconButton(
+                    iconRes = R.drawable.ic_edit_24dp,
+                    label = stringResource(R.string.acc_edit),
+                    onClick = onEdit,
+                    container = Color.Transparent,
+                    content = c.muted,
+                    size = 38.dp,
+                    enabled = enabled,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Switch(
+                    checked = ruleset.enabled ?: false,
+                    onCheckedChange = onEnabledChange,
+                    enabled = enabled,
+                    modifier = Modifier.scale(0.7f),
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
+                        checkedTrackColor = MaterialTheme.colorScheme.secondary
+                    )
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
-            Switch(
-                checked = ruleset.enabled ?: false,
-                onCheckedChange = onEnabledChange,
-                enabled = enabled,
-                modifier = Modifier.scale(0.7f),
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                    checkedTrackColor = MaterialTheme.colorScheme.secondary
-                )
-            )
         }
     }
 }

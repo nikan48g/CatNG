@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -35,20 +36,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v2ray.ang.R
 import com.v2ray.ang.dto.AppInfo
+import com.v2ray.ang.ui.bento.Bento
+import com.v2ray.ang.ui.bento.BentoCard
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoDock
+import com.v2ray.ang.ui.bento.BentoDockReservedHeight
+import com.v2ray.ang.ui.bento.BentoIconButton
+import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.BentoShapes
+import com.v2ray.ang.ui.bento.rememberBentoDockTabs
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
-import com.v2ray.ang.ui.mobile.compose.AppDivider
 import com.v2ray.ang.ui.mobile.compose.AppDropdownMenuItems
 import com.v2ray.ang.ui.mobile.compose.AppListItem
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.ConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
 import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
 import com.v2ray.ang.vm.PerAppProxyViewModel
 
@@ -123,7 +132,12 @@ fun PerAppProxyScreen(
     var showInfoDialog by rememberSaveable { mutableStateOf(false) }
     val onInfoClick = { showInfoDialog = true }
     val listState = rememberLazyListState()
+    val context = LocalContext.current
+    val c = Bento.colors
+    val dockTabs = rememberBentoDockTabs()
+    val dockReserved = BentoDockReservedHeight()
 
+    Box(modifier = Modifier.fillMaxSize()) {
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
@@ -143,24 +157,26 @@ fun PerAppProxyScreen(
                 searchPlaceholder = stringResource(R.string.menu_item_search),
                 actions = {
                     if (!showSearch) {
-                        IconButton(onClick = { showSearch = true }) {
-                            Icon(
-                                painterResource(R.drawable.ic_search_24dp),
-                                contentDescription = stringResource(R.string.acc_search)
-                            )
-                        }
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_search_24dp,
+                            label = stringResource(R.string.acc_search),
+                            onClick = { showSearch = true },
+                            container = c.surface,
+                            content = c.ink,
+                        )
                     }
                     Box {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(
-                                painterResource(R.drawable.ic_more_vert_24dp),
-                                contentDescription = stringResource(R.string.acc_more)
-                            )
-                        }
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_more_vert_24dp,
+                            label = stringResource(R.string.acc_more),
+                            onClick = { showMenu = true },
+                            container = c.surface,
+                            content = c.ink,
+                        )
                         DropdownMenu(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface
+                            containerColor = c.surface2
                         ) {
                             AppDropdownMenuItems(PerAppMenuAction.entries, { it.labelRes }, iconRes = { it.iconRes }) { action ->
                                 showMenu = false
@@ -182,15 +198,18 @@ fun PerAppProxyScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .padding(bottom = dockReserved)
         ) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.surface
+            BentoCard(
+                tone = c.surfaceTone,
+                shape = BentoShapes.block(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
@@ -201,7 +220,7 @@ fun PerAppProxyScreen(
                         Text(
                             text = stringResource(R.string.per_app_proxy_settings_enable),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = c.ink
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Switch(
@@ -222,7 +241,7 @@ fun PerAppProxyScreen(
                         Text(
                             text = stringResource(R.string.switch_bypass_apps_mode),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = c.ink
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Switch(
@@ -235,37 +254,56 @@ fun PerAppProxyScreen(
                             )
                         )
                     }
-                    IconButton(onClick = onInfoClick) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_about_24dp),
-                            contentDescription = stringResource(R.string.acc_per_app_proxy_information),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    BentoIconButton(
+                        iconRes = R.drawable.ic_about_24dp,
+                        label = stringResource(R.string.acc_per_app_proxy_information),
+                        onClick = onInfoClick,
+                        container = Color.Transparent,
+                        content = c.muted,
+                        size = 38.dp,
+                    )
                 }
             }
-            AppDivider()
 
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScrollbar(listState),
-                contentPadding = NavigationBarsBottomPadding()
+                contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp)
             ) {
                 items(items = apps, key = { it.packageName }) { app ->
                     val checked = blacklist.contains(app.packageName)
-                    AppListItem(
-                        appName = app.appName,
-                        packageName = app.packageName,
-                        icon = null,
-                        checked = checked,
-                        onCheckedChange = { onToggleApp(app.packageName) }
-                    )
-                    ItemDivider()
+                    BentoCard(
+                        tone = c.surfaceTone,
+                        shape = BentoShapes.small(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(0.dp),
+                    ) {
+                        AppListItem(
+                            appName = app.appName,
+                            packageName = app.packageName,
+                            icon = null,
+                            checked = checked,
+                            onCheckedChange = { onToggleApp(app.packageName) }
+                        )
+                    }
                 }
             }
         }
+    }
+        BentoDock(
+            tabs = dockTabs,
+            current = BentoDestination.PerApp,
+            onSelect = { destination ->
+                if (destination != BentoDestination.PerApp) {
+                    BentoNavigator.open(context, destination)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 
     if (showInfoDialog) {

@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -37,6 +38,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,11 +50,18 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.v2ray.ang.R
 import com.v2ray.ang.extension.toTrafficString
 import com.v2ray.ang.extension.toastError
+import com.v2ray.ang.ui.bento.Bento
+import com.v2ray.ang.ui.bento.BentoCard
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoDock
+import com.v2ray.ang.ui.bento.BentoDockReservedHeight
+import com.v2ray.ang.ui.bento.BentoIconButton
+import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.BentoShapes
+import com.v2ray.ang.ui.bento.rememberBentoDockTabs
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.ReorderableListItem
 import com.v2ray.ang.ui.mobile.compose.SelectListDialog
@@ -152,6 +162,10 @@ fun SubSettingScreen(
 
     var shareTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     val qrCodeBitmap by viewModel.qrCode.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val c = Bento.colors
+    val dockTabs = rememberBentoDockTabs()
+    val dockReserved = BentoDockReservedHeight()
 
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
@@ -159,6 +173,7 @@ fun SubSettingScreen(
         viewModel.moveById(from.key as? String ?: return@rememberReorderableLazyListState, to.key as? String ?: return@rememberReorderableLazyListState)
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
@@ -167,20 +182,25 @@ fun SubSettingScreen(
                 onBackClick = onBackClick,
                 isLoading = isLoading,
                 actions = {
-                    IconButton(onClick = onAddClick) {
-                        Icon(painterResource(R.drawable.ic_add_plain_24dp), contentDescription = stringResource(R.string.acc_add_subscription))
-                    }
+                    BentoIconButton(
+                        iconRes = R.drawable.ic_add_plain_24dp,
+                        label = stringResource(R.string.acc_add_subscription),
+                        onClick = onAddClick,
+                        container = c.surface,
+                        content = c.ink,
+                    )
                     Box {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(
-                                painterResource(R.drawable.ic_more_vert_24dp),
-                                contentDescription = stringResource(R.string.acc_more)
-                            )
-                        }
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_more_vert_24dp,
+                            label = stringResource(R.string.acc_more),
+                            onClick = { showMenu = true },
+                            container = c.surface,
+                            content = c.ink,
+                        )
                         DropdownMenu(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface
+                            containerColor = c.surface2
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.title_sub_update)) },
@@ -208,7 +228,7 @@ fun SubSettingScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScrollbar(lazyListState),
-            contentPadding = NavigationBarsBottomPadding()
+            contentPadding = PaddingValues(bottom = dockReserved)
         ) {
             itemsIndexed(
                 items = subscriptions,
@@ -219,21 +239,23 @@ fun SubSettingScreen(
                         scope = this,
                         isDragging = isDragging
                     ) {
-                        Column(
+                        BentoCard(
+                            tone = c.surfaceTone,
+                            shape = BentoShapes.small(),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 8.dp)
+                                .padding(horizontal = 16.dp, vertical = 4.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = subCache.subscription.remarks,
                                         style = MaterialTheme.typography.bodyLarge,
+                                        color = c.ink,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -242,7 +264,7 @@ fun SubSettingScreen(
                                         Text(
                                             text = subCache.subscription.url,
                                             style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            color = c.muted,
                                             maxLines = 2,
                                             overflow = TextOverflow.Ellipsis
                                         )
@@ -255,36 +277,44 @@ fun SubSettingScreen(
                                 ) {
                                     Row {
                                         if (subCache.subscription.url.isNotEmpty()) {
-                                            IconButton(onClick = { onSubUpdate(subCache.guid) }) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.ic_refresh_24dp),
-                                                    contentDescription = stringResource(R.string.title_sub_update)
-                                                )
-                                            }
-                                            IconButton(onClick = {
-                                                shareTarget = Pair(subCache.guid, subCache.subscription.url)
-                                            }) {
-                                                Icon(
-                                                    painter = painterResource(R.drawable.ic_share_24dp),
-                                                    contentDescription = stringResource(R.string.acc_share_subscription)
-                                                )
-                                            }
-                                        }
-                                        IconButton(onClick = { onEditSub(subCache.guid) }) {
-                                            Icon(
-                                                painter = painterResource(R.drawable.ic_edit_24dp),
-                                                contentDescription = stringResource(R.string.acc_edit)
+                                            BentoIconButton(
+                                                iconRes = R.drawable.ic_refresh_24dp,
+                                                label = stringResource(R.string.title_sub_update),
+                                                onClick = { onSubUpdate(subCache.guid) },
+                                                container = Color.Transparent,
+                                                content = c.muted,
+                                                size = 36.dp,
+                                            )
+                                            BentoIconButton(
+                                                iconRes = R.drawable.ic_share_24dp,
+                                                label = stringResource(R.string.acc_share_subscription),
+                                                onClick = {
+                                                    shareTarget = Pair(subCache.guid, subCache.subscription.url)
+                                                },
+                                                container = Color.Transparent,
+                                                content = c.muted,
+                                                size = 36.dp,
                                             )
                                         }
-                                        IconButton(onClick = {
-                                            if (confirmRemove) removeTarget = SubscriptionDeleteTarget(subCache.guid, subCache.subscription.remarks)
-                                            else onRemoveSub(subCache.guid)
-                                        }) {
-                                            Icon(
-                                                painter = painterResource(R.drawable.ic_delete_24dp),
-                                                contentDescription = stringResource(R.string.acc_delete)
-                                            )
-                                        }
+                                        BentoIconButton(
+                                            iconRes = R.drawable.ic_edit_24dp,
+                                            label = stringResource(R.string.acc_edit),
+                                            onClick = { onEditSub(subCache.guid) },
+                                            container = Color.Transparent,
+                                            content = c.muted,
+                                            size = 36.dp,
+                                        )
+                                        BentoIconButton(
+                                            iconRes = R.drawable.ic_delete_24dp,
+                                            label = stringResource(R.string.acc_delete),
+                                            onClick = {
+                                                if (confirmRemove) removeTarget = SubscriptionDeleteTarget(subCache.guid, subCache.subscription.remarks)
+                                                else onRemoveSub(subCache.guid)
+                                            },
+                                            container = Color.Transparent,
+                                            content = c.muted,
+                                            size = 36.dp,
+                                        )
                                     }
                                     if (subCache.subscription.url.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(4.dp))
@@ -303,9 +333,7 @@ fun SubSettingScreen(
 
                             Spacer(modifier = Modifier.height(6.dp))
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -319,7 +347,7 @@ fun SubSettingScreen(
                                     Text(
                                         text = stringResource(R.string.sub_info_traffic, usageInfo.used.toTrafficString(), totalText),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = c.muted,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false)
@@ -331,16 +359,26 @@ fun SubSettingScreen(
                                 Text(
                                     text = Utils.formatTimestamp(subCache.subscription.lastUpdated),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = c.muted,
                                     maxLines = 1
                                 )
                             }
                         }
                     }
-                    ItemDivider()
                 }
             }
         }
+    }
+        BentoDock(
+            tabs = dockTabs,
+            current = BentoDestination.Subscriptions,
+            onSelect = { destination ->
+                if (destination != BentoDestination.Subscriptions) {
+                    BentoNavigator.open(context, destination)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 
     if (shareTarget != null) {
