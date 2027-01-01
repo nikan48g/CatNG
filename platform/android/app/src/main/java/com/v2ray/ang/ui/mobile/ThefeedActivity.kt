@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -65,10 +66,21 @@ import com.v2ray.ang.core.thefeed.ThefeedProfile
 import com.v2ray.ang.core.thefeed.ThefeedUri
 import com.v2ray.ang.extension.toastError
 import com.v2ray.ang.helper.QRCodeScanContract
+import com.v2ray.ang.ui.bento.Bento
+import com.v2ray.ang.ui.bento.BentoBadge
+import com.v2ray.ang.ui.bento.BentoCard
+import com.v2ray.ang.ui.bento.BentoDestination
+import com.v2ray.ang.ui.bento.BentoDock
+import com.v2ray.ang.ui.bento.BentoDockReservedHeight
+import com.v2ray.ang.ui.bento.BentoIconButton
+import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.BentoPill
+import com.v2ray.ang.ui.bento.BentoSectionTitle
+import com.v2ray.ang.ui.bento.BentoShapes
+import com.v2ray.ang.ui.bento.BentoTone
+import com.v2ray.ang.ui.bento.rememberBentoDockTabs
 import com.v2ray.ang.ui.mobile.compose.AppTopBar
 import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
-import com.v2ray.ang.ui.mobile.compose.ItemDivider
-import com.v2ray.ang.ui.mobile.compose.NavigationBarsBottomPadding
 import com.v2ray.ang.ui.mobile.compose.QRCodeDialog
 import com.v2ray.ang.ui.mobile.compose.SelectListDialog
 import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
@@ -130,150 +142,168 @@ private fun ThefeedScreen(
     var shareTargetId by rememberSaveable { mutableStateOf<String?>(null) }
     var deleteTargetId by rememberSaveable { mutableStateOf<String?>(null) }
 
+    val c = Bento.colors
+    val dockTabs = rememberBentoDockTabs()
+    val dockReserved = BentoDockReservedHeight()
     val list = profiles
     val items = list?.items.orEmpty()
     val editorProfile = if (editorTarget == NEW_PROFILE_ID) null else items.firstOrNull { it.id == editorTarget }
     val showEditor = editorTarget.isNotEmpty() && (editorTarget == NEW_PROFILE_ID || editorProfile != null)
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            AppTopBar(
-                title = stringResource(R.string.title_thefeed),
-                onBackClick = onBackClick,
-                isLoading = loading || busy,
-                actions = {
-                    IconButton(onClick = { editorTarget = NEW_PROFILE_ID }) {
-                        Icon(
-                            painterResource(R.drawable.ic_add_plain_24dp),
-                            contentDescription = stringResource(R.string.thefeed_add_profile)
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            contentWindowInsets = WindowInsets(0),
+            topBar = {
+                AppTopBar(
+                    title = stringResource(R.string.title_thefeed),
+                    onBackClick = onBackClick,
+                    isLoading = loading || busy,
+                    actions = {
+                        BentoIconButton(
+                            iconRes = R.drawable.ic_add_plain_24dp,
+                            label = stringResource(R.string.thefeed_add_profile),
+                            onClick = { editorTarget = NEW_PROFILE_ID },
+                            container = c.surface,
+                            content = c.ink,
                         )
-                    }
-                    Box {
-                        IconButton(onClick = { showMenu = true }) {
-                            Icon(
-                                painterResource(R.drawable.ic_more_vert_24dp),
-                                contentDescription = stringResource(R.string.acc_more)
+                        Box {
+                            BentoIconButton(
+                                iconRes = R.drawable.ic_more_vert_24dp,
+                                label = stringResource(R.string.acc_more),
+                                onClick = { showMenu = true },
+                                container = c.surface,
+                                content = c.ink,
                             )
-                        }
-                        DropdownMenu(
-                            expanded = showMenu,
-                            onDismissRequest = { showMenu = false },
-                            containerColor = MaterialTheme.colorScheme.surface
-                        ) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.thefeed_import_clipboard)) },
-                                onClick = {
-                                    showMenu = false
-                                    val text = Utils.getClipboard(context)
-                                    if (text.isBlank()) {
-                                        context.toastError(R.string.thefeed_clipboard_empty)
-                                    } else {
-                                        viewModel.importFromText(text)
+                            DropdownMenu(
+                                expanded = showMenu,
+                                onDismissRequest = { showMenu = false },
+                                containerColor = c.surface2,
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.thefeed_import_clipboard)) },
+                                    onClick = {
+                                        showMenu = false
+                                        val text = Utils.getClipboard(context)
+                                        if (text.isBlank()) {
+                                            context.toastError(R.string.thefeed_clipboard_empty)
+                                        } else {
+                                            viewModel.importFromText(text)
+                                        }
                                     }
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.thefeed_import_qr)) },
-                                onClick = {
-                                    showMenu = false
-                                    onScanQr()
-                                }
-                            )
-                        }
-                    }
-                }
-            )
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            when {
-                list == null && loading -> {
-                    Column(
-                        modifier = Modifier.align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            text = stringResource(R.string.thefeed_starting),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-
-                list == null -> {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(horizontal = 28.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = stringResource(R.string.thefeed_start_failed),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        if (!loadError.isNullOrBlank()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = loadError.orEmpty(),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                        Spacer(Modifier.height(16.dp))
-                        Button(onClick = viewModel::reload) {
-                            Text(stringResource(R.string.thefeed_retry))
-                        }
-                    }
-                }
-
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = NavigationBarsBottomPadding()
-                    ) {
-                        item(key = "open") {
-                            OpenFeedCard(onClick = onOpenFeed)
-                        }
-                        if (items.isEmpty()) {
-                            item(key = "empty") { EmptyThefeedState() }
-                        } else {
-                            item(key = "label") {
-                                Text(
-                                    text = stringResource(R.string.thefeed_profiles_title),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 4.dp)
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.thefeed_import_qr)) },
+                                    onClick = {
+                                        showMenu = false
+                                        onScanQr()
+                                    }
                                 )
                             }
-                            itemsIndexed(items = items, key = { _, profile -> profile.id }) { index, profile ->
-                                if (index > 0) ItemDivider()
-                                ThefeedProfileRow(
-                                    profile = profile,
-                                    active = profile.id == list.activeId,
-                                    enabled = !busy,
-                                    onActivate = { viewModel.activateProfile(profile.id) },
-                                    onEdit = { editorTarget = profile.id },
-                                    onShare = { shareTargetId = profile.id },
-                                    onDelete = { deleteTargetId = profile.id },
+                        }
+                    }
+                )
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(bottom = dockReserved)
+            ) {
+                when {
+                    list == null && loading -> {
+                        Column(
+                            modifier = Modifier.align(Alignment.Center),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            CircularProgressIndicator(color = c.lime)
+                            Spacer(Modifier.height(12.dp))
+                            Text(
+                                text = stringResource(R.string.thefeed_starting),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = c.muted
+                            )
+                        }
+                    }
+
+                    list == null -> {
+                        Column(
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(horizontal = 28.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(R.string.thefeed_start_failed),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = c.ink
+                            )
+                            if (!loadError.isNullOrBlank()) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = loadError.orEmpty(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = c.muted,
+                                    textAlign = TextAlign.Center
                                 )
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            Button(onClick = viewModel::reload) {
+                                Text(stringResource(R.string.thefeed_retry))
+                            }
+                        }
+                    }
+
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(
+                                start = 12.dp,
+                                end = 12.dp,
+                                top = 4.dp,
+                                bottom = 12.dp,
+                            )
+                        ) {
+                            item(key = "open") {
+                                OpenFeedCard(onClick = onOpenFeed)
+                            }
+                            if (items.isEmpty()) {
+                                item(key = "empty") { EmptyThefeedState() }
+                            } else {
+                                item(key = "label") {
+                                    BentoSectionTitle(
+                                        text = stringResource(R.string.thefeed_profiles_title),
+                                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                                    )
+                                }
+                                itemsIndexed(items = items, key = { _, profile -> profile.id }) { _, profile ->
+                                    ThefeedProfileRow(
+                                        profile = profile,
+                                        active = profile.id == list.activeId,
+                                        enabled = !busy,
+                                        onActivate = { viewModel.activateProfile(profile.id) },
+                                        onEdit = { editorTarget = profile.id },
+                                        onShare = { shareTargetId = profile.id },
+                                        onDelete = { deleteTargetId = profile.id },
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
+        BentoDock(
+            tabs = dockTabs,
+            current = BentoDestination.Thefeed,
+            onSelect = { destination ->
+                if (destination != BentoDestination.Thefeed) {
+                    BentoNavigator.open(context, destination)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
-
     if (showEditor) {
         ThefeedProfileDialog(
             existing = editorProfile,
@@ -351,96 +381,93 @@ private fun ThefeedScreen(
 
 @Composable
 private fun OpenFeedCard(onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(22.dp)
-    Row(
+    val c = Bento.colors
+    BentoCard(
+        tone = c.homeTone,
+        shape = BentoShapes.card(),
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .clip(shape)
-            .background(colors.surfaceContainerLow)
-            .border(1.dp, colors.outlineVariant.copy(alpha = 0.7f), shape)
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(vertical = 4.dp),
+        contentPadding = PaddingValues(16.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(46.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(colors.primaryContainer),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_thefeed_24dp),
-                contentDescription = null,
-                tint = colors.primary,
-                modifier = Modifier.size(24.dp)
+            BentoBadge(
+                iconRes = R.drawable.ic_thefeed_24dp,
+                container = c.stage,
+                content = c.goodOnStage,
+                size = 46.dp,
+                shape = RoundedCornerShape(15.dp),
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.thefeed_open_feed),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = c.ink
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = stringResource(R.string.thefeed_open_feed_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.muted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            BentoBadge(
+                iconRes = R.drawable.ic_play_24dp,
+                container = c.lime,
+                content = c.onLime,
+                size = 38.dp,
+                shape = RoundedCornerShape(19.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.thefeed_open_feed),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.onSurface
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(
-                text = stringResource(R.string.thefeed_open_feed_summary),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        Icon(
-            painter = painterResource(R.drawable.ic_play_24dp),
-            contentDescription = null,
-            tint = colors.primary,
-            modifier = Modifier.size(22.dp)
-        )
     }
 }
 
 @Composable
 private fun EmptyThefeedState() {
-    val colors = MaterialTheme.colorScheme
-    Column(
+    val c = Bento.colors
+    BentoCard(
+        tone = c.surfaceTone,
+        shape = BentoShapes.card(),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 28.dp, vertical = 36.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(vertical = 4.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 28.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(colors.surfaceContainerLow),
-            contentAlignment = Alignment.Center
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_thefeed_24dp),
-                contentDescription = null,
-                tint = colors.onSurfaceVariant,
-                modifier = Modifier.size(30.dp)
+            BentoBadge(
+                iconRes = R.drawable.ic_thefeed_24dp,
+                container = c.surface2,
+                content = c.muted,
+                size = 64.dp,
+                shape = RoundedCornerShape(22.dp),
+            )
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = stringResource(R.string.thefeed_no_profiles),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = c.ink
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.thefeed_no_profiles_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = c.muted,
+                textAlign = TextAlign.Center
             )
         }
-        Spacer(Modifier.height(14.dp))
-        Text(
-            text = stringResource(R.string.thefeed_no_profiles),
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.onSurface
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.thefeed_no_profiles_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
     }
 }
 
@@ -454,26 +481,29 @@ private fun ThefeedProfileRow(
     onShare: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
-    Column(
+    val c = Bento.colors
+    BentoCard(
+        tone = if (active) BentoTone(c.selected, c.ink) else c.surfaceTone,
+        shape = BentoShapes.small(),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onActivate)
-            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 4.dp)
+            .padding(vertical = 4.dp),
+        onClick = if (enabled) onActivate else null,
+        contentPadding = PaddingValues(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
                     .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(if (active) colors.primaryContainer else colors.surfaceContainerHigh),
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (active) c.stage else c.surface2),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = profile.displayName.trim().take(1).ifEmpty { "?" }.uppercase(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (active) colors.primary else colors.onSurfaceVariant
+                    color = if (active) c.goodOnStage else c.muted
                 )
             }
             Spacer(Modifier.width(12.dp))
@@ -483,33 +513,25 @@ private fun ThefeedProfileRow(
                         text = profile.displayName,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Medium,
-                        color = colors.onSurface,
+                        color = c.ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     if (active) {
                         Spacer(Modifier.width(8.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(colors.primaryContainer)
-                                .padding(horizontal = 7.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.thefeed_active),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Medium,
-                                color = colors.primary
-                            )
-                        }
+                        BentoPill(
+                            text = stringResource(R.string.thefeed_active),
+                            container = c.lime,
+                            content = c.onLime,
+                        )
                     }
                 }
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = profile.config.domain,
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
+                    color = c.muted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -518,7 +540,7 @@ private fun ThefeedProfileRow(
                     Text(
                         text = stringResource(R.string.thefeed_invalid_server_key_short),
                         style = MaterialTheme.typography.bodySmall,
-                        color = colors.error,
+                        color = c.bad,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -544,18 +566,15 @@ private fun ThefeedRowAction(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
-    IconButton(
+    BentoIconButton(
+        iconRes = iconRes,
+        label = stringResource(labelRes),
         onClick = onClick,
+        container = Color.Transparent,
+        content = Bento.colors.muted,
+        size = 38.dp,
         enabled = enabled,
-        modifier = Modifier.size(38.dp)
-    ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = stringResource(labelRes),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(20.dp)
-        )
-    }
+    )
 }
 
 @Composable
