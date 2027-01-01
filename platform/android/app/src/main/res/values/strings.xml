@@ -1195,4 +1195,11 @@
     <string name="uac_option_scan_turbo">Turbo</string>
     <string name="uac_option_scan_balanced">Balanced</string>
     <string name="uac_option_scan_thorough">Thorough</string>
+    <string name="title_home">Home</string>
+    <string name="title_configs">Configs</string>
+    <string name="bento_slide_connect">Slide to connect</string>
+    <string name="bento_slide_disconnect">Slide to disconnect</string>
+    <string name="bento_slide_connecting">Connecting — tap to cancel</string>
+    <string name="bento_slide_retry">Slide to retry</string>
+    <string name="bento_tap_connect">Tap to connect</string>
 </resources>

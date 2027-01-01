@@ -1185,4 +1185,11 @@
     <string name="uac_option_scan_turbo">سریع</string>
     <string name="uac_option_scan_balanced">متعادل</string>
     <string name="uac_option_scan_thorough">کامل</string>
+    <string name="title_home">خانه</string>
+    <string name="title_configs">کانفیگ‌ها</string>
+    <string name="bento_slide_connect">برای اتصال بکشید</string>
+    <string name="bento_slide_disconnect">برای قطع بکشید</string>
+    <string name="bento_slide_connecting">در حال اتصال — برای لغو بزنید</string>
+    <string name="bento_slide_retry">برای تلاش دوباره بکشید</string>
+    <string name="bento_tap_connect">برای اتصال بزنید</string>
 </resources>
