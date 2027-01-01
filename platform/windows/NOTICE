@@ -1,0 +1,321 @@
+CatNG for Windows - third-party notices
+=======================================
+CatNG for Windows is derived from ZedSecure, Copyright (C) 2026 CluvexStudio, licensed under
+AGPL-3.0. See COPYRIGHT and the `third-party/` folder for the notices of the CatNG additions:
+Aether (AGPL-3.0), UAC SNI Spoofer engines (AGPL-3.0 with additional terms), Thefeed (MIT) and
+MasterDnsVPN, StormDNS, CottenDns and Soar (MIT / Apache-2.0).
+
+ZedSecure - third-party notices (base)
+======================================
+
+Country flag SVGs
+-----------------
+Source: flag-icons — https://github.com/lipis/flag-icons
+License: MIT
+
+The flag assets in `app/src/main/assets/flags/` are taken from the flag-icons
+project (4x3 set). They are used unmodified.
+
+    MIT License
+
+    Copyright (c) 2013 Panayiotis Lipiridis
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+
+Xray-core
+---------
+Source: https://github.com/XTLS/Xray-core
+License: MPL-2.0
+
+hev-socks5-tunnel
+-----------------
+Source: https://github.com/heiher/hev-socks5-tunnel
+License: MIT
+The Android library is built from 2.18.0 with patches/hev-flow-guard.patch from
+https://github.com/CluvexStudio/ZedSecure-Cores, which asks the app before it opens a connection.
+
+zeptun
+------
+Source: https://github.com/Noisemux/zeptun
+License: MIT (Copyright (c) 2026 Noisemux)
+
+The TUN engine on Android and on the Windows and macOS desktop builds, taken unmodified from the
+project's own release.
+
+Wintun
+------
+Source: https://www.wintun.net
+License: Wintun Prebuilt Binaries License (WireGuard LLC)
+
+`wintun.dll` ships unmodified next to `zeptun.exe` in the Windows build, which uses it only through
+the API in `wintun.h`. The license text ships beside it as `wintun-LICENSE.txt`.
+
+Java Native Access (JNA)
+------------------------
+Source: https://github.com/java-native-access/jna
+License: Apache-2.0 (dual-licensed with LGPL-2.1; ZedSecure uses it under Apache-2.0)
+
+The desktop build uses it on Windows to ask for administrator rights and to stop its engines
+cleanly, without PowerShell.
+
+SNI-Spoofing-Go
+---------------
+Source: https://github.com/aleskxyz/SNI-Spoofing-Go
+Commit: f60734498c5dcdfd85705f4a682af5871d01895c (built unmodified)
+License: GPL-3.0
+
+Shipped as `libsnispoof.so` in `app/src/main/jniLibs/<abi>/`: a standalone executable the app runs
+as a separate root process (`su -c`) and talks to only over a local TCP port and its command line.
+It is not linked into the app. Built with
+`GOOS=android CGO_ENABLED=1 go build -trimpath -buildmode=pie -ldflags="-s -w"` against the NDK
+clang for each ABI, with 16 KB page alignment. The corresponding source is the commit above; the
+full license text is in that repository's LICENSE file.
+
+Hidden space sim
+----------------
+The easter egg in `ui/easteregg/` is an original implementation, written for this app, of the
+game design of "Landroid" — the space exploration sim that has shipped as the Android platform
+easter egg since Android 14 (`frameworks/base/packages/EasterEgg`, Apache-2.0). The flight-stick
+control scheme, the Newtonian drift with a suspended-gravity launch window, the attitude-based
+landing criterion, the autopilot's chase/approach/land strategies and the phosphor-console
+telemetry are all taken from its design. No AOSP source is reproduced here.
+
+sing-box
+--------
+Source: https://github.com/SagerNet/sing-box
+License: GPL-3.0-or-later
+
+sing-openvpn
+------------
+Source: https://github.com/SagerNet/sing-openvpn
+License: GPL-3.0-or-later
+Our patched fork: https://github.com/CluvexStudio/sing-openvpn (branch `zedsecure`)
+
+AndroidLibXrayLite
+------------------
+Source: https://github.com/2dust/AndroidLibXrayLite
+License: LGPL-3.0
+Our patched fork: https://github.com/CluvexStudio/AndroidLibXrayLite (branch `zedsecure`)
+It also carries `zeddns`, the DNS-tunnel client written for this app.
+
+Xray-core patches
+-----------------
+Our patched fork: https://github.com/CluvexStudio/Xray-core (branch `zedsecure`)
+
+Extra protocols in the core
+---------------------------
+These run as sing-box outbounds inside our Xray-core fork (`proxy/singbox/extra`).
+
+mieru client library: https://github.com/enfein/mieru (GPL-3.0)
+Sudoku and TrustTunnel clients, ported from sing-box-extended: https://github.com/shtorm-7/sing-box-extended (GPL-3.0-or-later)
+ShadowQUIC client, ported from mihomo: https://github.com/MetaCubeX/mihomo (GPL-3.0)
+JLS for ShadowQUIC: https://github.com/metacubex/jls-quic-go (MIT) and https://github.com/metacubex/jls-tls (BSD-3-Clause)
+Juicity client, ported from dae's outbound library: https://github.com/daeuniverse/outbound (AGPL-3.0)
+gobwas/ws: https://github.com/gobwas/ws (MIT)
+
+Psiphon
+-------
+Source: https://github.com/Psiphon-Labs/psiphon-tunnel-core
+License: GPL-3.0
+
+Tor, obfs4proxy, Snowflake
+--------------------------
+Source: https://gitlab.torproject.org/tpo/core/tor and the anti-censorship projects
+License: BSD-3-Clause
+The Android tor is built from the 0.4.9.18 release with the fake SNI changes from
+Gedsh's tor branch for InviZible Pro (https://gitlab.torproject.org/Gedsh/tor, prod-0.4.9),
+kept as patches/tor-fake-sni.patch in https://github.com/CluvexStudio/ZedSecure-Cores.
+The desktop builds take tor from the official Tor Expert Bundle, except Linux ARM64, where
+tor 0.4.9.18 is built unmodified from source. lyrebird, Snowflake and Conjure are built from
+their sources on every platform, with newer library releases than their go.mod files ask for;
+the tor workflow in ZedSecure-Cores lists them.
+
+OpenSSL, libevent, zlib
+-----------------------
+OpenSSL (Apache-2.0, https://github.com/openssl/openssl) and libevent (BSD-3-Clause,
+https://github.com/libevent/libevent) are linked into the Android tor and the Linux ARM64 tor;
+zlib (zlib License, https://github.com/madler/zlib) into the Linux ARM64 tor.
+
+dnstt
+-----
+Source: https://www.bamsoftware.com/software/dnstt/ — David Fifield
+License: public domain (CC0 1.0)
+The DNS tunnel speaks the dnstt wire format; the engine below is a fork of it.
+
+VayDNS
+------
+Source: https://github.com/anonvector/vaydns (module path github.com/net2share/vaydns)
+License: CC0 1.0 Universal
+A public-domain fork of dnstt. It is the engine behind both DNS-tunnel modes in
+this app, driven by our own `zeddns` package.
+
+SlipNet
+-------
+Source: https://github.com/anonvector/SlipNet — anonvector
+
+Versions before 3.0.9 included SlipNet's dnstt fork (AGPL-3.0), noizdns, and
+vaydns-mobile in the core, including SlipNet's TCP transport. Since 3.0.9, the
+core uses zeddns, which has the same features with its own code. These features
+come from SlipNet: DNS over plain TCP, the fan-out and round-robin resolver
+modes with spread count, the DNS pool, the global resolver override and
+prevent-DNS-fallback settings, and the design and text of the DNS and SSH settings.
+
+MasterDNS
+---------
+Source: https://github.com/masterking32/MasterDnsVPN — Amin Mahmoudi
+License: MIT
+
+AmneziaWG
+---------
+Source: https://github.com/amnezia-vpn/amneziawg-go (a fork of WireGuard-go)
+License: MIT
+
+OpenConnect
+-----------
+Source: https://gitlab.com/openconnect/openconnect
+License: LGPL-2.1
+`app/src/main/jniLibs/<abi>/libopenconnect.so` is built from upstream commit
+70d1e79d1e55849dfc71dcc199b1edb535b547e4 with `patches/openconnect-android.patch` from
+https://github.com/CluvexStudio/ZedSecure-Cores applied (it binds the SSO webview callback in jni.c and
+gives lz4 an install prefix in android/Makefile). The `openconnect` workflow in that repository builds it.
+The Windows desktop build ships `openconnect.exe` built unmodified from the official 9.21 release with
+MinGW, the GnuTLS, nettle, gmp, libxml2 and zlib DLLs it loads (each under its own licence, LGPL or more permissive), the
+Wintun driver DLL (Wintun Prebuilt Binaries License) and `vpnc-script-win.js` from
+https://gitlab.com/openconnect/vpnc-scripts (GPL-2.0-or-later), all unmodified and run as a
+separate process.
+
+KCP, smux, uTLS
+---------------
+Sources: github.com/xtaci/kcp-go, github.com/xtaci/smux,
+         github.com/refraction-networking/utls
+Licenses: MIT, MIT, BSD-3-Clause
+
+JSch, Bouncy Castle, ZXing, SnakeYAML Engine
+--------------------------------------------
+Licenses: BSD-3-Clause, MIT, Apache-2.0, Apache-2.0
+
+Compose Native Tray
+-------------------
+Source: https://github.com/kdroidFilter/ComposeNativeTray
+License: MIT
+The desktop tray icon on Linux.
+
+Fonts
+-----
+Inter — SIL Open Font License 1.1 — https://github.com/rsms/inter
+Google Sans Flex — SIL Open Font License 1.1 — https://github.com/googlefonts/googlesans-flex
+Estedad — SIL Open Font License 1.1 — https://github.com/aminabedi68/Estedad
+Archivo — SIL Open Font License 1.1 — https://github.com/Omnibus-Type/Archivo
+Geist Mono — SIL Open Font License 1.1 — https://github.com/vercel/geist-font
+
+Liquid Glass icons
+------------------
+Source: Framework7 Icons — https://github.com/framework7io/framework7-icons
+License: MIT
+
+The glyph outlines in `shared/src/commonMain/kotlin/dev/cluvex/zedsecure/ui/glass/GlassIcons.kt`
+are converted from the Framework7 Icons SVG set (version 5.0.5).
+
+    The MIT License (MIT)
+
+    Copyright (c) 2016 Vladimir Kharlampidi
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in
+    the Software without restriction, including without limitation the rights to
+    use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+    the Software, and to permit persons to whom the Software is furnished to do so,
+    subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+    FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Liquid Glass rendering
+----------------------
+Source: Kyant backdrop — https://github.com/Kyant0/AndroidLiquidGlass
+License: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+
+The Liquid Glass design uses the `io.github.kyant0:backdrop` library for backdrop blur,
+refraction and highlights. It is used unmodified as a library dependency.
+
+
+Public DNS resolver list
+------------------------
+Source: trickest/resolvers — https://github.com/trickest/resolvers (commit 6047aa8, 2026-10-16)
+License: MIT
+
+`shared/src/commonMain/composeResources/files/dns/resolvers.txt` is the project's
+`resolvers.txt`, with private, reserved and duplicate addresses removed. The DNS
+scanner uses it as part of its default list.
+
+    MIT License
+
+    Copyright (c) 2022 Trickest
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+
+CatNG additions
+---------------
+Aether - https://github.com/CluvexStudio/Aether (CatNG build: patterniha/Aether v2.5.2)
+License: AGPL-3.0-only. Rust crate notices: third-party/aether/THIRD-PARTY-NOTICES.txt,
+trademark: third-party/aether/AETHER-TRADEMARK.md.
+
+UAC SNI Spoofer engines - https://github.com/Floxu1/UAC-SNI-Spoofer-Android (release 3.0.0)
+License: AGPL-3.0-only plus UAC Direct additional terms (AGPL-3.0 sections 7(b), 7(c)).
+Notices: third-party/uac/.
+
+Thefeed - https://github.com/sartoopjj/thefeed (v0.46.2)
+License: MIT (Copyright (c) 2026 Sarto). Text: third-party/thefeed/LICENSE.txt.
+
+MasterDnsVPN - https://github.com/masterking32/MasterDnsVPN
+License: MIT. Text: third-party/dns-engines/MasterDnsVPN-LICENSE.txt.
+
+StormDNS - https://github.com/iampedii/StormDNS
+License: MIT. Text: third-party/dns-engines/StormDNS-LICENSE.txt.
+
+CottenDns - https://github.com/WhiteDNS/CottenDns
+License: MIT. Notices: third-party/dns-engines/CottenDns-LICENSE.txt,
+third-party/dns-engines/CottenDns-THIRD_PARTY_NOTICES.md.
+
+Soar - https://github.com/getlantern/soar, with CatNG'''s own soar-client wrapper (GPL-3.0)
+License: Apache-2.0. Text: third-party/dns-engines/Soar-LICENSE.txt.

@@ -4,6 +4,26 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+### Added - CatNG for Windows
+
+- Added the Windows x64 client in `platform/windows`, built from the ZedSecure desktop base
+  (CluvexStudio, AGPL-3.0) with CatNG branding, icon, Bento interface, About links, a **Credits**
+  tile board and CatNG's README/NOTICE/third-party notices.
+- Added CatNG's four UAC engines to the desktop app: **UAC Xray** (patched Xray over a
+  vless:// or trojan:// uplink), **UAC Tor** (patched Tor with WebTunnel/obfs4 bridges), **UAC PoW**
+  and **UAC Direct** (bundled native cores run in-process as loopback SOCKS engines), with an
+  editor, Add-server entries and import/export through CatNG links.
+- Added CatNG's DNS tunnel engines to the desktop app: MasterDNS, **StormDNS**, **CottenDNS** and
+  **Soar** with their TOML/JSON configs, resolver lists, engine editor, share links
+  (`masterdns://`, `stormdns://`, `cottendns://`, `soar://`, WhiteDNS profile payloads) and
+  desktop runners.
+- Added **Thefeed** to the desktop app: the bundled `thefeed-client` starts on loopback with the
+  five default profiles seeded, and opens its reader/messenger in the system browser; a Settings
+  page shows its status, data folder, start/stop and open actions.
+- Bundled the CatNG Windows engines with pinned download/build scripts
+  (`tools/get-catng-cores.sh`, `tools/build-catng-go-engines.sh`) and recorded their licences in
+  `platform/windows/third-party/`, `platform/windows/NOTICE` and `docs/CREDITS.md`.
+
 ## [1.3.1] - 2027-01-01
 
 ### Fixed - In-place dock tabs and release signing

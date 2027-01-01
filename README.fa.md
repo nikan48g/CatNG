@@ -76,15 +76,21 @@ Lyrebird، و چهار هستهٔ تونل DNS برای شبکه‌هایی که
 | امولاتور، تبلت‌های Intel و Chromebook | `CatNG_1.3.1_x86_64.apk` |
 | همهٔ دستگاه‌ها | `CatNG_1.3.1_universal.apk` |
 
-**Android TV:** رابط موجود است و به آزمون سازگاری نیاز دارد. **ویندوز:** برنامه‌ریزی‌شده اما هنوز
-پیاده‌سازی نشده است.
+**Android TV:** رابط موجود است و به آزمون سازگاری نیاز دارد.
+
+**ویندوز ۱۰/۱۱ (x64):** نسخهٔ ویندوزی CatNG از پایهٔ دسکتاپ اوپن‌سورس ZedSecure ساختهٔ CluvexStudio ساخته شده و موتورها و برند CatNG را همراه دارد: Xray، sing-box، Aether، چهار موتور UAC (Xray، Tor، PoW، Direct)، Thefeed، تونل‌های DNS (DNSTT/VayDNS، MasterDNS، StormDNS، CottenDNS و Soar)، Psiphon، Tor، OpenConnect، SSH و IKEv2. این بخش در [platform/windows](platform/windows) قرار دارد و پس از اجرای اسکریپت‌های هستهٔ همان پوشه با ./gradlew :desktop:createDistributable (یا :desktop:packageMsi) ساخته می‌شود؛ [راهنمای ساخت ویندوز](platform/windows/README.md) را ببینید. اپ ویندوز مانند پایهٔ خود تحت AGPL-3.0 است و سورسش در همین مخزن منتشر شده است.
 
 ## ساخت
 
 ```sh
+# Android
 cd platform/android
 ./gradlew :app:assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a   # یا armeabi-v7a؛ x86_64
 ./gradlew :app:testPlaystoreDebugUnitTest
+
+# Windows (از platform/windows و پس از اسکریپت‌های هسته در README آن)
+./gradlew :desktop:compileKotlin
+./gradlew :desktop:createDistributable
 ```
 
 [راهنمای ساخت اندروید](platform/android/README.md) و [راهنمای هسته‌های DNS](platform/android/dns-engines/README.md)

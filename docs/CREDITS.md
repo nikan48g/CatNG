@@ -9,8 +9,10 @@ and the in-app open-source license page.
 ## Special thanks
 
 - **[CluvexStudio](https://github.com/CluvexStudio)** — creator of the Aether core
-  ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. CatNG's Bento
-  layout is inspired by ZedSecure; no ZedSecure code, assets or strings are bundled.
+  ([CluvexStudio/Aether](https://github.com/CluvexStudio/Aether)) and ZedSecure. CatNG Android's
+  Bento layout is inspired by ZedSecure with no ZedSecure code, assets or strings bundled; CatNG
+  for Windows in `platform/windows` is built from the open-source ZedSecure desktop base under
+  AGPL-3.0 with CatNG's branding, engines and credits, and its source is published there.
 - **[patterniha](https://github.com/patterniha)** — creator of
   [PattNG](https://github.com/patterniha/PattNG), the AndroidLibXrayLite fork and the pinned
   Aether submodule.
@@ -44,6 +46,11 @@ and the in-app open-source license page.
 | CottenDns — WhiteDNS | <https://github.com/WhiteDNS/CottenDns> | DNS tunnel engine (`ac8e86ed`) | MIT (+ third-party notices) |
 | Soar — Lantern | <https://github.com/getlantern/soar> | Go DNS tunnel client library (`8e947a77`) | Apache-2.0 |
 | CatNG soar-client — CatNG contributors | this repository | CatNG's own SOCKS5 wrapper around Soar | GPL-3.0 |
+| ZedSecure - CluvexStudio | <https://github.com/CluvexStudio/ZedSecure> | CatNG for Windows desktop base (`platform/windows`, AGPL-3.0); modified for CatNG branding, engines and credits | AGPL-3.0 |
+| UAC SNI Spoofer Windows engines - Floxu1 | <https://github.com/Floxu1/UAC-SNI-Spoofer-Android> (release `3.0.0`) | Windows `uac-xray.exe`, `uac-tor.exe`, `uac-pt.exe`, `aether.dll`/`aether_jni.dll` (PoW), `Direct.dll`/`direct_jni.dll` (Direct) for `platform/windows`; notices in [`platform/windows/third-party/uac/`](../platform/windows/third-party/uac/) | AGPL-3.0-only + UAC Direct additional terms |
+| Aether Windows build - patterniha | <https://github.com/patterniha/Aether> (`v2.5.2`) | `aether.exe` for `platform/windows`; notices in [`platform/windows/third-party/aether/`](../platform/windows/third-party/aether/) | AGPL-3.0-only |
+| Thefeed Windows client - Sarto | <https://github.com/sartoopjj/thefeed> (`v0.46.2`) | `thefeed-client.exe` and the profile seed for `platform/windows`; [`LICENSE`](../platform/windows/third-party/thefeed/LICENSE.txt) | MIT |
+| MasterDnsVPN / StormDNS / CottenDns / Soar Windows builds | see above | Windows DNS tunnel clients in `platform/windows`; notices in [`platform/windows/third-party/dns-engines/`](../platform/windows/third-party/dns-engines/) | MIT / Apache-2.0 |
 | WhiteDNS — Pedram Marandi | <https://github.com/WhiteDNS/WhiteDNS-Android> | Link-format interoperability only; **no code/assets bundled** | Source-available proprietary (not redistributed) |
 
 ### Fonts

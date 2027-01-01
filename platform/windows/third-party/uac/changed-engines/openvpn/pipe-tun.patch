@@ -1,0 +1,233 @@
+diff --git a/src/openvpn/dns.c b/src/openvpn/dns.c
+--- a/src/openvpn/dns.c
++++ b/src/openvpn/dns.c
+@@ -1096,6 +1096,10 @@ run_dns_up_down(bool up, struct options *o, const struct tuntap *tt,
+         return;
+     }
+ #ifdef _WIN32
++    if (tt->backend_driver == DRIVER_AFUNIX)
++    {
++        return;
++    }
+     /* Don't use iservice in DHCP mode */
+     struct tuntap_options *tto = &o->tuntap_options;
+     if (tto->ip_win32_type == IPW32_SET_DHCP_MASQ || tto->ip_win32_type == IPW32_SET_ADAPTIVE)
+diff --git a/src/openvpn/init.c b/src/openvpn/init.c
+--- a/src/openvpn/init.c
++++ b/src/openvpn/init.c
+@@ -1568,7 +1568,10 @@ initialization_sequence_completed(struct context *c, const unsigned int flags)
+     }
+ 
+ #ifdef _WIN32
+-    fork_register_dns_action(c->c1.tuntap);
++    if (!is_tun_afunix(c->options.dev_node))
++    {
++        fork_register_dns_action(c->c1.tuntap);
++    }
+ #endif
+ 
+ #ifdef ENABLE_MANAGEMENT
+@@ -1774,6 +1777,10 @@ static void
+ add_wfp_block(struct context *c)
+ {
+ #if defined(_WIN32)
++    if (is_tun_afunix(c->options.dev_node))
++    {
++        return;
++    }
+     /* Fortify 'redirect-gateway block-local' with firewall rules? */
+     bool block_local = block_local_needed(c->c1.route_list);
+ 
+@@ -1800,6 +1807,10 @@ static void
+ del_wfp_block(struct context *c, unsigned long adapter_index)
+ {
+ #if defined(_WIN32)
++    if (is_tun_afunix(c->options.dev_node))
++    {
++        return;
++    }
+     if (c->options.block_outside_dns || block_local_needed(c->c1.route_list))
+     {
+         if (!win_wfp_uninit(adapter_index, c->options.msg_channel))
+@@ -1880,6 +1891,11 @@ do_open_tun(struct context *c, int *error_flags)
+ #ifdef _WIN32
+         /* store (hide) interactive service handle in tuntap_options */
+         c->c1.tuntap->options.msg_channel = c->options.msg_channel;
++        if (c->c1.tuntap->backend_driver == DRIVER_AFUNIX)
++        {
++            /* there are no routes and no DHCP to wait for */
++            c->options.route_delay_defined = false;
++        }
+         msg(D_ROUTE, "interactive service msg_channel=%" PRIuPTR, (intptr_t)c->options.msg_channel);
+ #endif
+ 
+diff --git a/src/openvpn/openvpn.c b/src/openvpn/openvpn.c
+--- a/src/openvpn/openvpn.c
++++ b/src/openvpn/openvpn.c
+@@ -252,7 +252,10 @@ openvpn_main(int argc, char *argv[])
+ #endif
+             show_library_versions(M_INFO);
+ 
++#ifndef _WIN32
++            /* on Windows this would ask the driver */
+             show_dco_version(M_INFO);
++#endif
+ 
+             /* misc stuff */
+             pre_setup(&c.options);
+diff --git a/src/openvpn/options.c b/src/openvpn/options.c
+--- a/src/openvpn/options.c
++++ b/src/openvpn/options.c
+@@ -3933,6 +3933,12 @@ options_postprocess_mutate(struct options *o, struct env_set *es)
+ #endif
+ 
+ #ifdef _WIN32
++    /* This build never touches an adapter, a route or a DNS setting. */
++    if (!is_tun_afunix(o->dev_node))
++    {
++        msg(M_USAGE, "This build of OpenVPN needs --dev-node with the name of a pipe");
++    }
++    o->disable_dco = true;
+     if (dco_enabled(o))
+     {
+         o->windows_driver = DRIVER_DCO;
+diff --git a/src/openvpn/tun.c b/src/openvpn/tun.c
+--- a/src/openvpn/tun.c
++++ b/src/openvpn/tun.c
+@@ -904,7 +904,7 @@ init_tun(const char *dev,                          /* --dev option */
+          */
+         if (tun_p2p)
+         {
+-            verify_255_255_255_252(tt->local, tt->remote_netmask);
++            /* a rule of the TAP driver, the packet pipe has no such limit */
+             tt->adapter_netmask = ~3;
+         }
+         else
+diff --git a/src/openvpn/tun.h b/src/openvpn/tun.h
+--- a/src/openvpn/tun.h
++++ b/src/openvpn/tun.h
+@@ -483,7 +483,10 @@ tuntap_stop(int status)
+      */
+     if (status < 0)
+     {
+-        return GetLastError() == ERROR_FILE_NOT_FOUND;
++        /* the last two: the other side of the packet pipe is gone */
++        const DWORD err = GetLastError();
++        return err == ERROR_FILE_NOT_FOUND || err == ERROR_BROKEN_PIPE
++               || err == ERROR_PIPE_NOT_CONNECTED;
+     }
+     return false;
+ }
+@@ -615,7 +618,8 @@ tun_set(struct tuntap *tt, struct event_set *es, unsigned int rwflags, void *arg
+         }
+     }
+ #ifdef _WIN32
+-    if (tt->backend_driver == WINDOWS_DRIVER_TAP_WINDOWS6 && (rwflags & EVENT_READ))
++    if ((tt->backend_driver == WINDOWS_DRIVER_TAP_WINDOWS6 || tt->backend_driver == DRIVER_AFUNIX)
++        && (rwflags & EVENT_READ))
+     {
+         tun_read_queue(tt, 0);
+     }
+diff --git a/src/openvpn/tun_afunix.c b/src/openvpn/tun_afunix.c
+--- a/src/openvpn/tun_afunix.c
++++ b/src/openvpn/tun_afunix.c
+@@ -172,30 +172,75 @@ read_tun_afunix(struct tuntap *tt, uint8_t *buf, int len)
+     return read(tt->fd, buf, len);
+ }
+ #else  /* ifndef WIN32 */
++
++/* On Windows the external program is the server of a named pipe in message
++ * mode. One message is one packet, so the overlapped reads and writes made for
++ * the TAP driver work on it unchanged. The first message from us tells the
++ * other side the address and the MTU. */
+ void
+ open_tun_afunix(struct options *o, int mtu, struct tuntap *tt, struct env_set *orig_env)
+ {
+-    msg(M_ERR, "AF_UNIX socket support not available on this platform");
++    struct gc_arena gc = gc_new();
++
++    /* SECURITY_ANONYMOUS: the server of the pipe must not act in our name */
++    HANDLE hand = CreateFileW(wide_string(o->dev_node, &gc), GENERIC_READ | GENERIC_WRITE, 0, NULL,
++                              OPEN_EXISTING,
++                              FILE_FLAG_OVERLAPPED | SECURITY_SQOS_PRESENT | SECURITY_ANONYMOUS,
++                              NULL);
++    if (hand == INVALID_HANDLE_VALUE)
++    {
++        msg(M_ERR, "Cannot open the packet pipe");
++    }
++
++    DWORD mode = PIPE_READMODE_MESSAGE;
++    if (!SetNamedPipeHandleState(hand, &mode, NULL, NULL))
++    {
++        msg(M_ERR, "Cannot set the packet pipe to message mode");
++    }
++    tt->hand = hand;
++
++    struct buffer hello = alloc_buf_gc(128, &gc);
++    buf_printf(&hello, "IFCONFIG %s %d", print_in_addr_t(tt->local, 0, &gc), mtu);
++    tun_write_queue(tt, &hello);
++
++    tt->actual_name = string_alloc("internal:pipe", NULL);
++    gc_free(&gc);
+ }
+ 
+ void
+ close_tun_afunix(struct tuntap *tt)
+ {
+-    /* should never be called as open_tun_afunix always fails */
+-    ASSERT(0);
++    ASSERT(tt);
++    if (tt->hand)
++    {
++        /* tt and its buffers are freed below, the system must be done with them */
++        DWORD len;
++        CancelIo(tt->hand);
++        if (tt->reads.iostate == IOSTATE_QUEUED)
++        {
++            GetOverlappedResult(tt->hand, &tt->reads.overlapped, &len, TRUE);
++        }
++        if (tt->writes.iostate == IOSTATE_QUEUED)
++        {
++            GetOverlappedResult(tt->hand, &tt->writes.overlapped, &len, TRUE);
++        }
++    }
++    close_tun_handle(tt);
++    free(tt->actual_name);
++    free(tt);
+ }
+ 
+ ssize_t
+ write_tun_afunix(struct tuntap *tt, uint8_t *buf, int len)
+ {
+-    /* should never be called as open_tun_afunix always fails */
++    /* never called, tun_write_win32 does this */
+     ASSERT(0);
+ }
+ 
+ ssize_t
+ read_tun_afunix(struct tuntap *tt, uint8_t *buf, int len)
+ {
+-    /* should never be called as open_tun_afunix always fails */
++    /* never called, tun_read_queue does this */
+     ASSERT(0);
+ }
+ 
+diff --git a/src/openvpn/tun_afunix.h b/src/openvpn/tun_afunix.h
+--- a/src/openvpn/tun_afunix.h
++++ b/src/openvpn/tun_afunix.h
+@@ -55,10 +55,14 @@ ssize_t read_tun_afunix(struct tuntap *tt, uint8_t *buf, int len);
+ /**
+  * Checks whether a --dev-node parameter specifies a AF_UNIX device
+  * @param devnode   the string to check
+- * @return          true if the string starts with unix:
++ * @return          true if the string starts with unix:, on Windows if it
++ *                  is the name of a local named pipe
+  */
+ static inline bool
+ is_tun_afunix(const char *devnode)
+ {
++#ifdef _WIN32
++    return devnode && strprefix(devnode, "\\\\.\\pipe\\");
++#endif
+     return devnode && strprefix(devnode, "unix:");
+ }

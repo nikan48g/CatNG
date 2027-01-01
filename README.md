@@ -74,19 +74,32 @@ floating dock, slide-to-connect, and a tiled Settings hub.
 | Emulators, Intel tablets and Chromebooks | `CatNG_1.3.1_x86_64.apk` |
 | Any device | `CatNG_1.3.1_universal.apk` |
 
-**Android TV:** the TV interface is included and needs compatibility testing. **Windows:** planned
-but not implemented yet.
+**Android TV:** the TV interface is included and needs compatibility testing.
+
+**Windows 10/11 x64:** CatNG for Windows is built from the open-source ZedSecure desktop base by
+CluvexStudio and carries CatNG's engines and branding: Xray, sing-box, Aether, the four UAC engines
+(Xray, Tor, PoW, Direct), Thefeed, DNS tunnels (DNSTT/VayDNS, MasterDNS, StormDNS, CottenDNS and
+Soar), Psiphon, Tor, OpenConnect, SSH and IKEv2. It lives in [`platform/windows`](platform/windows)
+and is built with `./gradlew :desktop:createDistributable` (or `:desktop:packageMsi`) after the
+core scripts there; see the [Windows build guide](platform/windows/README.md). The Windows app is
+licensed under AGPL-3.0 like its base and its source is published in this repository.
 
 ## Building
 
 ```sh
+# Android
 cd platform/android
 ./gradlew :app:assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a   # or armeabi-v7a; x86_64
 ./gradlew :app:testPlaystoreDebugUnitTest
+
+# Windows (from platform/windows after the core scripts in its README)
+./gradlew :desktop:compileKotlin
+./gradlew :desktop:createDistributable
 ```
 
-See the [Android build guide](platform/android/README.md) for requirements and commands, and the
-[DNS engine guide](platform/android/dns-engines/README.md) for the DNS cores. Exact source pins are in
+See the [Android build guide](platform/android/README.md) for requirements and commands, the
+[DNS engine guide](platform/android/dns-engines/README.md) for the DNS cores, and the
+[Windows build guide](platform/windows/README.md) for the desktop client. Exact source pins are in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Credits
