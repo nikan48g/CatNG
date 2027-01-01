@@ -140,7 +140,8 @@ fun MainScreen(
     }
 
     val monitor = remember(mainViewModel) { ConnectionStatsMonitor() }
-    val statsActive = homeSceneState(isRunning, uiState.status) == SceneState.Connected
+    val statsActive =
+        selectedTab == MainTab.Home && homeSceneState(isRunning, uiState.status) == SceneState.Connected
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, statsActive) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {

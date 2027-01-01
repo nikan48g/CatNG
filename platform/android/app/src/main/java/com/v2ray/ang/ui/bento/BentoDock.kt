@@ -27,11 +27,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,28 +47,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 val BentoDockHeight: Dp = 56.dp
 val BentoDockMargin: Dp = 20.dp
 
 @Composable
-fun rememberBentoDockTabs(): List<BentoDestination> {
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var tabs by remember { mutableStateOf(BentoPreferences.dockTabs()) }
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                tabs = BentoPreferences.dockTabs()
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-    return tabs
-}
+fun rememberBentoDockTabs(): List<BentoDestination> =
+    BentoPreferences.dockTabsFlow().collectAsStateWithLifecycle().value
 
 @Composable
 fun BentoDockReservedHeight(): Dp {
@@ -184,6 +167,7 @@ private fun DockItem(
                 color = fg,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 96.dp),
             )
         }
     }

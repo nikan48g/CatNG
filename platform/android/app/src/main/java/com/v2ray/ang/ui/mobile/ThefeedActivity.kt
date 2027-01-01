@@ -118,6 +118,7 @@ class ThefeedActivity : BaseComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.v2ray.ang.ui.bento.BentoPendingSettings.applyPendingRestart(this)
         viewModel.reload()
     }
 }

@@ -26,7 +26,9 @@ import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.helper.QRCodeScanContract
 import com.v2ray.ang.ui.bento.BentoDestination
 import com.v2ray.ang.ui.bento.BentoNavigator
+import com.v2ray.ang.ui.bento.BentoPendingSettings
 import com.v2ray.ang.ui.bento.MainTab
+import com.v2ray.ang.ui.bento.nextMainTab
 import com.v2ray.ang.ui.mobile.AboutActivity
 import com.v2ray.ang.ui.mobile.BackupActivity
 import com.v2ray.ang.ui.mobile.CheckUpdateActivity
@@ -116,11 +118,7 @@ open class MainActivity : HelperBaseComponentActivity() {
 
     protected val settingsActivityLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            val restartService = SettingsChangeManager.consumeRestartService()
-            val refreshGroups = SettingsChangeManager.consumeSetupGroupTab()
-            mainViewModel.refreshUiSettings()
-            if (refreshGroups) mainViewModel.onAction(MainAction.RefreshGroups)
-            if (restartService) LauncherManager.restartService(this)
+            applyPendingSettings()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -138,7 +136,7 @@ open class MainActivity : HelperBaseComponentActivity() {
             ?.let { name -> MainTab.entries.firstOrNull { it.name == name } }
             ?: MainTab.Home
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
-        handleIntentLanding(intent)
+        handleIntentLanding(intent, resetToHome = false)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -152,25 +150,34 @@ open class MainActivity : HelperBaseComponentActivity() {
         mainViewModel.onAction(MainAction.RefreshServiceState)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Settings changes made in an activity opened from a dock tab (not only through
+        // settingsActivityLauncher) leave their flags pending until the main screen returns.
+        applyPendingSettings()
+    }
+
+    private fun applyPendingSettings() {
+        BentoPendingSettings.applyPendingRestart(this)
+        val refreshGroups = SettingsChangeManager.consumeSetupGroupTab()
+        mainViewModel.refreshUiSettings()
+        if (refreshGroups) mainViewModel.onAction(MainAction.RefreshGroups)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleIntentLanding(intent)
+        handleIntentLanding(intent, resetToHome = true)
     }
 
-    private fun handleIntentLanding(intent: Intent?) {
-        when (intent?.getStringExtra(BentoNavigator.EXTRA_MAIN_TAB)) {
-            BentoNavigator.MAIN_TAB_CONFIGS -> mainTab = MainTab.Configs
-            BentoNavigator.MAIN_TAB_HOME -> mainTab = MainTab.Home
-        }
+    private fun handleIntentLanding(intent: Intent?, resetToHome: Boolean) {
+        val requestedTab = intent?.getStringExtra(BentoNavigator.EXTRA_MAIN_TAB)
+        val refreshAfterImport =
+            intent?.getBooleanExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, false) == true
+        mainTab = nextMainTab(mainTab, requestedTab, refreshAfterImport, resetToHome)
         intent?.removeExtra(BentoNavigator.EXTRA_MAIN_TAB)
-        handleRefreshIntent(intent)
-    }
-
-    private fun handleRefreshIntent(intent: Intent?) {
-        if (intent?.getBooleanExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, false) == true) {
-            intent.removeExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT)
-            mainTab = MainTab.Configs
+        if (refreshAfterImport) {
+            intent?.removeExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT)
             mainViewModel.onAction(MainAction.RefreshGroups)
         }
     }

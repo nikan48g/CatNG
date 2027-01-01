@@ -2,14 +2,26 @@ package com.v2ray.ang.ui.bento
 
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.handler.MmkvManager
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 object BentoPreferences {
+
+    private val dockTabsState: MutableStateFlow<List<BentoDestination>> by lazy {
+        MutableStateFlow(dockTabs())
+    }
 
     fun dockTabs(): List<BentoDestination> =
         BentoNav.parse(MmkvManager.decodeSettingsString(AppConfig.PREF_BENTO_DOCK_TABS))
 
+    /** Dock tabs observable by every composed dock, so an edit in Settings updates it at once. */
+    fun dockTabsFlow(): StateFlow<List<BentoDestination>> = dockTabsState.asStateFlow()
+
     fun saveDockTabs(tabs: List<BentoDestination>) {
-        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_DOCK_TABS, BentoNav.encode(tabs))
+        val encoded = BentoNav.encode(tabs)
+        MmkvManager.encodeSettings(AppConfig.PREF_BENTO_DOCK_TABS, encoded)
+        dockTabsState.value = BentoNav.parse(encoded)
     }
 
     fun settingsTiles(

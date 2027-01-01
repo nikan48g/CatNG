@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -103,6 +104,7 @@ fun BentoSlideToConnect(
 
     var position by remember { mutableFloatStateOf(rest) }
     var dragging by remember { mutableStateOf(false) }
+    var toggleAttempt by remember { mutableIntStateOf(0) }
     var settle by remember { mutableStateOf<Job?>(null) }
 
     fun settleTo(target: Float) {
@@ -116,7 +118,9 @@ fun BentoSlideToConnect(
         }
     }
 
-    LaunchedEffect(rest) {
+    // A failed toggle (no profile, cancelled VPN permission, ...) leaves rest unchanged; the
+    // attempt counter still re-runs this effect so the knob springs back instead of sticking.
+    LaunchedEffect(rest, toggleAttempt) {
         if (!dragging) settleTo(rest)
     }
 
@@ -233,8 +237,8 @@ fun BentoSlideToConnect(
                             val crossed = if (engaged) position < 1f - THRESHOLD else position > THRESHOLD
                             if (crossed) {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                settleTo(1f - rest)
                                 onToggle()
+                                toggleAttempt++
                             } else {
                                 settleTo(rest)
                             }

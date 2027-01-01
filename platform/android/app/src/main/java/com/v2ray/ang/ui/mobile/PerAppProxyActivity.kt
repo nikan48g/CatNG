@@ -78,6 +78,11 @@ class PerAppProxyActivity : BaseComponentActivity() {
         viewModel.loadApps()
     }
 
+    override fun onResume() {
+        super.onResume()
+        com.v2ray.ang.ui.bento.BentoPendingSettings.applyPendingRestart(this)
+    }
+
     @Composable
     override fun ScreenContent() {
         val apps by viewModel.displayedApps.collectAsStateWithLifecycle()

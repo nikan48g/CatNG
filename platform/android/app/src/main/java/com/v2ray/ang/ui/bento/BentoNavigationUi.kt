@@ -47,6 +47,27 @@ fun BentoDestination.toMainTab(): MainTab? = when (this) {
 fun landingTab(refreshAfterImport: Boolean): MainTab =
     if (refreshAfterImport) MainTab.Configs else MainTab.Home
 
+/**
+ * The tab MainActivity should show for an incoming intent.
+ *
+ * Refresh-after-import (scanner/url import) forces Configs so the imported profile is visible.
+ * An explicit dock/back-stack request wins over everything. A notification or launcher tap on an
+ * existing task carries neither extra, and [resetToHome] brings it back to Home; on initial
+ * creation the restored tab is kept instead.
+ */
+fun nextMainTab(
+    current: MainTab,
+    requestedTab: String?,
+    refreshAfterImport: Boolean,
+    resetToHome: Boolean,
+): MainTab = when {
+    refreshAfterImport -> MainTab.Configs
+    requestedTab == BentoNavigator.MAIN_TAB_CONFIGS -> MainTab.Configs
+    requestedTab == BentoNavigator.MAIN_TAB_HOME -> MainTab.Home
+    resetToHome -> MainTab.Home
+    else -> current
+}
+
 object BentoNavigator {
     const val EXTRA_MAIN_TAB = "com.v2ray.ang.extra.MAIN_TAB"
     const val MAIN_TAB_HOME = "home"

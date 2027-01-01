@@ -50,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -72,7 +73,7 @@ internal fun bentoHubMatches(entry: BentoHubEntry, query: String): Boolean {
     if (needle.isEmpty()) return true
     return entry.title.contains(needle, ignoreCase = true) ||
         entry.summary.contains(needle, ignoreCase = true) ||
-        entry.keywords.any { it.contains(needle, ignoreCase = true) || needle.contains(it, ignoreCase = true) }
+        entry.keywords.any { it.contains(needle, ignoreCase = true) }
 }
 
 private class HubDragState {
@@ -167,7 +168,7 @@ fun BentoHub(
                     onClick = { editing = false },
                 )
             }
-        } else {
+        } else if (visibleKeys.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.bento_hub_edit_hint),
                 style = MaterialTheme.typography.labelMedium,
@@ -201,6 +202,46 @@ fun BentoHub(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = c.ink,
+                        )
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = BentoMetrics.gutter, vertical = 24.dp)
+                        .clip(BentoShapes.card())
+                        .background(c.surface)
+                        .padding(horizontal = 20.dp, vertical = 26.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    BentoBadge(
+                        iconRes = R.drawable.ic_layers_24dp,
+                        container = c.surface2,
+                        content = c.muted,
+                        size = 56.dp,
+                        shape = RoundedCornerShape(20.dp),
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = stringResource(R.string.bento_hub_empty_layout),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = c.muted,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        BentoChip(
+                            label = stringResource(R.string.bento_hub_add_hidden),
+                            selected = false,
+                            onClick = { showHidden = true },
+                        )
+                        BentoChip(
+                            label = stringResource(R.string.bento_hub_reset),
+                            selected = true,
+                            onClick = {
+                                onLayoutChange(BentoTiles.reset(entries.map { it.key }, defaults))
+                            },
                         )
                     }
                 }

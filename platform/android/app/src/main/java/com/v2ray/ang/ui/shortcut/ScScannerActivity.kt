@@ -39,7 +39,12 @@ class ScScannerActivity : HelperBaseComponentActivity() {
                     toastError(R.string.toast_failure)
                 }
 
-                startActivity(Intent(this, MainActivity::class.java))
+                // A scanner import lands on Configs with refreshed groups so the profile is visible.
+                startActivity(
+                    Intent(this, MainActivity::class.java).apply {
+                        putExtra(AppConfig.EXTRA_REFRESH_AFTER_IMPORT, true)
+                    }
+                )
             }
             finish()
         }

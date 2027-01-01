@@ -7,10 +7,13 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.core.CoreServiceManager
+import com.v2ray.ang.core.TrafficSampler
+import com.v2ray.ang.dto.OutboundTrafficStat
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.extension.delay
 import com.v2ray.ang.extension.toSpeedString
@@ -32,7 +35,6 @@ object NotificationManager {
     private const val NOTIFICATION_ICON_THRESHOLD = 3000
     private const val QUERY_INTERVAL_MS = 3000L
 
-    private var lastQueryTime = 0L
     private var mBuilder: NotificationCompat.Builder? = null
     private var speedNotificationJob: Job? = null
     private var mNotificationManager: NotificationManager? = null
@@ -66,12 +68,23 @@ object NotificationManager {
         if (MmkvManager.decodeSettingsBool(AppConfig.PREF_SPEED_ENABLED) != true) return
         if (speedNotificationJob != null || CoreServiceManager.isRunning() == false) return
 
-        var lastZeroSpeed = false
-
         speedNotificationJob = CoroutineScope(Dispatchers.IO).launch {
-            while (isActive) {
-                lastZeroSpeed = updateSpeedNotificationOnce(lastZeroSpeed)
-                delay(QUERY_INTERVAL_MS)
+            var lastZeroSpeed = false
+            var window = ArrayList<OutboundTrafficStat>()
+            var windowStartMs = SystemClock.elapsedRealtime()
+            TrafficSampler.retain()
+            try {
+                TrafficSampler.samples.collect { sample ->
+                    window.addAll(sample.stats)
+                    val elapsedMs = sample.timestampMs - windowStartMs
+                    if (elapsedMs >= QUERY_INTERVAL_MS) {
+                        lastZeroSpeed = updateSpeedNotification(window, elapsedMs, lastZeroSpeed)
+                        window = ArrayList()
+                        windowStartMs = sample.timestampMs
+                    }
+                }
+            } finally {
+                TrafficSampler.release()
             }
         }
     }
@@ -83,8 +96,6 @@ object NotificationManager {
     fun showNotification(currentConfig: ProfileItem?) {
         val service = getService() ?: return
 
-        // Reset last query time to avoid querying stats too soon after showing the notification
-        lastQueryTime = System.currentTimeMillis()
         lastContentText = null
 
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
@@ -242,29 +253,24 @@ object NotificationManager {
     }
 
     /**
-     * Updates the speed notification once.
-     * Queries traffic stats, separates proxy and direct, and updates the notification.
+     * Updates the speed notification once from the traffic samples collected over the last window.
+     * Separates proxy and direct, and updates the notification.
      * @param lastZeroSpeed The previous zero speed state.
      * @return The current zero speed state.
      */
-    private fun updateSpeedNotificationOnce(lastZeroSpeed: Boolean): Boolean {
-        val queryTime = System.currentTimeMillis()
-        val sinceLastQueryIn = (queryTime - lastQueryTime)
-
-        // If the query interval is too short, skip this round to avoid excessive CPU usage
-        if (sinceLastQueryIn < QUERY_INTERVAL_MS) {
-            LogUtil.w(AppConfig.TAG, "Query interval too short: ${sinceLastQueryIn}ms, skipping")
-            lastQueryTime = queryTime
-            return lastZeroSpeed
-        }
-        val sinceLastQueryInSeconds = sinceLastQueryIn / 1000.0
+    private fun updateSpeedNotification(
+        stats: List<OutboundTrafficStat>,
+        elapsedMs: Long,
+        lastZeroSpeed: Boolean,
+    ): Boolean {
+        val sinceLastQueryInSeconds = (elapsedMs / 1000.0).coerceAtLeast(0.001)
 
         var proxyUplink = 0L
         var proxyDownlink = 0L
         var directUplink = 0L
         var directDownlink = 0L
 
-        CoreServiceManager.queryAllOutboundTrafficStats().forEach { stat ->
+        stats.forEach { stat ->
             when {
                 // PattNG: the Aether core's tunnel, the traffic of the outbound that dials it a second time.
                 stat.tag == AppConfig.TAG_EXIT_NODE -> Unit
@@ -304,7 +310,6 @@ object NotificationManager {
             )
             updateNotification(text.toString(), proxyTotal, directTotal)
         }
-        lastQueryTime = queryTime
         return zeroSpeed
     }
 

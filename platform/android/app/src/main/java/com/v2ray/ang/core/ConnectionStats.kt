@@ -1,15 +1,15 @@
 package com.v2ray.ang.core
 
+import android.os.SystemClock
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.dto.OutboundTrafficStat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 data class TrafficSample(
@@ -47,15 +47,27 @@ object TrafficMath {
     }
 }
 
+/**
+ * Collects the shared [TrafficSampler] samples while the Home screen is connected.
+ *
+ * The session (start time, total bytes, elapsed seconds) survives a lifecycle pause: when the
+ * collecting scope is cancelled the samples stop, but only an explicit disconnect ([update]
+ * with `isRunning`/`connected` false, or [reset]) clears the counters. Polling itself happens in
+ * [TrafficSampler] on the IO dispatcher; this monitor only aggregates on the collector thread.
+ */
 class ConnectionStatsMonitor(
-    private val query: () -> List<OutboundTrafficStat> = { CoreServiceManager.queryAllOutboundTrafficStats() },
-    private val elapsedMs: () -> Long = { android.os.SystemClock.elapsedRealtime() },
-    private val pollIntervalMs: Long = 1_000L,
+    private val samples: Flow<TrafficSampler.Sample> = TrafficSampler.samples,
+    private val acquire: () -> Unit = { TrafficSampler.retain() },
+    private val release: () -> Unit = { TrafficSampler.release() },
+    private val elapsedMs: () -> Long = { SystemClock.elapsedRealtime() },
 ) {
     private val _stats = MutableStateFlow(ConnectionStats())
     val stats: StateFlow<ConnectionStats> = _stats.asStateFlow()
 
     private var job: Job? = null
+    private var sessionActive = false
+    private var sessionStartMs = 0L
+    private var lastSampleMs = 0L
 
     fun update(scope: CoroutineScope, isRunning: Boolean, connected: Boolean) {
         if (!isRunning || !connected) {
@@ -64,32 +76,44 @@ class ConnectionStatsMonitor(
         }
         if (job?.isActive == true) return
 
-        _stats.value = ConnectionStats()
-        var lastPollMs = elapsedMs()
+        if (!sessionActive) {
+            sessionActive = true
+            sessionStartMs = elapsedMs()
+            lastSampleMs = sessionStartMs
+            _stats.value = ConnectionStats()
+        }
         job = scope.launch {
-            while (isActive) {
-                delay(pollIntervalMs)
-                val now = elapsedMs()
-                val sample = runCatching { TrafficMath.aggregate(query()) }
-                    .getOrDefault(TrafficSample())
-                val elapsed = (now - lastPollMs).coerceAtLeast(1L)
-                lastPollMs = now
-                val seconds = (pollIntervalMs / 1000L).coerceAtLeast(0L)
-                _stats.update { old ->
-                    old.copy(
-                        downloadBps = TrafficMath.bytesPerSecond(sample.downloadBytes, elapsed),
-                        uploadBps = TrafficMath.bytesPerSecond(sample.uploadBytes, elapsed),
-                        totalBytes = old.totalBytes + sample.uploadBytes + sample.downloadBytes,
-                        sessionSeconds = old.sessionSeconds + seconds,
-                    )
-                }
+            acquire()
+            try {
+                samples.collect { sample -> handleSample(sample) }
+            } finally {
+                release()
             }
+        }
+    }
+
+    private fun handleSample(sample: TrafficSampler.Sample) {
+        val aggregate = TrafficMath.aggregate(sample.stats)
+        val timestamp = if (sample.timestampMs > 0L) sample.timestampMs else elapsedMs()
+        val elapsed = (timestamp - lastSampleMs).coerceAtLeast(1L)
+        lastSampleMs = timestamp
+        val sessionSeconds = ((timestamp - sessionStartMs) / 1_000L).coerceAtLeast(0L)
+        _stats.update { old ->
+            old.copy(
+                downloadBps = TrafficMath.bytesPerSecond(aggregate.downloadBytes, elapsed),
+                uploadBps = TrafficMath.bytesPerSecond(aggregate.uploadBytes, elapsed),
+                totalBytes = old.totalBytes + aggregate.uploadBytes + aggregate.downloadBytes,
+                sessionSeconds = sessionSeconds,
+            )
         }
     }
 
     fun reset() {
         job?.cancel()
         job = null
+        sessionActive = false
+        sessionStartMs = 0L
+        lastSampleMs = 0L
         _stats.value = ConnectionStats()
     }
 }

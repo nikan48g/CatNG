@@ -1254,4 +1254,5 @@
     <string name="bento_nav_reset">Reset to defaults</string>
     <string name="bento_nav_limit">The dock holds up to 5 tabs.</string>
     <string name="bento_nav_all_added">All tabs are already in the dock.</string>
+    <string name="bento_hub_empty_layout">No tiles are shown. Add tiles or reset the layout.</string>
 </resources>

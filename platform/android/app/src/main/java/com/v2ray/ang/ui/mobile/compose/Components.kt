@@ -98,7 +98,9 @@ fun AppTopBar(
                     onValueChange = onSearchQueryChange,
                     placeholder = searchPlaceholder.orEmpty(),
                     modifier = Modifier.weight(1f),
+                    autoFocus = true,
                 )
+                actions()
             }
         } else {
             Row(
