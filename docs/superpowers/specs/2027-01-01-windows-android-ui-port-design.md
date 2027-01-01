@@ -1,7 +1,7 @@
 # CatNG Windows — Android UI port design
 
 Date: 2027-01-01
-Status: Draft for approval
+Status: Approved (2027-01-01)
 Scope: `platform/windows` (desktop app). The Android app in `platform/android` is the visual source of truth and is not modified by this project.
 
 ## Intent and why
@@ -294,28 +294,21 @@ stays 1.4.0). Exit: parity checklist signed off, release assets published and ve
   `docs/THIRD_PARTY.md`, `CHANGELOG.md`, `README.md` and `README.fa.md` are updated in M5.
 - Android's licence remains GPL-3.0; Windows remains AGPL-3.0.
 
-## Pending sign-off questions (defaults proposed)
+## Decisions from sign-off
 
-**Q1 — ZedSecure-only features that Android has no counterpart for** (AI assistant, live monitor,
-DNS scanner/optimiser, Tor bridge manager, MTU optimisation, support/feedback screens).
-Proposed default: they are not carried over into the new UI because Android has no such screens;
-they disappear from user paths in M4 alongside the old UI. Everything the Windows engines
-already do for engines Android also has (Aether, UAC, Thefeed, DNS tunnels, Xray, sing-box, Tor,
-system proxy, TUN) stays. Alternative: each surviving feature needs a new Android-styled screen,
-which adds screens outside the Android parity sheet.
-
-**Q2 — Android-only settings/actions that Windows cannot perform** (e.g. root mode, "Open
-Android VPN settings", append HTTP proxy (Android 10+), Android foreground-service notification
-controls, Android network/per-app picker internals). Proposed default: every Android row stays
-on screen in the same place with the same label; where a Windows behaviour exists
-(elevation/TUN, Windows network settings, tray notifications, per-app `.exe` list) the row is
-wired to it; where nothing can be performed the row stays enabled-looking and shows an
-Android-style toast on tap saying it is not available on Windows. Alternative: hide those rows
-(visual difference from Android) or show them disabled/dimmed.
-
-**Q3 — Android screens outside the mobile UI**: Android TV, Tasker/shortcut
-activities and the widget are out of scope (already listed as non-goals). No change needed
-unless there is an objection.
+- **Q1 — ZedSecure-only features that Android has no counterpart for** (AI assistant, live
+  monitor, DNS scanner/optimiser, Tor bridge manager, MTU optimisation, support/feedback
+  screens): removed from the new UI in M4 together with the old UI. The engines keep working;
+  only the Android-style surfaces exist. No new Android-styled screens are added for them.
+- **Q2 — Android-only settings/actions that Windows cannot perform** (e.g. root mode, "Open
+  Android VPN settings", append HTTP proxy (Android 10+), Android foreground-service notification
+  controls, Android network/per-app picker internals): every Android row stays on screen in the
+  same place with the same label; where a Windows behaviour exists (elevation/TUN, Windows
+  network settings, tray notifications, per-app `.exe` list) the row is wired to it; where
+  nothing can be performed the row stays enabled-looking and shows an Android-style toast on tap
+  saying it is not available on Windows.
+- **Q3 — Android screens outside the mobile UI**: Android TV, Tasker/shortcut activities and
+  widgets stay out of scope.
 
 ## What is left to the builder
 
