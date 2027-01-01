@@ -20,6 +20,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -34,6 +35,11 @@ import com.v2ray.ang.AppConfig
 import com.v2ray.ang.R
 import com.v2ray.ang.handler.AppNotificationManager
 import com.v2ray.ang.handler.MmkvManager
+import com.v2ray.ang.ui.bento.BentoPalettes
+import com.v2ray.ang.ui.bento.BentoStyle
+import com.v2ray.ang.ui.bento.LocalBentoStyle
+import com.v2ray.ang.ui.bento.bentoColorScheme
+import com.v2ray.ang.ui.bento.rememberReduceMotion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -226,14 +232,16 @@ fun AppTheme(
 ) {
     val dynamicColor by ThemeManager.dynamicColorEnabled.collectAsState()
     val context = LocalContext.current
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColor
-        else -> LightColor
+    val dynamicScheme = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else {
+        null
     }
+    val bentoColors = remember(darkTheme, dynamicScheme?.primary) {
+        BentoPalettes.brand(darkTheme, accent = dynamicScheme?.primary)
+    }
+    val reduceMotion = rememberReduceMotion()
+    val colorScheme = bentoColorScheme(bentoColors)
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -248,6 +256,7 @@ fun AppTheme(
 
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
+        LocalBentoStyle provides BentoStyle(bentoColors, reduceMotion),
         LocalAppNotification provides AppNotificationManager
     ) {
         MaterialTheme(
