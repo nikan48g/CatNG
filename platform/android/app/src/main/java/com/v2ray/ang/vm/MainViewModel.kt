@@ -113,6 +113,10 @@ class MainViewModel(
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
+    private val _activeProfile = MutableStateFlow<ProfileItem?>(null)
+    val activeProfile: StateFlow<ProfileItem?> = _activeProfile.asStateFlow()
+    private var activeProfileJob: Job? = null
+
     // ---------- Keyword filtering ----------
     private var filterJob: Job? = null
 
@@ -607,6 +611,7 @@ class MainViewModel(
                         selectedGuid = selectedGuid,
                     )
                 }
+                refreshActiveProfile()
                 groups.forEach { mutableServerGroupState(it.id) }
 
                 if (groups.isEmpty()) {
@@ -906,11 +911,28 @@ class MainViewModel(
     fun updateSelectedGuid(guid: String) {
         setSelectServer(guid)
         _uiState.update { it.copy(selectedGuid = guid) }
+        refreshActiveProfile()
     }
 
     fun refreshSelectedGuid() {
         val selected = activeSelection()
         _uiState.update { it.copy(selectedGuid = selected) }
+        refreshActiveProfile()
+    }
+
+    private fun refreshActiveProfile() {
+        activeProfileJob?.cancel()
+        val guid = _uiState.value.selectedGuid
+        if (guid.isNullOrBlank()) {
+            _activeProfile.value = null
+            return
+        }
+        activeProfileJob = viewModelScope.launch(ioDispatcher) {
+            val profile = decodeServerConfig(guid)
+            if (_uiState.value.selectedGuid == guid) {
+                _activeProfile.value = profile
+            }
+        }
     }
 
     fun removeServerAndRefresh(guid: String) {

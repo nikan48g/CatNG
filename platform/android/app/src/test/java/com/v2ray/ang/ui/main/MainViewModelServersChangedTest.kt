@@ -635,6 +635,23 @@ class MainViewModelServersChangedTest {
         assertEquals("a", source.selected)
     }
 
+    @Test
+    fun activeProfileTracksSelectionAndClearsWhenSelectionIsGone() = runBlocking {
+        val source = FakeSource()
+        source.selected = "a"
+        val viewModel = MainViewModel(mock<Application>(), SavedStateHandle(), source)
+        viewModel.awaitServers("a", "b")
+        withTimeout(5_000) { viewModel.activeProfile.first { it?.remarks == "a" } }
+
+        viewModel.onAction(MainAction.SelectServer("b"))
+        withTimeout(5_000) { viewModel.activeProfile.first { it?.remarks == "b" } }
+
+        source.selected = null
+        viewModel.onAction(MainAction.RefreshGroups)
+        withTimeout(5_000) { viewModel.activeProfile.first { it == null } }
+        Unit
+    }
+
     private fun MainViewModel.shownServers(groupId: String = SUB) = serverGroupState(groupId).value.servers.map(ServersCache::guid)
 
     private suspend fun MainViewModel.awaitStatus(status: MainStatus) {
