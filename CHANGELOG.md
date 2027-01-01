@@ -4,6 +4,8 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-01
+
 ### Added - Bento UI redesign
 
 - Rebuilt the phone UI as a Bento-inspired tiled app: a calm Home with token-styled cards, a core-aware animated Canvas scene (X-ray room for Xray profiles, heaven gate for Aether, rotating vault rings for UAC, resolver-root constellation for DNS, quiet emblem when idle), session/data and live speed tiles with sparklines, fastest-pick rows and a status/error strip.

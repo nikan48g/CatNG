@@ -22,7 +22,7 @@ android {
         applicationId = "com.catng.app"
         minSdk = 29
         targetSdk = 37
-        versionCode = 3
+        versionCode = 4
         versionName = providers.gradleProperty("catngVersion").orNull?.takeIf { it.isNotBlank() } ?: "1.0.0"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
