@@ -489,7 +489,7 @@ private fun HubTile(
         }
         if (editing) {
             BentoIconButton(
-                iconRes = R.drawable.ic_clear_all_24dp,
+                iconRes = R.drawable.ic_delete_24dp,
                 label = stringResource(R.string.bento_hub_hide),
                 onClick = onHide,
                 container = tone.content.copy(alpha = 0.18f),

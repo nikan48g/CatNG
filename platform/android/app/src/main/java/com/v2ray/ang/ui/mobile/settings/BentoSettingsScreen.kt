@@ -2,6 +2,7 @@ package com.v2ray.ang.ui.mobile.settings
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -124,7 +125,11 @@ fun BentoSettingsScreen(
         SettingsPage.Navigation -> R.string.settings_title_navigation
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(c.ground),
+    ) {
         Column(modifier = Modifier.fillMaxSize()) {
             BentoTopBar(
                 title = stringResource(pageTitle),

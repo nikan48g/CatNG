@@ -158,7 +158,7 @@ fun MainTopBar(
                 )
                 Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
                     BentoIconButton(
-                        iconRes = R.drawable.ic_add_24dp,
+                        iconRes = R.drawable.ic_add_plain_24dp,
                         label = stringResource(R.string.acc_add),
                         onClick = {
                             addMenuScreen = AddMenuScreen()

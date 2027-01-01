@@ -4,6 +4,15 @@ All notable changes to **CatNG** will be documented in this file.
 
 ## [Unreleased]
 
+### Added - Bento UI redesign
+
+- Rebuilt the phone UI as a Bento-inspired tiled app: a calm Home with token-styled cards, a core-aware animated Canvas scene (X-ray room for Xray profiles, heaven gate for Aether, rotating vault rings for UAC, resolver-root constellation for DNS, quiet emblem when idle), session/data and live speed tiles with sparklines, fastest-pick rows and a status/error strip.
+- Added a floating bottom dock shared by Home, Configs, Resolvers, Thefeed, Subscriptions, Routing, Per-app and Settings, with **Settings > Navigation** to choose and reorder up to five tabs (Home and Settings stay fixed), persisted across launches.
+- Added `BentoSlideToConnect` on both Home and Configs (drag or tap to connect/disconnect, dashed connecting wave, haptics, RTL and reduced-motion support) and kept current-server testing on the Home ping pill and Configs status pill.
+- Turned Settings into a searchable Bento tile hub with long-press edit mode (drag reorder, resize Small/Wide/Tall, hide, add hidden tiles sheet, reset) persisted locally, and split the six settings groups plus Navigation into in-activity detail pages with every existing preference binding, validator, root check and system-VPN action retained.
+- Restyled Configs (group tabs, pager, server cards, add/more menus), Resolvers, Thefeed, Subscriptions, Routing, Per-app, config editors and shared form/settings rows with Bento surfaces, pills, rounded fields and tonal icon badges. All existing config types, editors, DNS options and `ResolverListPicker` are unchanged.
+- Added new Bento strings to English and Persian only (other locales fall back to English); no new Gradle dependencies, no native code changes, and CatNG's GPL-3.0/PattNG/v2rayNG credits are untouched.
+
 ### Added - UAC engines (Xray, Tor, PoW, Direct)
 
 - Added a **UAC** category to the `+` → Add manually menu with four UAC engine profiles, each with `Remark *` and engine-specific settings:

@@ -775,7 +775,7 @@ internal fun SettingsNavigationPage() {
                             enabled = middleIndex in 0 until middle.lastIndex,
                         )
                         BentoIconButton(
-                            iconRes = R.drawable.ic_clear_all_24dp,
+                            iconRes = R.drawable.ic_delete_24dp,
                             label = stringResource(R.string.bento_nav_remove),
                             onClick = { update(tabs.filter { it != dest }) },
                             container = Color.Transparent,
